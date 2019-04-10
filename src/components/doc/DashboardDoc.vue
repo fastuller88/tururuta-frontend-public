@@ -12,7 +12,7 @@
               <!-- ---------------- AQUI EMPIEZA EL CONTENIDO ----------------------------- -->
               <section class="w-full">
                 <v-layout row wrap class="doc-style content">
-                  <v-flex xs12 d->
+                  <v-flex xs12>
                     <span class="display-1 font-weight-black">Tablero</span>
                       <p class="mt-3">
                         En la página del tablero se puede hacer reservaciones de boletos, ver el monto ganado por el chofer, acceder a la lista de boletos de una unidad, ver las proximas salidas y ver el reporte de la venta. 

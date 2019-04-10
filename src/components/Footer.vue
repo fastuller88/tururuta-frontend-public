@@ -21,7 +21,7 @@
           <span class="subheading highlighted textpres2--text">Empresa</span>
           <ul class="mt-4">
               <li><router-link to="/about-us">Acerca de {{APP_NAME}}</router-link></li>
-              <li><router-link to="/terms">Políticas y privacidad</router-link></li>
+              <li><router-link to="/terms">Términos del servicio</router-link></li>
               <!-- <li><router-link to="/infocom">Empresas Asociadas</router-link></li>    -->
               <!-- <li><a href="/terms">Políticas y privacidad</a></li> -->
           </ul>

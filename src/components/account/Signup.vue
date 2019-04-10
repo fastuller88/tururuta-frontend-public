@@ -34,8 +34,7 @@
                 </v-flex>
                 <v-flex xs12 text-xs-center>
                   <span class="caption grey--text">Registrándote estás de acuerdo con los 
-        <router-link to="/terms">términos y condiciones</router-link>
-                  y  <router-link to="/terms">políticas de privacidad</router-link> de {{APP_NAME}}</span><br />
+        <router-link to="/terms">términos del servicio</router-link> de {{APP_NAME}}</span><br />
                 </v-flex>
                 <v-flex xs12>
                   <v-alert outline class="ma-3 text-xs-center" color="error" icon="warning" value="true" v-if="error" transition="scale-transition">
