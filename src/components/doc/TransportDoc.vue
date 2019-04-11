@@ -14,14 +14,14 @@
                 <v-layout row wrap class="doc-style content">
                   <v-flex xs12 d->
                     <span class="display-1 font-weight-black">Unidad de transporte</span>
-                      <p class="mt-3"> 
-                      Una unidad de transporte es un vehículo que puede ser un tren, un bus, una buseta, un carro, un avión o un bote.
-                     </p>                      
-                     <p> 
-                      Tus unidades de transporte se enseña en la página <code>Administración > Unidad</code>.
-                     </p>
                   </v-flex>
                   <v-flex xs12 mt-3>
+                    <p> 
+                      Una unidad de transporte es un vehículo que puede ser un tren, un bus, una buseta, un carro, un avión o un bote.
+                    </p>                      
+                    <p> 
+                      Tus unidades de transporte se enseñan en la página <code>Menu > Administración > Unidades de transporte > Mis unidades</code>.
+                    </p>
                     <List title="En esta página" :list="list"></List>
 
                   </v-flex>
@@ -41,7 +41,7 @@
                       <figcaption>Primer paso de creación de unidad de transporte</figcaption>
                     </figure>
                     <p class="font-pha mt-3">
-                      Hacer click en <code>Mis Unidades > Unidades de transporte > Nuevo Vehículo </code>.
+                      Hacer click en <code>Mis Unidades > Nuevo Vehículo </code>.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/unidad/tururuta_unidad_nuevo2.png'" max-height="350" contain></v-img>

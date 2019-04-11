@@ -12,16 +12,16 @@
               <!-- ---------------- AQUI EMPIEZA EL CONTENIDO ----------------------------- -->
               <section class="w-full">
                 <v-layout row wrap class="doc-style content">
-                  <v-flex xs12 d->
+                  <v-flex xs12>
                     <span class="display-1 font-weight-black">Plantillas</span>
-                      <p class="font-pha">
-                        Una plantilla es un grupo de recorridos, es decir un grupo de movimientos de vehículos en rutas, partiendo a fechas y horas dadas.
-                      </p>
-                      <p> 
-                      Las plantillas se enseñan en la página <code> Administración > Plantillas</code>.
-                    </p>
                   </v-flex>
                   <v-flex xs12 mt-3>
+                    <p>
+                     Una plantilla es un grupo de recorridos, es decir un grupo de rutas, a fechas y horas dadas.
+                    </p>
+                    <p> 
+                      Las plantillas se enseñan en la página <code>Menu > Administración > Plantillas</code>.
+                    </p>
                     <List title="En esta página" :list="list"></List>
                   </v-flex>
                 </v-layout>

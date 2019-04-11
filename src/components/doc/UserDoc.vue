@@ -15,7 +15,10 @@
                   <v-flex xs12 d->
                     <span class="display-1 font-weight-black">Usuarios</span>
                   </v-flex>
-                  <v-flex xs12 text-xs-left>
+                  <v-flex xs12 text-xs-left mt-3>
+                    <p> 
+                      Tus usuarios se enseñan en la página <code> Menu > Administración > Usuarios > Mis Usuarios</code>.
+                    </p>
                    <p>
                       Un usuario es cada persona que interactúa con la tienda. Existen diferentes tipos de usuarios:
                    </p>

@@ -12,16 +12,16 @@
               <!-- ---------------- AQUI EMPIEZA EL CONTENIDO ----------------------------- -->
               <section class="w-full">
                 <v-layout row wrap class="doc-style content">
-                  <v-flex xs12 d->
+                  <v-flex xs12>
                     <span class="display-1 font-weight-black">Planificaciones</span>
-                      <p class="font-pha">
+                  </v-flex>
+                  <v-flex xs12 mt-3>
+                      <p>
                         Una planificación es un grupo de recorridos durante un tiempo dado. Tener una planificación es indispensable para poder vender boletos. 
                       </p>
                       <p> 
-                        Las planificaciones se enseñas en la página <code> Administración > Planificación</code>.
+                        Las planificaciones se enseñan en la página <code> Menu > Administración > Recorridos > Planificaciones</code>.
                     </p>
-                  </v-flex>
-                  <v-flex xs12 mt-3>
                     <List title="En esta página" :list="list"></List>
                   </v-flex>
                 </v-layout>
@@ -40,14 +40,14 @@
                       <figcaption>Primer paso de creación de planificación</figcaption>
                     </figure>
                     <p class="font-pha">
-                      Hacer click en NUEVA PLANIFICACION, escribir el nombre de la planificación, luego hacer click en el botón guardar.
+                      Hacer click en Nueva Planificación, escribir el nombre de la planificación, y luego hacer click en el botón guardar.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/recorridos/tururuta_recorridos_nuevo.png'" max-height="350" contain></v-img>
                       <figcaption>Segundo paso de creación de planificación</figcaption>
                     </figure>
                     <p class="font-pha">
-                      Esta es la página del Calendario. Arrastra sobre los días donde quieres aplicar una plantilla.
+                      Esta es la página del Calendario. Arrastra sobre los días del calendario en los que quieras aplicar una plantilla.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/recorridos/tururuta_recorridos_nuevo2.png'" max-height="350" contain></v-img>
@@ -61,7 +61,7 @@
                       <figcaption>Cuarto paso de creación de planificación</figcaption>
                     </figure>
                     <p class="font-pha">
-                      Para aplicar un recorrido excepcional en un día en específico, hacer click en el día y hacer click en planificar en la ventanilla que se abre; también se puede abrir haciendo doble click sobre este mismo día.
+                      Para aplicar solamente un recorrido, hacer click en el día y hacer click en planificar en la ventanilla que se abre; también se puede abrir haciendo doble click sobre este mismo día.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/recorridos/tururuta_recorridos_nuevo5.png'" max-height="350" contain></v-img>
@@ -132,17 +132,17 @@
                       <h3>Eliminar varios días</h3>
                     </p>
                     <p>
-                      Solo se puede eliminar los horarios que están por venir y los que no tienen reservaciones. Arrastrar varios días y hacer click en eliminar.
+                      Solo se puede eliminar los recorridos que están por venir y los que no tienen reservaciones. Arrastrar varios días y hacer click en eliminar.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/recorridos/tururuta_recorridos_eliminardia.png'" max-height="350" contain></v-img>
                       <figcaption>Pantalla principal del calendario</figcaption>
                     </figure>
                     <p id="deleteTimetable">
-                      <h3>Eliminar los horarios de un día</h3>
+                      <h3>Eliminar los recorridos de un día</h3>
                     </p>
                     <p>
-                      Solo se puede eliminar los horarios que están por venir y los que no tienen reservaciones. Hacer click sobre un día y hacer click en eliminar.
+                      Solo se puede eliminar los recorridos que están por venir y los que no tienen reservaciones. Hacer click sobre un día y hacer click en eliminar.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/recorridos/tururuta_recorridos_nuevo4.png'" max-height="350" contain></v-img>
@@ -215,7 +215,7 @@ export default {
         { name: 'Calendario', href: 'myCalendar' },
         { name: 'Aplicar plantilla', href: 'aplicateTemplate' },
         { name: 'Eliminar varios recorridos', href: 'deleteTimeTables' },
-        { name: 'Eliminar un recorrido de un dia', href: 'deleteTimeTable' },
+        { name: 'Eliminar un recorrido de un dia', href: 'deleteTimetable' },
         { name: 'Planificación de un día', href: 'myTimeTable' }
 
       ],

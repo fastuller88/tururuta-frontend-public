@@ -12,16 +12,16 @@
               <!-- ---------------- AQUI EMPIEZA EL CONTENIDO ----------------------------- -->
               <section class="w-full">
                 <v-layout row wrap class="doc-style content">
-                  <v-flex xs12 d->
+                  <v-flex xs12>
                     <span class="display-1 font-weight-black">Consulta de boletos</span>
-                      <p class="font-pha">
-                        La página de consulta de boletos permite imprimir listas de pasajeros, reimprimir un boleto, cancelar un boleto o buscar un boleto.
-                      </p>
-                      <p> 
-                        La página de consulta de boletos se ingresa por <code> Tablero > Boletos</code>.
-                      </p>
                   </v-flex>
                   <v-flex xs12 mt-3>
+                      <p>
+                        La página de consulta de boletos permite imprimir listas de pasajeros, reimprimir, cancelar o buscar un boleto.
+                      </p>
+                      <p> 
+                        La página de consulta de boletos se ingresa por <code> Menu > Admininstración > Boletería > Boletos</code>.
+                      </p>
                     <List title="En esta página" :list="list"></List>
                   </v-flex>
                 </v-layout>

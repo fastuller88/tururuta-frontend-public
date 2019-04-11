@@ -12,16 +12,16 @@
               <!-- ---------------- AQUI EMPIEZA EL CONTENIDO ----------------------------- -->
               <section>
                 <v-layout row wrap class="doc-style content">
-                  <v-flex xs12 d->
+                  <v-flex xs12>
                     <span class="display-1 font-weight-black">Métodos de pago</span>
-                    <p class="font-pha">
-                     En la página de métodos de pago puedes poner toda la información relativa a tu cuenta bancaria que es necesaria para empezar la venta en línea. 
-                    </p>
-                     <p> 
-                      Las informaciones sobre la cuenta bancaría de tu companía se enseña en la página <code>Configuración > Métodos de pago</code>.
-                     </p>
                   </v-flex>
-                  <v-flex xs12 text-xs-left>
+                  <v-flex xs12 text-xs-left mt-3>
+                   <p>
+                     En la página de métodos de pago puedes poner toda la información relativa a tu cuenta bancaria que es necesaria para empezar la venta en línea. 
+                   </p>
+                   <p> 
+                      Las informaciones sobre la cuenta bancaría de tu companía se enseña en la página <code> Menu > Configuración > Métodos de pago</code>.
+                   </p>
                     <figure class="screenshot">
                       <v-img :src="url+'static/img/doc/payout/tururuta_payout.png'" max-height="450" contain></v-img>
                       <figcaption>Métodos de pago</figcaption>

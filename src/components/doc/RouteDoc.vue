@@ -12,16 +12,19 @@
               <!-- ---------------- AQUI EMPIEZA EL CONTENIDO ----------------------------- -->
               <section class="w-full">
                 <v-layout row wrap class="doc-style content">
-                  <v-flex xs12 d->
+                  <v-flex xs12>
                     <span class="display-1 font-weight-black">Rutas</span>
-                      <p class="font-pha">
-                        Una ruta es una cadena de paradas y su duración entre cada una. Se recomienda crear rutas dónde los lugares turísticos y las paradas en las calles donde se suben y bajan pasajeros esten presentes. Si tu ruta es directa, pero quieres especificar un lugar por dónde pasa para ser más preciso, igual tendrás que poner las duraciones entre esos lugares; es más tarde, cuando vas a editar los precios, que no vas a activar esos tramos para la venta y que entonces tu ruta se volverá directa.
-                      </p>
-                      <p> 
-                        Las rutas se enseñan en la página <code> Administración > Rutas</code>.
-                      </p>
                   </v-flex>
                   <v-flex xs12 mt-3>
+                      <p>
+                        Una ruta es una cadena de paradas y su duración entre cada una.
+                      </p>
+                      <p>
+                         Se recomienda crear rutas donde aparecen los lugares turísticos. Si tu ruta es directa, pero quieres especificar un lugar por dónde pasa para ser más preciso, igual tendrás que poner las duraciones entre esos lugares; es más tarde, cuando vas a editar los precios, que no tendrás que activar esos tramos para la venta. Con eso tu ruta será directa.
+                      </p>
+                      <p> 
+                        Las rutas se enseñan en la página <code>Menu > Administración > Rutas</code>.
+                      </p>
                     <List title="En esta página" :list="list"></List>
                   </v-flex>
                 </v-layout>
@@ -33,7 +36,7 @@
                   </v-flex>
                   <v-flex xs12 text-xs-left>
                     <p class="font-pha">
-                      Hacer click en el botón Nuevo lugar en el cuadro de Rutas. Se crea un ruta cuando te falta una ruta o que tienes que añadir o quitar una parada a una ruta que ya tienes.
+                      Hacer click en el botón Nueva en <code>Menu > Administración > Rutas</code>. Se crea un ruta cuando te falta una ruta o que tienes que añadir o quitar una parada a una ruta que ya tienes.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/rutas/tururuta_ruta_nuevo1.png'" max-height="350" contain></v-img>
@@ -73,7 +76,7 @@
                       <figcaption>Pantalla principal de Mis Rutas</figcaption>
                     </figure>
                     <p class="mt-3">
-                      En est página se puede hacer:
+                      En esta página se puede:
                     </p>
                     <ul>
                       <li>Editar una ruta</li>
@@ -92,7 +95,7 @@
                       Editar una ruta puede servir a la hora de poner al día sus tiempos de recorrido o de pausa. No se puede añadir una parada editando una ruta. Si quieres añadir una nueva parada a tu ruta, tiene que crear una nueva.
                     </p>
                     <p>
-                      En la pantalla de Mis rutas hacer click en <strong>Editar</strong>, o hacer click en sobre la ruta, ahí aparece el resumen de la ruta y hacer click en editar.
+                      En la pantalla de Mis rutas hacer click en Editar, o hacer click en sobre la ruta, ahí aparece el resumen de la ruta y hacer click en editar.
                     </p>
                     <p>
                       En la pantalla que se abre, cambia todas las duraciones que necesitas. Una vez que los cambios se han realizados, pincha Continuar para poder guardar los cambios.
@@ -102,7 +105,7 @@
                       <h3>Eliminar</h3>
                     </p>
                     <p>
-                      En Mis Rutas hacer click en <strong>Eliminar</strong>. Te aparecerá un mensaje de aviso para preguntar si de verdad quieres eliminar tu ruta, tendrás que hacer click en el botón Aceptar.
+                      En Mis Rutas hacer click en Eliminar. Te aparecerá un mensaje de aviso de la eliminación de tu ruta, tendrás que hacer click en el botón Aceptar.
                     </p>
                     <p class="font-pha">
                       Si ya tienes esta ruta en tu planificación y que la borras, no pasa nada, se quedará allí hasta que termines la planificación, pero se borrará de tus plantillas de un día, y ya no podrás planificarla en el futuro.

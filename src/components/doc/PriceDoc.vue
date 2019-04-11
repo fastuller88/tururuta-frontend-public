@@ -12,16 +12,16 @@
               <!-- ---------------- AQUI EMPIEZA EL CONTENIDO ----------------------------- -->
               <section class="w-full">
                 <v-layout row wrap class="doc-style content">
-                  <v-flex xs12 d->
+                  <v-flex xs12>
                     <span class="display-1 font-weight-black">Precios</span>
-                    <p class="font-pha">
-                      En la página de precios vas a poder activar o desactivar tramos para la venta, elegir precios diferenciales (adulto, niño, etc.) o habilitar un tramo para la venta en internet o por los vendedores externos.
-                    </p>
-                    <p> 
-                      Los precios se enseñan en la página <code> Administración > Precios</code>.
-                    </p>
                   </v-flex>
                   <v-flex xs12 mt-3>
+                    <p>
+                      En la página de precios vas a poder activar o desactivar tramos para la venta en ventanilla, en internet o por vendedores externos y elegir precios diferenciales (adulto, niño, etc.).
+                    </p>
+                    <p> 
+                      Los precios se enseñan en la página <code>Menu > Administración > Precios</code>.
+                    </p>
                     <List title="En esta página" :list="list"></List>
                   </v-flex>
                 </v-layout>

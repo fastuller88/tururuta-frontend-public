@@ -12,14 +12,15 @@
               <!-- ---------------- AQUI EMPIEZA EL CONTENIDO ----------------------------- -->
               <section class="w-full">
                 <v-layout row wrap class="doc-style content">
-                  <v-flex xs12 d->
+                  <v-flex xs12>
                     <span class="display-1 font-weight-black">General</span>
                   </v-flex>
-                  <v-flex xs12 text-xs-left>
+                  <v-flex xs12 text-xs-left mt-3>
                     <p>
-                      En las caracteristicas generales podrás cambiar toda la información que se enseña al público, por ejmplo el nombre de tu compania de transporte o tu logo. También podrás en esta pantalla activar la visibilidad de tu empresa en la web para poder empezar a vender boletos en internet.</p>
-                      <p> 
-                      Las informaciones generales de tu compania se enseña en la página <code>Configuración > General</code>.
+                      En las características generales podrás cambiar toda la información que se enseña al público, por ejemplo el nombre de tu companía de transporte o tu logo. También podrás activar la visibilidad de tu empresa en la web para poder empezar a vender boletos en internet.
+                    </p>
+                    <p> 
+                      Las informaciones generales de tu companía se enseña en la página <code>Menu > Configuración > General</code>.
                     </p>
                     <figure class="screenshot">
                       <v-img :src="url+'static/img/doc/profile/tururuta_profile3.png'" max-height="700" contain></v-img>

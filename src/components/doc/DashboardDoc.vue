@@ -14,14 +14,14 @@
                 <v-layout row wrap class="doc-style content">
                   <v-flex xs12>
                     <span class="display-1 font-weight-black">Tablero</span>
-                      <p class="mt-3">
+                  </v-flex>
+                  <v-flex xs12 mt-3>
+                      <p>
                         En la página del tablero se puede hacer reservaciones de boletos, ver el monto ganado por el chofer, acceder a la lista de boletos de una unidad, ver las proximas salidas y ver el reporte de la venta. 
                       </p>
                       <p> 
                         Este tablero se puede acceder haciendo click en tururuta.
                       </p>
-                  </v-flex>
-                  <v-flex xs12 mt-3>
                     <List title="En esta página" :list="list"></List>
                   </v-flex>
                 </v-layout>

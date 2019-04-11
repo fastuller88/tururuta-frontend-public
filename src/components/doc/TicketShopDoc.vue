@@ -12,16 +12,16 @@
               <!-- ---------------- AQUI EMPIEZA EL CONTENIDO ----------------------------- -->
               <section class="w-full">
                 <v-layout row wrap class="doc-style content">
-                  <v-flex xs12 d->
+                  <v-flex xs12>
                     <span class="display-1 font-weight-black">Boletería</span>
-                        <p class="font-pha">
+                  </v-flex>
+                  <v-flex xs12 text-xs-left>
+                      <p class="font-pha">
                         La boletería es el lugar donde vas a poder vender todos tu boletos, proceder al pago y imprimir los boletos.
                       </p>
                       <p> 
-                        La boletería se ingresa por <code> Administración > Boletería</code>, o por <code> Tablero > Recorridos</code>.
+                        La boletería se ingresa por <code> Menu > Administración > Boletería > Recorridos</code>
                       </p>
-                  </v-flex>
-                  <v-flex xs12 text-xs-left>
                     <figure class="screenshot">
                       <v-img :src="url+'static/img/doc/ticketshop/tururuta_ticketshop1.png'" max-height="450" contain></v-img>
                       <figcaption>Paso 1</figcaption>
@@ -37,7 +37,7 @@
                     <ListBubbles title="En esta pantalla" :list="bubblesTicketShop"></ListBubbles>
                   </v-flex>
                   <p></p>
-                  <v-flex xs12 text-xs-left>
+                  <v-flex xs12 text-xs-left mt-3>
                     <span class="headline font-weight-bold">Paso 2</span>
                   </v-flex>
                   <v-flex xs12>
@@ -55,8 +55,8 @@
                     <ListBubbles title="En esta pantalla" :list="bubblesTicketsShop"></ListBubbles>
                   </v-flex>
                   <p></p>
-                  <v-flex xs12 text-xs-left>
-                    <span class="headline font-weight-bold">Paso 3</span>
+                  <v-flex xs12 text-xs-left mt-3>
+                    <span class="headline font-weight-bold mt-3">Paso 3</span>
                   </v-flex>
                   <v-flex xs12>
                     <figure class="screenshot">

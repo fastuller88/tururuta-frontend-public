@@ -12,13 +12,13 @@
               <!-- ---------------- AQUI EMPIEZA EL CONTENIDO ----------------------------- -->
               <section class="w-full">
                 <v-layout row wrap class="doc-style content">
-                  <v-flex xs12 d->
+                  <v-flex xs12>
                     <span class="display-1 font-weight-black">Términos del servicio</span>
-                      <p> 
-                      Los términos de servicio de tu companía se enseña en la página <code>Configuración > Términos de servicio</code>.
-                     </p>
                   </v-flex>
-                  <v-flex xs12 text-xs-left>
+                  <v-flex xs12 text-xs-left mt-3>
+                    <p> 
+                      Los términos de servicio de tu companía se enseña en la página <code>Menu > Configuración > Términos de servicio</code>.
+                    </p>
                     <figure class="screenshot">
                       <v-img :src="url+'static/img/doc/terms/tururuta_terms.png'" max-height="700" contain></v-img>
                     </figure>
