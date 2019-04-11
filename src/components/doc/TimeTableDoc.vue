@@ -215,7 +215,7 @@ export default {
         { name: 'Calendario', href: 'myCalendar' },
         { name: 'Aplicar plantilla', href: 'aplicateTemplate' },
         { name: 'Eliminar varios recorridos', href: 'deleteTimeTables' },
-        { name: 'Archivar planificación', href: 'archiveTimeTable' },
+        { name: 'Eliminar un recorrido de un dia', href: 'deleteTimeTable' },
         { name: 'Planificación de un día', href: 'myTimeTable' }
 
       ],
