@@ -1,41 +1,120 @@
 <template>
 	<div>
 		<app_menu></app_menu>
+		   <div class="container-xl">
     <section class="steps">
       <v-layout row wrap class="space-top-info">
         <div class="container-lg">
           <v-container fill-height>
             <v-layout row wrap full-width justify-center>
-              <v-flex xs12 pt-5 class="text-xs-center">
-                <span class="display-3 spa textpres2--text font-weight-bold">Políticas y privacidad</span><br />
+              <v-flex xs12 class="text-xs-center">
+                <span class="display-3 spa textpres2--text font-weight-bold">Términos del Servicio</span><br />
               </v-flex>
             </v-layout>
           </v-container>
         </div>
       </v-layout>
-    </section>		
+    </section>
 	 	<section>
-	  	<v-container fill-height >
+
 			   <v-layout
 		        row
 		        wrap
 		        full-width
 		        justify-center
 		       >
-		       		<v-flex xs12>
-		       			<p class="blockquote mb-5 pr-4">
-<h2 style="text-align: center;"><strong>Términos y Condiciones de Uso</strong></h2><p>&nbsp;</p><p><strong>INFORMACIÓN RELEVANTE</strong></p><p>Es requisito necesario para la adquisición de los productos que se ofrecen en este sitio, que lea y acepte los siguientes Términos y Condiciones que a continuación se redactan. El uso de nuestros servicios así como la compra de nuestros productos implicará que usted ha leído y aceptado los Términos y Condiciones de Uso en el presente documento. Todas los productos &nbsp;que son ofrecidos por nuestro sitio web pudieran ser creadas, cobradas, enviadas o presentadas por una página web tercera y en tal caso estarían sujetas a sus propios Términos y Condiciones. En algunos casos, para adquirir un producto, será necesario el registro por parte del usuario, con ingreso de datos personales fidedignos y definición de una contraseña.</p><p>El usuario puede elegir y cambiar la clave para su acceso de administración de la cuenta en cualquier momento, en caso de que se haya registrado y que sea necesario para la compra de alguno de nuestros productos. wwww.tururuta.com no asume la responsabilidad en caso de que entregue dicha clave a terceros.</p><p>Todas las compras y transacciones que se lleven a cabo por medio de este sitio web, están sujetas a un proceso de confirmación y verificación, el cual podría incluir la verificación del stock y disponibilidad de producto, validación de la forma de pago, validación de la factura (en caso de existir) y el cumplimiento de las condiciones requeridas por el medio de pago seleccionado. En algunos casos puede que se requiera una verificación por medio de correo electrónico.</p><p>Los precios de los productos ofrecidos en esta Tienda Online es válido solamente en las compras realizadas en este sitio web.</p><p><strong>LICENCIA</strong></p><p>tururuta&nbsp; a través de su sitio web concede una licencia para que los usuarios utilicen&nbsp; los productos que son vendidos en este sitio web de acuerdo a los Términos y Condiciones que se describen en este documento.</p><p><strong>USO NO AUTORIZADO</strong></p><p>En caso de que aplique (para venta de software, templetes, u otro producto de diseño y programación) usted no puede colocar uno de nuestros productos, modificado o sin modificar, en un CD, sitio web o ningún otro medio y ofrecerlos para la redistribución o la reventa de ningún tipo.</p><p><strong>PROPIEDAD</strong></p><p>Usted no puede declarar propiedad intelectual o exclusiva a ninguno de nuestros productos, modificado o sin modificar. Todos los productos son propiedad &nbsp;de los proveedores del contenido. En caso de que no se especifique lo contrario, nuestros productos se proporcionan&nbsp; sin ningún tipo de garantía, expresa o implícita. En ningún esta compañía será &nbsp;responsables de ningún daño incluyendo, pero no limitado a, daños directos, indirectos, especiales, fortuitos o consecuentes u otras pérdidas resultantes del uso o de la imposibilidad de utilizar nuestros productos.</p><p><strong>POLÍTICA DE REEMBOLSO Y GARANTÍA</strong></p><p>En el caso de productos que sean&nbsp; mercancías irrevocables no-tangibles, no realizamos reembolsos después de que se envíe el producto, usted tiene la responsabilidad de entender antes de comprarlo. &nbsp;Le pedimos que lea cuidadosamente antes de comprarlo. Hacemos solamente excepciones con esta regla cuando la descripción no se ajusta al producto. Hay algunos productos que pudieran tener garantía y posibilidad de reembolso pero este será especificado al comprar el producto. En tales casos la garantía solo cubrirá fallas de fábrica y sólo se hará efectiva cuando el producto se haya usado correctamente. La garantía no cubre averías o daños ocasionados por uso indebido. Los términos de la garantía están asociados a fallas de fabricación y funcionamiento en condiciones normales de los productos y sólo se harán efectivos estos términos si el equipo ha sido usado correctamente. Esto incluye:</p><p>– De acuerdo a las especificaciones técnicas indicadas para cada producto.<br>– En condiciones ambientales acorde con las especificaciones indicadas por el fabricante.<br>– En uso específico para la función con que fue diseñado de fábrica.<br>– En condiciones de operación eléctricas acorde con las especificaciones y tolerancias indicadas.</p><p><strong>COMPROBACIÓN ANTIFRAUDE</strong></p><p>La compra del cliente puede ser aplazada para la comprobación antifraude. También puede ser suspendida por más tiempo para una investigación más rigurosa, para evitar transacciones fraudulentas.</p><p><strong>PRIVACIDAD</strong></p><p>Este sitio web</a> wwww.tururuta.com garantiza que la información personal que usted envía cuenta con la seguridad necesaria. Los datos ingresados por usuario o en el caso de requerir una validación de los pedidos no serán entregados a terceros, salvo que deba ser revelada en cumplimiento a una orden judicial o requerimientos legales.</p><p>La suscripción a boletines de correos electrónicos publicitarios es voluntaria y podría ser seleccionada al momento de crear su cuenta.</p><p>tururuta reserva los derechos de cambiar o de modificar estos términos sin previo aviso.</p>
+            <v-layout row wrap mx-4 class="text-cosmos-black leading-normal">
+              <section class="w-full">
+                    <p class="subheading textpres3--text">
+                      Última actualización: 10 de abril de 2019
+                    </p>
+                    <p class="subheading textpres3--text">
+Lea estos Términos y condiciones ("Términos", "Términos y condiciones") cuidadosamente antes de utilizar el sitio web https://{{APP_NAME}}.com (el "Servicio").
+<br/><br/>
+Su acceso y uso del Servicio está condicionado a su aceptación y cumplimiento de estos Términos. Estos Términos se aplican a todos los visitantes, usuarios y otros que acceden o usan el Servicio.
+<br/><br/>
+Al acceder o utilizar el Servicio, usted acepta estar sujeto a estos Términos. Si no está de acuerdo con alguna parte de los términos, entonces no podrá acceder al Servicio.
+                    </p>
 
-
-
-
-<h2 style="text-align: center;"><strong>POLÍTICA DE PRIVACIDAD</strong></h2><p>&nbsp;</p><p>El presente Política de Privacidad establece los términos en que tururuta usa y protege la información que es proporcionada por sus usuarios al momento de utilizar su sitio web. Esta compañía está comprometida con la seguridad de los datos de sus usuarios. Cuando le pedimos llenar los campos de información personal con la cual usted pueda ser identificado, lo hacemos asegurando que sólo se empleará de acuerdo con los términos de este documento. Sin embargo esta Política de Privacidad puede cambiar con el tiempo o ser actualizada por lo que le recomendamos y enfatizamos revisar continuamente esta página para asegurarse que está de acuerdo con dichos cambios.</p><p><strong>Información que es recogida</strong></p><p>Nuestro sitio web podrá recoger información personal por ejemplo: Nombre,&nbsp; información de contacto como&nbsp; su dirección de correo electrónica e información demográfica. Así mismo cuando sea necesario podrá ser requerida información específica para procesar algún pedido o realizar una entrega o facturación.</p><p><strong>Uso de la información recogida</strong></p><p>Nuestro sitio web emplea la información con el fin de proporcionar el mejor servicio posible, particularmente para mantener un registro de usuarios, de pedidos en caso que aplique, y mejorar nuestros productos y servicios. &nbsp;Es posible que sean enviados correos electrónicos periódicamente a través de nuestro sitio con ofertas especiales, nuevos productos y otra información publicitaria que consideremos relevante para usted o que pueda brindarle algún beneficio, estos correos electrónicos serán enviados a la dirección que usted proporcione y podrán ser cancelados en cualquier momento.</p><p>tururuta está altamente comprometido para cumplir con el compromiso de mantener su información segura. Usamos los sistemas más avanzados y los actualizamos constantemente para asegurarnos que no exista ningún acceso no autorizado.</p><p><strong>Cookies</strong></p><p>Una cookie se refiere a un fichero que es enviado con la finalidad de solicitar permiso para almacenarse en su ordenador, al aceptar dicho fichero se crea y la cookie sirve entonces para tener información respecto al tráfico web, y también facilita las futuras visitas a una web </a> recurrente. Otra función que tienen las cookies es que con ellas las web pueden reconocerte individualmente y por tanto brindarte el mejor servicio personalizado de su web.</p><p>Nuestro sitio web</a> emplea las cookies para poder identificar las páginas que son visitadas y su frecuencia. Esta información es empleada únicamente para análisis estadístico y después la información se elimina de forma permanente. Usted puede eliminar las cookies en cualquier momento desde su ordenador. Sin embargo las cookies ayudan a proporcionar un mejor servicio de los sitios web, estás no dan acceso a información de su ordenador ni de usted, a menos de que usted así lo quiera y la proporcione directamente. Usted puede aceptar o negar el uso de cookies, sin embargo la mayoría de navegadores aceptan cookies automáticamente pues sirve para tener un mejor servicio web. También usted puede cambiar la configuración de su ordenador para declinar las cookies. Si se declinan es posible que no pueda utilizar algunos de nuestros servicios.</p><p><strong>Enlaces a Terceros</strong></p><p>Este sitio web pudiera contener en laces a otros sitios que pudieran ser de su interés. Una vez que usted de clic en estos enlaces y abandone nuestra página, ya no tenemos control sobre al sitio al que es redirigido y por lo tanto no somos responsables de los términos o privacidad ni de la protección de sus datos en esos otros sitios terceros. Dichos sitios están sujetos a sus propias políticas de privacidad por lo cual es recomendable que los consulte para confirmar que usted está de acuerdo con estas.</p><p><strong>Control de su información personal</strong></p><p>En cualquier momento usted puede restringir la recopilación o el uso de la información personal que es proporcionada a nuestro sitio web.&nbsp; Cada vez que se le solicite rellenar un formulario, como el de alta de usuario, puede marcar o desmarcar la opción de recibir información por correo electrónico. &nbsp;En caso de que haya marcado la opción de recibir nuestro boletín o publicidad usted puede cancelarla en cualquier momento.</p><p>Esta compañía no venderá, cederá ni distribuirá la información personal que es recopilada sin su consentimiento, salvo que sea requerido por un juez con un orden judicial.</p><p>tururuta Se reserva el derecho de cambiar los términos de la presente Política de Privacidad en cualquier momento.</p>
-		       			</p>
-
-		       		</v-flex>
+                <v-layout row wrap class="doc-style content">
+                  <v-flex xs12>
+                    <span class="display-1 textpres2--text font-weight-black">Cuentas</span>
+                    <p class="subheading textpres3--text">
+Cuando crea una cuenta con nosotros, debe proporcionarnos información precisa, completa y actualizada en todo momento. El no hacerlo constituye una violación de los Términos, que puede resultar en la terminación inmediata de su cuenta en nuestro Servicio.
+<br/><br/>
+Usted es responsable de salvaguardar la contraseña que utiliza para acceder al Servicio y de cualquier actividad o acción bajo su contraseña, ya sea que su contraseña sea con nuestro Servicio o un servicio de terceros.
+<br/><br/>
+Usted acepta no revelar su contraseña a terceros. Debe notificarnos de inmediato en cuanto tenga conocimiento de cualquier violación de seguridad o uso no autorizado de su cuenta.
+                    </p>
+                  </v-flex>
+                  <v-flex xs12>
+                    <span class="display-1 textpres2--text font-weight-black">Enlaces a otros sitios web</span>
+                    <p class="subheading textpres3--text">
+Nuestro Servicio puede contener enlaces a sitios web o servicios de terceros que no son propiedad ni están controlados por el propietario del sitio.
+<br/><br/>
+El propietario del sitio no tiene control ni asume ninguna responsabilidad por el contenido, las políticas de privacidad o las prácticas de los sitios web o servicios de terceros. Además, reconoce y acepta que el propietario del sitio no será responsable, directa o indirectamente, de cualquier daño o pérdida causada o supuestamente causada por o en relación con el uso o la confianza en dicho contenido, bienes o servicios disponibles en oa través de cualquiera de dichos sitios web o servicios.
+<br/><br/>
+Le recomendamos encarecidamente que lea los términos y condiciones y las políticas de privacidad de los sitios web o servicios de terceros que visite.
+                    </p>
+                  </v-flex>
+                  <v-flex xs12>
+                    <span class="display-1 textpres2--text font-weight-black">Terminación</span>
+                    <p class="subheading textpres3--text">
+Podemos cancelar o suspender el acceso a nuestro Servicio de inmediato, sin previo aviso ni responsabilidad, por cualquier motivo, incluso sin limitación, si incumple los Términos.
+<br/><br/>
+Todas las disposiciones de los Términos que, por su naturaleza, deben sobrevivir a la rescisión, sobrevivirán a la finalización, incluidas, entre otras, las disposiciones de propiedad, exenciones de responsabilidad de la garantía, indemnización y limitaciones de responsabilidad.
+<br/><br/>
+Podemos cancelar o suspender su cuenta inmediatamente, sin previo aviso ni responsabilidad, por cualquier motivo, incluso sin limitación, si incumple los Términos.
+<br/><br/>
+Al finalizar, su derecho a utilizar el Servicio cesará de inmediato. Si desea cancelar su cuenta, simplemente puede dejar de usar el Servicio.
+<br/><br/>
+Todas las disposiciones de los Términos que, por su naturaleza, deben sobrevivir a la rescisión, sobrevivirán a la finalización, incluidas, entre otras, las disposiciones de propiedad, exenciones de responsabilidad de la garantía, indemnización y limitaciones de responsabilidad.
+                    </p>
+                  </v-flex>
+                  <v-flex xs12>
+                    <span class="display-1 textpres2--text font-weight-black">Ley que rige</span>
+                    <p class="subheading textpres3--text">
+Estos Términos se regirán e interpretarán de acuerdo con las leyes de Ecuador, sin tener en cuenta sus disposiciones de conflicto de leyes.
+<br/><br/>
+Nuestra falta de hacer cumplir cualquier derecho o disposición de estos Términos no se considerará una renuncia a esos derechos. Si alguna disposición de estos Términos se considera inválida o inaplicable por un tribunal, las disposiciones restantes de estos Términos permanecerán en vigor. Estos Términos constituyen el acuerdo completo entre nosotros con respecto a nuestro Servicio, y sustituyen y reemplazan cualquier acuerdo anterior que podamos tener entre nosotros con respecto al Servicio.
+                    </p>
+                  </v-flex>
+                  <v-flex xs12>
+                    <span class="display-1 textpres2--text font-weight-black">Indemnidad</span>
+                    <p class="subheading textpres3--text">
+Usted acepta indemnizar y mantener inofensivo al propietario del sitio por cualquier reclamo, acción o juicio de terceros, así como por los gastos, responsabilidades, daños, liquidaciones o cargos relacionados derivados de su uso o mal uso del Software, o una violación de cualquier Términos de esta licencia.
+                    </p>
+                  </v-flex>
+                  <v-flex xs12>
+                    <span class="display-1 textpres2--text font-weight-black">Renuncia de garantía</span>
+                    <p class="subheading textpres3--text">
+El software se proporciona "tal cual", sin garantía de ningún tipo, explícita o implícita, incluidas, entre otras, garantías de calidad, rendimiento, no infracción, comercialización o idoneidad para un fin particular. Además, el propietario del sitio no garantiza que el software o cualquier servicio relacionado siempre estará disponible.
+                    </p>
+                  </v-flex>
+                  <v-flex xs12>
+                    <span class="display-1 textpres2--text font-weight-black">Limitaciones de responsabilidad</span>
+                    <p class="subheading textpres3--text">
+Usted asume todos los riesgos asociados con la instalación y el uso del software. En ningún caso, los autores o los titulares de derechos de autor del software serán responsables de reclamaciones, daños u otras responsabilidades derivadas de, fuera de, o en relación con el software. Los titulares de las licencias son los únicos responsables de determinar la conveniencia de su uso y asumen todos los riesgos asociados con su uso, incluidos, entre otros, los riesgos de errores en los programas, daños al equipo, pérdida de datos o programas de software, o falta de disponibilidad o interrupción de las operaciones.
+                    </p>
+                  </v-flex>
+                  <v-flex xs12>
+                    <span class="display-1 textpres2--text font-weight-black">Cambios</span>
+                    <p class="subheading textpres3--text">
+Nos reservamos el derecho, a nuestra entera discreción, de modificar o reemplazar estos Términos en cualquier momento. Si una revisión es material, intentaremos proporcionar un aviso de al menos 30 días antes de que los nuevos términos entren en vigencia. Lo que constituye un cambio material se determinará a nuestra sola discreción.
+                    </p>
+                  </v-flex>
+                  <v-flex xs12>
+                    <span class="display-1 textpres2--text font-weight-black">Contáctenos</span>
+                    <p class="subheading textpres3--text">
+Si tiene alguna pregunta sobre estos Términos, contáctenos.
+                    </p>
+                  </v-flex>
+                </v-layout>
+              </section>
+             </v-layout>
 		       </v-layout>
-		      </v-container>
 	   	</section>
+	   </div>
 	   	<app_footer></app_footer>
 	 </div>
 </template>
@@ -43,6 +122,8 @@
 <script>
 import app_menu from '../Menu'
 import app_footer from '../Footer'
+require('../../../static/css/style_doc.css')
+
 	import { HTTP, APP_NAME } from '../../app.config';
   export default {
    components: { app_menu, app_footer },
