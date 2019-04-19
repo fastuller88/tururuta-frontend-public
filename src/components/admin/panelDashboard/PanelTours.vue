@@ -101,7 +101,7 @@
             <v-flex xs12 text-xs-center>
               <v-progress-circular :size="20" :width="2" indeterminate color="gris"></v-progress-circular>
               <v-flex xs12 text-xs-center mt-1>
-                <small class="gris--text">Cargado datos...</small>
+                <small class="gris--text">Cargando datos...</small>
               </v-flex>
             </v-flex>
           </v-layout>
