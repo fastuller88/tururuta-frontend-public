@@ -341,7 +341,7 @@ export default {
     getData() {
       this.isCompleted = false;
       //console.log(moment(this.dateDeparture).isValid())
-      console.log(moment());
+      //console.log(moment());
       let shortdate = moment(this.dateDeparture, "DD-MM-YYYY").isValid() ? moment(this.dateDeparture, "DD-MM-YYYY").format("DD-MM-YYYY") : '';
       let tourId = this.$route.query.tour ? this.$route.query.tour : '';
       this.isQueryListaPassangers = tourId != '';
@@ -386,7 +386,7 @@ export default {
           this.isCompleted = true;
           let result = response.data;
           this.listTickets = result;
-          //console.log(response);
+          console.log(response);
           if (this.listTracks.length == 0) {
             _.each(this.listTickets, ticket => {
               traksNames.push(ticket.track)

@@ -108,6 +108,7 @@ import PanelSteps from './panelDashboard/PanelSteps';
 import store from '../../store'
 import { APIENDPOINT, URLWEB, HTTP } from '../../app.config';
 import Menu from './MainMenu'
+import moment from 'moment'
 export default {
   name: 'dashboard',
   components: {
@@ -140,7 +141,7 @@ export default {
       if(date)
           this.date = date;
       else 
-          this.date = new Date().toISOString().substr(0, 10);
+          this.date = moment().format("YYYY-MM-DD");
     }    
   },
   methods: {
@@ -169,9 +170,11 @@ export default {
     if(dateQuery)
       this.date = dateQuery
     else
-      this.date = new Date().toISOString().substr(0, 10);
+      this.date = moment().format("YYYY-MM-DD");
 
-    console.log(this.date)
+    //console.log(moment().format("YYYY-MM-DD"))
+
+    //this.$router.push("?date="+this.date)
 
     HTTP.get('admin/company/' + this.companyId)
       .then(response => {
