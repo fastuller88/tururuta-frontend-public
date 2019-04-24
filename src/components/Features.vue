@@ -128,7 +128,7 @@
                       <span class=" textpres2--text  headline font-weight-bold">Reservas en tiempo real</span>
                     </v-flex>
                     <v-flex xs12 mt-2>
-                      <span class="text-idea textpres3--text">No importa si tus reservas son en ventanilla o en línea, con {{APP_NAME}} sabrás en cada instante extactamente el estado de las reservas de tus recorridos.</span>
+                      <span class="text-idea textpres3--text">No importa si tus reservas son en ventanilla o en línea, con {{APP_NAME}} sabrás en cada instante exactamente el estado de las reservas de tus recorridos.</span>
                     </v-flex>
                   </v-layout>
                 </v-card>
