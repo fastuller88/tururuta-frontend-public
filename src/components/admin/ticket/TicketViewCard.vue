@@ -15,6 +15,7 @@
 				</v-flex>
 				<v-flex xs2>
 					<span>{{data.track}}</span><br/>
+					<!-- <small class="gris--text">{{data.name}}</small><br/> -->
 					<small class="gris--text">{{data.route.name}}</small><br/>
 					<small class="gris--text">Partida: {{convertFormatDate(data.shortdate)}}</small><br/>
 					<small class="gris--text">Hora: {{data.departure}}</small><br/>
