@@ -26,7 +26,7 @@
       <v-card-text class="py-0">
         <v-timeline align-top dense>
           <v-timeline-item v-if="tour.status == 'ontime' || onTime == 'all'" :color="tour.status == 'let' ? 'grey' : tour.color" small :icon="tour.status == 'let' ? 'close' : ''" v-for="tour in tours">
-            <v-layout pt-3>
+            <v-layout row pt-3>
               <v-flex xs3>
                 <div>
                   <strong class="negro--text">{{tour.departure}} - {{getArrivalTime(tour.arrival_time)}}</strong>
@@ -37,7 +37,7 @@
                   <small>{{tour.unity ? tour.unity.owner : ''}}</small>
                 </div>
               </v-flex>
-              <v-flex xs6>
+              <v-flex xs5>
                 <router-link :to="link(tour)" class="link-blue" v-if="tour.status == 'ontime'">
                   <strong>{{tour.tramo}}</strong>
                 </router-link>
@@ -56,7 +56,7 @@
                   </router-link>
                 </div>
               </v-flex>
-              <v-flex>
+              <v-flex xs4 pl-4>
                 <v-card color="white" elevation="0">
                   <v-layout row wrap pa-2>
                     <v-flex xs6>
