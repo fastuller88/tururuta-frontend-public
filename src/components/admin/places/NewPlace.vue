@@ -333,6 +333,7 @@ export default {
 		submit(isNew) {
 			//console.log(this.place)
 			//let prefix = this.place.street == '' :
+			console.log(this.place)
 			if (this.$refs.formPlaces.validate() && this.place.latlng) {
 				this.isLoadigTimeZone = true;
 				let name = this.place.nameStation;
@@ -485,7 +486,7 @@ export default {
 					this.place.city = nom;
 					this.place.administrative = direccion.address.state;
 					this.place.country = direccion.address.country;
-					this.place.county = direccion.address.county;
+					this.place.county = _.has(address, "county") ? direccion.address.county : direccion.address.city;
 					this.place.postcode = direccion.address.postcode;
 					this.place.street = direccion.address.road;
 					this.place.name = this.totalName;
