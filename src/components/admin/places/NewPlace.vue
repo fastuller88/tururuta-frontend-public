@@ -60,6 +60,7 @@
 									<v-flex xs12>
 										<v-select
 											:items="itemsTipoParadas"
+											item-value="value" item-text="name"
 											v-model="place.type"
 											label="Tipo"
 											outline
@@ -186,7 +187,11 @@ export default {
 			mboxMapNewPlace: null,
 			descripcion: null,
 			estacion: null,
-			itemsTipoParadas: ["Terminal Terrestre", "Oficina", "Aeropuerto",'Parada', 'Estación'],
+			itemsTipoParadas: [{name:"Terminal Terrestre", value:"Terminal Terrestre"}, 
+			{name:"Oficina",  value:"Oficina"}, 
+			{name:"Aeropuerto",  value:"Aeropuerto"},
+			{name:'Parada',  value:"Parada"}, 
+			{name:'Estación',  value:"Estacion"}],
 			isVisible: false,
 			isValid: false,
 			totalName: "",
@@ -350,8 +355,10 @@ export default {
 					.replace("estacion", "")
 					.replace("estación", "")
 					.replace("Estación", "");
+				let typeRename = this.place.type == 'Estacion' ? 'Estación' : this.place.type; 
 				this.place.nameStation = name.trim();
-				this.place.name = this.place.type + " " + name.trim();
+				this.place.name = typeRename + " " + name.trim();
+													console.log(this.place.name)
 				this.place.label =
 					this.place.name +
 					", " +

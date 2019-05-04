@@ -49,7 +49,7 @@
 	          				<v-layout row wrap>
 		          			<v-flex xs12>
 		          				<v-icon color="primary">{{getIcon(place.type)}}</v-icon>
-		          				<span class="subheading ml-2 highlighted">{{place.type}}</span>
+		          				<span class="subheading ml-2 highlighted">{{getTypePlace(place.type)}}</span>
 		          			</v-flex>
 		          			<v-flex xs12>
 		          				<span>{{place.label}}</span>
@@ -223,6 +223,9 @@ export default {
 		L.mapbox.accessToken = MBOX_ACC_TOKEN;
 	},
 	methods: {
+		getTypePlace(type){
+			return type == 'Estacion' ? 'Estación' : type;
+		},
     showError(){
       this.$notify({
         title: "Error",
@@ -299,7 +302,7 @@ export default {
 	  },
 		getIcon(type){
 			console.log(type)
-			return type == "Aeropuerto" ? 'local_airport' : type == 'Terminal Terrestre' ? 'directions_bus' : type == 'Oficina' ? 'domain' : type == 'Estación' ? 'train' : 'place'
+			return type == "Aeropuerto" ? 'local_airport' : type == 'Terminal Terrestre' ? 'directions_bus' : type == 'Oficina' ? 'domain' : type == 'Estacion' ? 'train' : 'place'
 
 		},
 		goto(){
@@ -308,7 +311,7 @@ export default {
 		generatePoint(stop){
 			let type = stop.type;
 
-			let icon = type == "Aeropuerto" ? 'airport' : type == 'Terminal Terrestre' ? 'bus' : type == 'Oficina' ? 'place-of-worship'  : type == 'Estación' ? 'rail': 'marker'
+			let icon = type == "Aeropuerto" ? 'airport' : type == 'Terminal Terrestre' ? 'bus' : type == 'Oficina' ? 'place-of-worship'  : type == 'Estacion' ? 'rail': 'marker'
 
 			let point = {
 				type: "Feature",
