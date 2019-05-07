@@ -13,7 +13,7 @@
     <div class="card-resumen-summary-inside">
       <v-layout row wrap>
         <v-flex d-felx xs6 text-xs-left>
-          <img v-show="horario.company.logo" height="45px" :src="url+horario.company.logo"></img><br />
+          <img v-show="horario.company.logo" height="45px" :src="horario.company.logo"></img><br />
         </v-flex>
         <v-flex d-felx xs6 text-xs-right>
           <span class="subheading">{{horario.company.name}}</span>
