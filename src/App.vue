@@ -42,13 +42,13 @@ export default {
 [v-cloak] {
   display: none;
 }
-
+/*
 @import url('https://fonts.googleapis.com/css?family=Dosis:200,300,400,500,600,700,800');
 
 
 
 .application {
   font-family: 'Dosis', sans-serif;
-}
+}*/
 
 </style>

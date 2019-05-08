@@ -279,43 +279,43 @@ background-image: linear-gradient(to top, #e9eeff, #fff);
 
 .text-why {
   font-size: 18px;
-  line-height: 24px;
+  /*line-height: 24px;*/
   color: #484848;
   font-weight: 300 !important;
-  font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif !important;
+  /*font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif !important;*/
   text-align: left;
 }
 
 .text-idea{
   font-size: 17px;
-  line-height: 24px;
+  /*line-height: 24px;*/
   color: #484848;
   font-weight: 300 !important;
-  font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif !important;
+  /*font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif !important;*/
   text-align: left;
 }
 
 .title-why {
-  line-height: 24px;
+  /*line-height: 24px;*/
   color: #484848;
   font-weight: 700 !important;
-  font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif !important;
+  /*font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif !important;*/
   text-align: left;
 }
 
 .title-head display-2 {
-  line-height: 24px;
+  /*line-height: 24px;*/
   color: #484848;
   font-weight: 600 !important;
-  font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif !important;
+  /*font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif !important;*/
   text-align: left;
 }
 
 .title-why-h2 {
-  line-height: 24px;
+  /*line-height: 24px;*/
   color: #484848;
   font-weight: 600 !important;
-  font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif !important;
+  /*font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif !important;*/
   text-align: left;
 }
 

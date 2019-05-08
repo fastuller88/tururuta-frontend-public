@@ -5,6 +5,7 @@ import VueResource from 'vue-resource'
 import App from './App'
 import router from './router'
 import Vuetify from 'vuetify'
+import theme from './theme'
 import store from './store'
 // import i18n from 'voo-i18n'
 import ElementUI from 'element-ui'
@@ -16,6 +17,7 @@ import VueProgressBar from 'vue-progressbar'
 import VueI18n from 'vue-i18n'
 
 import 'vuetify/dist/vuetify.min.css' // Ensure you are using css-loader
+import './stylus/main.styl'
 
 import '../static/theme-primary/index.css'
 import 'vue-material-design-icons/styles.css'
@@ -91,62 +93,9 @@ const i18n = new VueI18n({
 	numberFormats
 })
 
-Vue.use(Vuetify, {
-	theme: {
-		// primaryold: '#431195',
-		primaryold: '#5151c9',
-		// primary: '#007eff',
-		primary: '#5151c9',
-		secondary: '#565db6',
-		accent: '#e36209',
-		// error: '#ff595e',
-		error: '#e04f69',
-		// error: '#ff595e',
-		info: '#dbedff',
-
-		success: '#50514F',
-		warning: '#307eb5',
-		gris: '#666666',
-		gris3: '#eaeaea',
-		buscar: '#ff595e',
-		verde: '#007D83',
-		fly: '#fd9426',
-		azul: '#007eff',
-		negro: '#24292e',
-		azul2: '#0366d6',
-		gris2: '#586069',
-		amarillo: '#f1e05a',
-		applecore: '#77c9d4',
-		marine: '#57bc90',
-		forest: '#14351a',
-		sleekgrey: '#a5a5af',
-		applecore2: '#dcc7aa',
-		citrus: '#f7c331',
-		blueberry: '#6b7a8f',
-		sand: '#eab364',
-		carbon: '#a9a9a9',
-		turquoise: '#acbd78',
-		sea: '#92aac7',
-		greygit: '#f6f8fa',
-		bluego: '#132968',
-		info2: '#586069',
-		btndialog: '#666666',
-		header: '#fafbfc',
-		greengit: '#28a745',
-		gris4: '#bdbdbd',
-		textalgolia: '#132968',
-		textpres: '#3e396b',
-		textpres2: '#3a416f',
-		textpres3: '#5d6494',
-		greealg: '#3ab2bd',
-		violetalg: '#ae3e88',
-		yellowalg: '#ec8b63',
-		orangealg: '#ed5a6a',
-		colorlogo: '#5468ff',
-		greencompletion: '#4fab5e'
-
-	}
-})
+Vue.use(Vuetify,
+	{theme}
+)
 
 Vue.config.productionTip = false
 
