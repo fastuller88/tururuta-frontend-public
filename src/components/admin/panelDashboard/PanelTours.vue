@@ -32,7 +32,7 @@
                 <div>
                   <v-icon small :color="tour.unity ? tour.unity.color : ''">fas fa-rocket</v-icon>
                   <span class="negro--text caption font-weight-black">{{tour.unity ? tour.unity.number : ''}}</span>
-                  <small v-if="tour.unity.owner" :class="tour.unity ? 'negro--text' : 'buscar--text'">{{tour.unity ? tour.unity.owner : ''}}</small>
+                  <small v-if="tour.unity" :class="tour.unity ? 'negro--text' : 'buscar--text'">{{tour.unity ? tour.unity.owner : ''}}</small>
                   <router-link :to="link(tour)" v-else class="link-blue">
                     <small :class="tour.unity ? 'negro--text' : 'buscar--text'">{{'Transporte no asignado'}}</small>
                   </router-link>
