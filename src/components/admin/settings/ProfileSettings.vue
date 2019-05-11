@@ -92,7 +92,7 @@
                         <v-switch
                           color="greengit"
                           :disabled = "data.status !== 'valid'"
-                          v-model="data.private"
+                          v-model="isVisible"
                           hide-details
                         ></v-switch>
                          <br/>
@@ -177,6 +177,7 @@ export default {
         }
       };
     return {
+      isVisible: false,
       keyMenu :'1',
       enabledDomain: true,
       snackbar: false,
@@ -287,13 +288,13 @@ export default {
       let data = {
         id: this.data._id,
         data: {
-          private: !this.data.private,
+          private: !this.isVisible,
         }
       }
       HTTP.post('admin/company', data)
         .then(response => {
           this.showInfo("Has cambiado la visibilidad de tu empresa");
-          localStorage.setItem('private', !this.data.private)
+          localStorage.setItem('private', !this.isVisible)
           this.keyMenu = this.keyMenu + 1;
         }).catch(e=>{
           this.$store.dispatch('emitError', e);
@@ -324,6 +325,7 @@ export default {
       HTTP.get('admin/company/' + this.companyId)
         .then(response => {
           this.data = response.data.company
+          this.isVisible = !this.data.private;
           //console.log(this.data)
           this.originalDomain =  this.data.domain;
           if (this.data.logo == "") {

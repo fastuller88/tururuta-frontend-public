@@ -242,7 +242,8 @@ export default {
         if (ticket.status == 'paid') {
           return {
             pasajero: ticket.passanger ? ticket.passanger.name + ' ' + ticket.passanger.last_name : '',
-            asiento: ticket.passanger.number,
+            asi: ticket.passanger.number,
+            iden: ticket.passanger ? ticket.passanger.identity_type + ' ' + ticket.passanger.identity_number : '',
             tramo: ticket.track,
             agente: ticket.seller.name
           }
@@ -252,7 +253,7 @@ export default {
         return ticket ? true : false;
       })
 
-      result = _.sortBy(result, 'asiento');
+      result = _.sortBy(result, 'asi');
       return _.map(result, ticket => {
         ticket.n = contador++;
         return ticket;
@@ -267,7 +268,7 @@ export default {
           fecha_venta: moment(ticket.date_created).format("DD-MM-YYYY"),
           fecha_salida: moment(ticket.shortdate).format("DD-MM-YYYY"),
           pasajero: ticket.passanger ? ticket.passanger.name + ' ' + ticket.passanger.last_name : '',
-          asiento: ticket.passanger ? ticket.passanger.number : '',
+          asi: ticket.passanger ? ticket.passanger.number : '',
           tramo: ticket.track,
           agente: ticket.seller.name,
           estado: ticket.status == 'paid' ? 'pagado' : ticket.status == 'cancelled' ? 'cancelado' : ticket.status == 'checking' ? 'observado' : 'nosep',
@@ -306,10 +307,10 @@ export default {
         dataToPrint = this.makeListPassanger();
         //console.log(dataToPrint)
         // titleToPrint = "Lista de pasajeros " + this.listTickets[0].departure + " " + moment(this.listTickets[0].shortdate).format("DD-MM-YYYY");
-        title = "Lista de pasajeros " + this.listTickets[0].departure + " " + moment(this.listTickets[0].shortdate).format("DD-MM-YYYY") + " ** Transporte: [" + this.listTickets[0].unity.number + "] " + this.listTickets[0].unity.owner + " ** Ruta: " + this.listTickets[0].route.name;
+        title = "Lista de pasajeros " + this.listTickets[0].departure + " " + moment(this.listTickets[0].shortdate).format("DD-MM-YYYY") + " ** Transporte: [" + this.listTickets[0].unity.number + "] " + this.listTickets[0].unity.owner + " ** Ruta: " + this.listTickets[0].route.name + " ** Placa: " + (this.listTickets[0].unity.plate || '') + " ** Conductor: " + (this.listTickets[0].driver ? this.listTickets[0].driver.name : '') + ' **';
         titleToPrint = title;
         // propertiesToPrint = ['asiento', 'pasajero', 'tramo', 'agente'];
-        propertiesToPrint = ['asiento', 'pasajero', 'tramo'];
+        propertiesToPrint = ['asi', 'pasajero', 'iden', 'tramo'];
       } else {
         dataToPrint = this.makeListReport();
         titleToPrint = "Reporte boletos";

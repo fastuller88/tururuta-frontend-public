@@ -6,9 +6,9 @@
         <v-layout row wrap>
           <v-flex xs12 mb-3>
             <div class="subhead">
-            <router-link :to="'/'+COMPANY_DOMAIN+'/admin'" class="headline link">
-              Administración ·
-            </router-link>                
+              <router-link :to="'/'+COMPANY_DOMAIN+'/admin'" class="headline link">
+                Administración ·
+              </router-link>
               <span class="headline">Vehículos</span><br />
               <span class="gris--text subheading">Listado de vehículos de tu empresa</span><br />
             </div>
@@ -20,56 +20,56 @@
             <span class="negro--text subheading highlighted">Vehículos</span><span class="ml-1 counter">{{listUnitys.length}}</span>
           </v-flex>
           <v-flex xs12 sm3 ma-0 pa-0 text-xs-right>
-            <v-btn v-if="$can('create', 'transports')" medium @click="newUnity"  class="button-primary justify-end" dark>Nuevo vehículo</v-btn>
+            <v-btn v-if="$can('create', 'transports')" medium @click="newUnity" class="button-primary justify-end" dark>Nuevo vehículo</v-btn>
           </v-flex>
           <v-flex xs12 mb-3>
             <v-divider></v-divider>
           </v-flex>
           <v-flex xs12 v-if="isVisbleNew">
             <v-card flat class="card-resultado pa-3">
-              <v-form
-                ref="formUnity"
-                lazy-validation
-              >
-              <v-layout row wrap>
-                <v-flex xs12 text-xs-left selected="false">
-                  <v-chip :color="backgroundChip" text-color="white">{{form.number == '' ? '###' : form.number}}</v-chip>
-                </v-flex>
-                <v-flex xs2>
-                  <v-text-field label="N° vehículo" v-model="form.number" :rules="[rules.required, rules.numero_unico,  rules.maxtext]" outline></v-text-field>
-                </v-flex>
-                <v-flex xs5>
-                  <v-text-field label="Nombre propietario"  counter="40" v-model="form.owner" :rules="[rules.required, rules.max]" outline></v-text-field>
-                </v-flex>
-                <v-flex xs5>
-                  <v-text-field label="Empresa" v-model="form.company" :rules="[rules.required, rules.max]"  disabled outline></v-text-field>
-                </v-flex>
-                <v-flex xs2>
-                  <v-select :items="typeTransports" item-value="value" item-text="name" return-object v-model="form.type" :rules="[rules.required]" label="Tipo" outline></v-select>
-                </v-flex>                
-<!--                 <v-flex xs3>
+              <v-form ref="formUnity" lazy-validation>
+                <v-layout row wrap>
+                  <v-flex xs12 text-xs-left selected="false">
+                    <v-chip :color="backgroundChip" text-color="white">{{form.number == '' ? '###' : form.number}}</v-chip>
+                  </v-flex>
+                  <v-flex xs2>
+                    <v-text-field label="N° vehículo" v-model="form.number" :rules="[rules.required, rules.numero_unico,  rules.maxtext]" outline></v-text-field>
+                  </v-flex>
+                  <v-flex xs2>
+                    <v-text-field label="Placa" v-model="form.plate" :rules="[rules.required]" outline></v-text-field>
+                  </v-flex>
+                  <v-flex xs4>
+                    <v-text-field label="Nombre propietario" counter="40" v-model="form.owner" :rules="[rules.required, rules.max]" outline></v-text-field>
+                  </v-flex>
+                  <v-flex xs4>
+                    <v-text-field label="Empresa" v-model="form.company" :rules="[rules.required, rules.max]" disabled outline></v-text-field>
+                  </v-flex>
+                  <v-flex xs2>
+                    <v-select :items="typeTransports" item-value="value" item-text="name" return-object v-model="form.type" :rules="[rules.required]" label="Tipo" outline></v-select>
+                  </v-flex>
+                  <!--                 <v-flex xs3>
                   <v-select :items="items" @change="handleChangeFloors(form.floor)"  v-model="form.floor" :rules="[rules.required]" label="Pisos" outline></v-select>
                 </v-flex> -->
-                <v-flex xs3 v-for="item, index in form.seats">
-                  <v-text-field v-on:keyup="handlerChangeNumberSeat" v-model="item.number" mask="###" :label="'Cantidad de asientos'" :rules="[rules.required, rules.minseats]" outline></v-text-field>
-                </v-flex>
-              </v-layout>
-              <v-card-actions>
-                <v-layout row wrap class="justify-start align-top">
-                  <v-flex xs12 md6 v-if="showBusType">
-                    <small class="gris--text">Puedes usar esta distribición estándar de asientos . Si quieres personalizar esta distribución, comunícate con nosotros <strong class="text-lowercase primary--text">service@{{APP_NAME}}.com</strong></small><br/>
-                    <BusDefault :key="keyBus" :seats="form.seats[0].number"></BusDefault>
+                  <v-flex xs3 v-for="item, index in form.seats">
+                    <v-text-field v-on:keyup="handlerChangeNumberSeat" v-model="item.number" mask="###" :label="'Cantidad de asientos'" :rules="[rules.required, rules.minseats]" outline></v-text-field>
                   </v-flex>
-                  <v-spacer></v-spacer>
-                  <v-btn class="button-secondary" @click="cancel()">Cancelar</v-btn>
-                  <v-btn class="button-completion" @click="submit">Crear Vehículo</v-btn>
-              </v-layout>
-              </v-card-actions>
-            </v-form>
+                </v-layout>
+                <v-card-actions>
+                  <v-layout row wrap class="justify-start align-top">
+                    <v-flex xs12 md6 v-if="showBusType">
+                      <small class="gris--text">Puedes usar esta distribución estándar de asientos . Si quieres personalizar esta distribución, comunícate con nosotros <strong class="text-lowercase primary--text">service@{{APP_NAME}}.com</strong></small><br />
+                      <BusDefault :key="keyBus" :seats="form.seats[0].number"></BusDefault>
+                    </v-flex>
+                    <v-spacer></v-spacer>
+                    <v-btn class="button-secondary" @click="cancel()">Cancelar</v-btn>
+                    <v-btn class="button-completion" @click="submit">Crear Vehículo</v-btn>
+                  </v-layout>
+                </v-card-actions>
+              </v-form>
             </v-card>
           </v-flex>
           <v-flex xs12 mt-3>
-            <v-data-table :headers="headers" :items="listUnitys" hide-actions class="elevation-0"  item-key="_id">
+            <v-data-table :headers="headers" :items="listUnitys" hide-actions class="elevation-0" item-key="_id">
               <template slot="no-data">
                 <v-layout my-3 justify-center align-center row wrap class="box-no-result">
                   <v-flex xs6 text-xs-center>
@@ -82,6 +82,7 @@
                   <td class="text-xs-center">
                     <v-chip :color="props.item.color" text-color="white">{{props.item.number}}</v-chip>
                   </td>
+                  <td>{{props.item.plate }}</td>                  
                   <td>{{props.item.owner }}</td>
                   <td class="text-xs-left">{{ props.item.floor}}</td>
                   <td class="text-xs-center">
@@ -98,46 +99,41 @@
                 </tr>
               </template>
               <template slot="expand" slot-scope="props">
-            <v-card flat class="pa-5">
-              <v-form
-                ref="formUnityUpdate"
-                lazy-validation
-              >
-              <v-layout row wrap>
-                <v-flex xs12 text-xs-left selected="false">
-                  <v-chip :color="formUpdate.color" text-color="white">{{formUpdate.number}}</v-chip>
-                </v-flex>
-                <v-flex xs2>
-                  <v-text-field readonly label="N° Unidad" v-model="formUpdate.number" :rules="[rules.required, rules.numero_unico,  rules.maxtext]" outline></v-text-field>
-                </v-flex>
-                <v-flex xs5>
-                  <v-text-field label="Nombre propietario"  counter="40" v-model="formUpdate.owner" :rules="[rules.required, rules.max]" outline></v-text-field>
-                </v-flex>
-                <v-flex xs5>
-                  <v-text-field label="Empresa" v-model="formUpdate.company" :rules="[rules.required, rules.max]"  disabled outline></v-text-field>
-                </v-flex>
-                <v-flex xs2>
-                  <v-select :items="typeTransports" item-value="value" item-text="name" return-object v-model="formUpdate.type" :rules="[rules.required]" label="Tipo" outline></v-select>
-                </v-flex>                  
-<!--                 <v-flex xs3>
+                <v-card flat class="pa-5">
+                  <v-form ref="formUnityUpdate" lazy-validation>
+                    <v-layout row wrap>
+                      <v-flex xs12 text-xs-left selected="false">
+                        <v-chip :color="formUpdate.color" text-color="white">{{formUpdate.number}}</v-chip>
+                      </v-flex>
+                      <v-flex xs2>
+                        <v-text-field readonly label="N° Unidad" v-model="formUpdate.number" :rules="[rules.required, rules.numero_unico,  rules.maxtext]" outline></v-text-field>
+                      </v-flex>
+                      <v-flex xs2>
+                        <v-text-field  label="Placa" v-model="formUpdate.plate" :rules="[rules.required]" outline></v-text-field>
+                      </v-flex>
+                      <v-flex xs4>
+                        <v-text-field label="Nombre propietario" counter="40" v-model="formUpdate.owner" :rules="[rules.required, rules.max]" outline></v-text-field>
+                      </v-flex>
+                      <v-flex xs4>
+                        <v-text-field label="Empresa" v-model="formUpdate.company" :rules="[rules.required, rules.max]" disabled outline></v-text-field>
+                      </v-flex>
+                      <v-flex xs2>
+                        <v-select :items="typeTransports" item-value="value" item-text="name" return-object v-model="formUpdate.type" :rules="[rules.required]" label="Tipo" outline></v-select>
+                      </v-flex>
+                      <!--                 <v-flex xs3>
                   <v-select :items="items" @change="handleChangeFloorsUpdate(formUpdate.floor)"  v-model="formUpdate.floor" :rules="[rules.required]" label="Pisos" outline></v-select>
                 </v-flex> -->
-                <v-flex xs3 v-for="item, index in formUpdate.seats">
-                  <v-text-field v-model="item.number" mask="###" :label="'Cantidad de asientos'" :rules="[rules.required, rules.minseats]" outline></v-text-field>
-                </v-flex>
-              </v-layout>
-              <v-card-actions>
-                <v-spacer></v-spacer>
-                <v-btn color="button-secondary" @click="props.expanded = !props.expanded">Cancelar</v-btn>
-                <v-btn class="white--text  button-completion"  @click="submitUpdate(props)">Guardar cambios</v-btn>
-              </v-card-actions>
-            </v-form>
-            </v-card>
-
-
-
-
-
+                      <v-flex xs3 v-for="item, index in formUpdate.seats">
+                        <v-text-field v-model="item.number" mask="###" :label="'Cantidad de asientos'" :rules="[rules.required, rules.minseats]" outline></v-text-field>
+                      </v-flex>
+                    </v-layout>
+                    <v-card-actions>
+                      <v-spacer></v-spacer>
+                      <v-btn color="button-secondary" @click="props.expanded = !props.expanded">Cancelar</v-btn>
+                      <v-btn class="white--text  button-completion" @click="submitUpdate(props)">Guardar cambios</v-btn>
+                    </v-card-actions>
+                  </v-form>
+                </v-card>
               </template>
             </v-data-table>
           </v-flex>
@@ -146,7 +142,9 @@
     </div>
     <v-dialog v-model="dialog" max-width="500" persistent>
       <v-card>
-        <v-card-title class="headline"><v-icon x-large color="info2" class="mr-2">info</v-icon>Aviso</v-card-title>
+        <v-card-title class="headline">
+          <v-icon x-large color="info2" class="mr-2">info</v-icon>Aviso
+        </v-card-title>
         <v-card-text><span>¿Esta seguro de elimnar la unidad de trasporte </span><span class="highlighted">{{toDelete.number}}</span><span class="body-1">? Si ya se han asignado horarios a esta unidad de transporte estos permacerán igual.</span></v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
@@ -218,21 +216,22 @@ export default {
       showBusType: false,
       form: {
         number: '',
+        plate: '',
         owner: '',
         floor: 'Uno',
         color: '',
         type: '',
         company: '',
-        seats: [{floor: '1', number: ''}]
+        seats: [{ floor: '1', number: '' }]
       },
       formUpdate: {},
       typeTransports: [
-        {name: 'Bus', value: 'bus'},
-        {name: 'Buseta', value: 'van'},
-        {name: 'Tren', value: 'train'},   
-        {name: 'Avión', value: 'plane'},     
-        {name: 'Auto', value: 'car'},
-        {name: 'Bote', value: 'boat'},     
+        { name: 'Bus', value: 'bus' },
+        { name: 'Buseta', value: 'van' },
+        { name: 'Tren', value: 'train' },
+        { name: 'Avión', value: 'plane' },
+        { name: 'Auto', value: 'car' },
+        { name: 'Bote', value: 'boat' },
       ],
       company: '',
       listUnitys: [],
@@ -242,10 +241,16 @@ export default {
           sortable: true,
           value: 'number'
         },
+        {
+          text: 'Placa',
+          align: 'center',
+          sortable: true,
+          value: 'plate'
+        },
         { text: 'Nombre Propietario', value: 'owner', align: 'left' },
         { text: 'Pisos', value: 'floor', align: 'left' },
         { text: 'Número de asientos', value: 'carbs', align: 'center', sortable: false },
-        { text: '', value: '', align: 'left', sortable: false  }
+        { text: '', value: '', align: 'left', sortable: false }
       ],
       rules: {
         required: (value) => !!value || 'Requerido',
@@ -268,10 +273,10 @@ export default {
 
   },
   watch: {
-    "form.type"(val){
+    "form.type"(val) {
       //if(this.form && val)
-        // this.showBusType = val.value == 'bus' && this.form.seats[0].number > 0
-        this.showBusType = this.form.seats[0].number > 0
+      // this.showBusType = val.value == 'bus' && this.form.seats[0].number > 0
+      this.showBusType = this.form.seats[0].number > 0
     },
     searchInput(val) {
       let result = _.filter(this.listUnitysOriginal,
@@ -283,26 +288,27 @@ export default {
     }
   },
   methods: {
-    handlerChangeNumberSeat(){
+    handlerChangeNumberSeat() {
       // if(this.form)
       //   this.showBusType = this.form.type == 'bus' && this.form.seats[0].number > 0    
-      this.showBusType = this.form.seats[0].number > 0  
+      this.showBusType = this.form.seats[0].number > 0
       this.keyBus++
     },
-    handleChangeFloors(floor){
+    handleChangeFloors(floor) {
       this.form.seats = [];
-      for(let i=1;i<=floor;i++)
-        this.form.seats.push({floor: i, number: ''});
+      for (let i = 1; i <= floor; i++)
+        this.form.seats.push({ floor: i, number: '' });
     },
-    handleChangeFloorsUpdate(floor){
+    handleChangeFloorsUpdate(floor) {
       this.formUpdate.seats = [];
-      for(let i=1;i<=floor;i++)
-        this.formUpdate.seats.push({floor: i, number: ''});
-    },    
-    editSelected(item){
+      for (let i = 1; i <= floor; i++)
+        this.formUpdate.seats.push({ floor: i, number: '' });
+    },
+    editSelected(item) {
       this.formUpdate = {
         _id: item._id,
         number: item.number,
+        plate: item.plate,
         color: item.color,
         owner: item.owner,
         floor: item.floor,
@@ -318,9 +324,9 @@ export default {
       this.$refs.formUnity.reset()
     },
     existeNumero(v) {
-      let result = _.find(this.listUnitysOriginal, (r) => { return r.number == v})
-      if(this.formUpdate)
-        if(result && this.formUpdate._id)
+      let result = _.find(this.listUnitysOriginal, (r) => { return r.number == v })
+      if (this.formUpdate)
+        if (result && this.formUpdate._id)
           result = result._id !== this.formUpdate._id;
       let r = !!result
       return !r
@@ -332,19 +338,21 @@ export default {
     resetValues() {
       this.form = {
         number: '',
+        plate: '',
         owner: '',
         floor: '1',
         color: '',
         type: '',
         company: this.company,
-        seats: [{floor: '1', number: ''}]
+        seats: [{ floor: '1', number: '' }]
       }
       this.formUpdate = null;
     },
     submit() {
-      if (this.$refs.formUnity.validate()){
+      if (this.$refs.formUnity.validate()) {
         this.form.owner = this.form.owner.toUpperCase();
         this.form.number = this.form.number.toUpperCase();
+        this.form.plate = this.form.plate.toUpperCase();
         let data = {
           companyId: this.companyId,
           transports: this.form
@@ -364,9 +372,10 @@ export default {
       }
     },
     submitUpdate(props) {
-      if (this.$refs.formUnityUpdate.validate()){
+      if (this.$refs.formUnityUpdate.validate()) {
         this.formUpdate.owner = this.formUpdate.owner.toUpperCase();
         this.formUpdate.number = this.formUpdate.number.toUpperCase();
+        this.formUpdate.plate = this.formUpdate.plate.toUpperCase();
         let data = {
           companyId: this.companyId,
           transports: this.formUpdate
@@ -444,6 +453,7 @@ export default {
 
   }
 };
+
 </script>
 <style>
 </style>

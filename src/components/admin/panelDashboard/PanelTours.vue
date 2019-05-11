@@ -6,10 +6,9 @@
           <v-flex xs12 md12 my-3>
             <span class="headline font-weight-thin">Recorridos <strong>{{convertDate}}</strong></span>
           </v-flex>
-       
           <v-flex xs6 mb-1>
             <el-input placeholder="Filtrar recorridos..." v-model="searchInput" size="small" style="width:100%" clearable></el-input>
-         </v-flex>
+          </v-flex>
           <v-flex xs6 mb-1 text-xs-right>
             <v-btn-toggle v-model="onTime" mandatory>
               <v-btn flat value="all">
@@ -18,9 +17,8 @@
               <v-btn flat value="ontime">
                 A tiempo
               </v-btn>
-            </v-btn-toggle>                
-           
-         </v-flex>         
+            </v-btn-toggle>
+          </v-flex>
         </v-layout>
       </v-card-title>
       <v-card-text class="py-0">
@@ -33,8 +31,21 @@
                 </div>
                 <div>
                   <v-icon small :color="tour.unity ? tour.unity.color : ''">fas fa-rocket</v-icon>
-                  <span class="negro--text caption font-weight-black">{{tour.unity ? tour.unity.number : ''}}</span><br />
-                  <small>{{tour.unity ? tour.unity.owner : ''}}</small>
+                  <span class="negro--text caption font-weight-black">{{tour.unity ? tour.unity.number : ''}}</span>
+                  <small v-if="tour.unity.owner" :class="tour.unity ? 'negro--text' : 'buscar--text'">{{tour.unity ? tour.unity.owner : ''}}</small>
+                  <router-link :to="link(tour)" v-else class="link-blue">
+                    <small :class="tour.unity ? 'negro--text' : 'buscar--text'">{{'Transporte no asignado'}}</small>
+                  </router-link>
+                </div>
+                <div>
+                  <v-icon small :color="tour.driver ? 'primary' : 'gris'">person</v-icon>
+                  <small :class="tour.driver ? 'negro--text' : 'buscar--text'" v-if="tour.driver">{{tour.driver ? tour.driver.name : ''}}</small>
+                  <router-link :to="link(tour)" v-else class="link-blue">
+                    <small :class="tour.unity ? 'negro--text' : 'buscar--text'">{{'Conductor no asignado'}}</small>
+                  </router-link>                  
+                </div>
+                <div>
+                  <small class="gris--text">[{{tour.time_start}} {{tour.stops[0].county}} - {{tour.stops[tour.stops.length - 1].county}}]</small>
                 </div>
               </v-flex>
               <v-flex xs5>
@@ -42,7 +53,7 @@
                   <strong>{{tour.tramo}}</strong>
                 </router-link>
                 <div v-else>
-                   <strong class="gris--text">{{tour.tramo}}</strong>
+                  <strong class="gris--text">{{tour.tramo}}</strong>
                 </div>
                 <div class="caption">{{tour.tramo_extendido}}</div>
                 <div>
@@ -73,7 +84,7 @@
                       </router-link>
                     </v-flex>
                     <v-flex xs6 text-xs-right xs6 v-show="tour.sales.internet > 0">
-                      <span class="subheading font-weight-thin">$  {{getSales(tour, 'internet')}}</span>
+                      <span class="subheading font-weight-thin">$ {{getSales(tour, 'internet')}}</span>
                     </v-flex>
                     <v-flex xs12>
                       <v-divider></v-divider>
@@ -138,7 +149,7 @@ export default {
     }
   },
   watch: {
-    date(val){
+    date(val) {
       this.getTours();
     },
     searchInput(val) {
@@ -149,9 +160,9 @@ export default {
     }
   },
   computed: {
-     convertDate () {
-        return this.date ? moment(this.date).format('dddd, DD MMMM YYYY') : ''
-      },    
+    convertDate() {
+      return this.date ? moment(this.date).format('dddd, DD MMMM YYYY') : ''
+    },
   },
   methods: {
     getIcon() {
@@ -159,24 +170,24 @@ export default {
     },
     getColor() {
       return this.onTime != 'true' ? 'greengit' : 'gris3';
-    },        
-    getSales(tour, channel){
+    },
+    getSales(tour, channel) {
       var total = parseFloat(0.0);
-      _.each(tour.seats, seat=>{
-        total = _.reduce(seat.booking_tracks, function(memo, bkt){
-          if (bkt.name == tour.tramo_extendido){
-            let payment = _.filter(bkt.payments, payment=>{ return (payment.status == 'successful' || payment.status == 'changed') && payment.channel == channel});
+      _.each(tour.seats, seat => {
+        total = _.reduce(seat.booking_tracks, function(memo, bkt) {
+          if (bkt.name == tour.tramo_extendido) {
+            let payment = _.filter(bkt.payments, payment => { return (payment.status == 'successful' || payment.status == 'changed') && payment.channel == channel });
             payment = payment[0]
-            if(payment){
+            if (payment) {
               let sum = parseFloat(memo) + parseFloat(payment.total);
               return sum
-            }else return parseFloat(memo) + parseFloat(0.00);
+            } else return parseFloat(memo) + parseFloat(0.00);
           } else return parseFloat(memo) + parseFloat(0.00);
         }, total)
       })
-      if(channel=='ventanilla')
-        tour.sales.local =  total;
-      else tour.sales.internet =  total;
+      if (channel == 'ventanilla')
+        tour.sales.local = total;
+      else tour.sales.internet = total;
       return total;
     },
     sumTotal(tour) {
@@ -228,10 +239,10 @@ export default {
     link: function(tour) {
       return 'admin/booking/tour/' + tour.idTour + '/track/' + tour.id
     },
-    getTours(){
+    getTours() {
       this.isCompleted = false;
       let companyId = localStorage.getItem('companyId');
-      let fechaEnviar = moment(this.date , "YYYY-MM-DD").format("DD-MM-YYYY");
+      let fechaEnviar = moment(this.date, "YYYY-MM-DD").format("DD-MM-YYYY");
       let data = {
         companyId: companyId,
         date_salida: fechaEnviar
@@ -240,7 +251,7 @@ export default {
       HTTP.post('schedule/find/oneday', data)
         .then(response => {
           this.tours = response.data
-          //console.log(this.tours)
+          console.log(this.tours)
           this.tourOriginal = this.tours;
           this.currency = this.tours[0] ? this.tours[0].prices.currency.symbol : '';
           this.isCompleted = true;
@@ -250,13 +261,13 @@ export default {
           console.log(e)
           this.isCompleted = true;
 
-        })      
+        })
 
     }
   },
 
   created() {
-      this.getTours();
+    this.getTours();
 
   }
 };

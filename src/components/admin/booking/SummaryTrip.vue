@@ -63,6 +63,7 @@ import moment from 'moment'
 import { URLWEB } from '../../../app.config';
 import { _ } from 'underscore';
 
+
 export default {
   components: {
 
@@ -158,8 +159,10 @@ export default {
 
     },
   },
-  mounted: function() {
+  created: function() {
     moment.locale(this.lenguaje);
+  },  
+  mounted: function() {
     this.reviewPrices()
   }
 };

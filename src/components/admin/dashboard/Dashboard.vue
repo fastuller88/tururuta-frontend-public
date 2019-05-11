@@ -148,11 +148,14 @@
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
                           <v-flex xs12 text-xs-left>
-                            <span class="title negro--text pl-2 font-weight-medium">Unidades de transporte</span><br />
+                            <span class="title negro--text pl-2 font-weight-medium">Unidades de transporte y conductores</span><br />
                             <span class="gris--text pl-2 font-weight-thin">Buses, busetas, aviones o trenes</span><br/>
                             <v-btn v-if="$can('read', 'transports')"  class="button-secondary"  dark to="admin/units/list-unit">
-                              Mis Unidades<v-icon class="pl-2">list</v-icon>
+                              Mis Unidades<v-icon class="pl-2">list</v-icon>                          
                             </v-btn>
+                            <v-btn v-if="$can('read', 'transports')"  class="button-secondary"  dark to="admin/drivers/list-driver">
+                              Conductores<v-icon class="pl-2">list</v-icon>
+                            </v-btn>                                
                           </v-flex>
                         </v-layout>
                       </v-flex>

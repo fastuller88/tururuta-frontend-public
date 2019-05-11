@@ -24,7 +24,7 @@
       </div>
     </div>
     <div>
-      <v-container grid-list-md>
+      <v-container grid-list-md >
         <v-layout row wrap justify-center align-center>
           <v-flex xs12 v-show="isCompleted">
             <!-- <v-card flat class="card-resultado greygit pa-2"> -->
@@ -38,10 +38,9 @@
                   <v-flex xs12 mb-4>
                     <v-divider></v-divider>
                   </v-flex>
-                  <v-flex xs12 sm12 md2>
+                  <v-flex xs12 sm12 md1>
                     <span class="highlighted">
-                      <v-icon small color="primary">timer</v-icon> Hora
-                      salida</span>
+                      <v-icon small color="primary">timer</v-icon>Salida (24h)</span>
                   </v-flex>
                   <v-flex xs12 sm12 md2>
                     <span class="highlighted"
@@ -59,16 +58,21 @@
                       Unidad</span>
                   </v-flex>
                   <v-flex xs12 sm12 md2>
+                    <span class="highlighted"
+                      ><v-icon small color="primary">person</v-icon>
+                      Conductor</span>
+                  </v-flex>                  
+                  <v-flex xs12 sm12 md1>
                     <v-tooltip bottom max-width="200" color="primaryold">
                       <span slot="activator" class="highlighted"
                       ><v-icon small color="primary">timelapse</v-icon>
-                      Anticipación</span>
+                      Anticip.</span>
                       <span>
                                     Son los
                                     minutos con anticipación que se puede comprar boletos por
-                                    internet. En los horarios de alta demanda puedes activar
+                                    internet.<!--  En los horarios de alta demanda puedes activar
                                     overbooking para vernder más boeltos de los
-                                    disponibles.</span>
+                                    disponibles. --></span>
                     </v-tooltip>
                   </v-flex>
                   <v-flex xs12 sm12 md1>
@@ -84,8 +88,8 @@
                   <v-flex xs12 sm12 md1> </v-flex>
                   <v-flex xs12 mt-2>
                     <v-layout row wrap v-for="(tour, index) in listTours" :key="tour._id">
-                      <v-flex xs12 sm12 md2>
-                        <v-text-field :disabled="!$can('update', 'timetables')" single-line outline label="Hora Salida" type="time" suffix="24h" v-model="tour.departure" :rules="[rules.required]"></v-text-field>
+                      <v-flex xs12 sm12 md1>
+                        <v-text-field :disabled="!$can('update', 'timetables')" single-line outline label="Hora Salida" type="time"  v-model="tour.departure" :rules="[rules.required]"></v-text-field>
                       </v-flex>
                       <v-flex md2>
                         <v-autocomplete :disabled="getTicketsBooked(tour) > 0 || !$can('update', 'timetables')" single-line @input="handleChangeRoute(tour)" outline :rules="[rules.listRequired]" :items="listRoutes" return-object v-model="tour.route" item-text="name" item-value="_id" label="Ruta ...">
@@ -156,8 +160,35 @@
                           </template>
                         </v-autocomplete>
                       </v-flex>
-                      <v-flex xs12 md2>
-                        <v-text-field single-line :disabled="!$can('update', 'timetables')" outline label="Anticipación" mask="###" suffix="min" v-model="tour.lead" :rules="[rules.required]"></v-text-field>
+
+
+                      <v-flex md2>
+                        <v-autocomplete single-line outline :items="listDrivers" return-object v-model="tour.driver" item-text="name" label="">
+                          <template slot="no-data">
+                            <v-list-tile>
+                              <v-list-tile-title>
+                                Sin resultados
+                              </v-list-tile-title>
+                            </v-list-tile>
+                          </template>
+                          <template slot="item" slot-scope="{ item, tile }">
+                                <v-list-tile-avatar color="primary" class="subheading font-weight-light white--text">
+                                  <!-- {{ item.number }} -->
+                                  <v-icon dark>person</v-icon>
+                                </v-list-tile-avatar>                            
+                            <v-list-tile-content>
+                              <v-list-tile-title v-text="item.name"></v-list-tile-title>
+                            </v-list-tile-content>
+                            <v-list-tile-action>
+                              <v-icon>mdi-coin</v-icon>
+                            </v-list-tile-action>
+                          </template>
+                        </v-autocomplete>
+                      </v-flex>
+
+
+                      <v-flex xs12 md1>
+                        <v-text-field single-line :disabled="!$can('update', 'timetables')" outline label="" mask="###" suffix="min" v-model="tour.lead" :rules="[rules.required]"></v-text-field>
                       </v-flex>
                       <v-flex xs1>
 <!--                         <v-switch :disabled="!$can('update', 'timetables')" v-model="tour.overbooking" color="primary" label="Ov." class="ml-2"></v-switch> -->
@@ -323,6 +354,7 @@ export default {
       listRoutes: [],
       routeFilter: [],
       listUnitys: [],
+      listDrivers: [],
       searchRoute: "",
       routeActual: "",
       routeSelected: "",
@@ -699,7 +731,7 @@ export default {
               return priceCos;
             });
 
-            console.log(route);
+            console.log(company);
 
             let routeCos = {
               _id: route._id,
@@ -712,6 +744,7 @@ export default {
             return routeCos;
           });
           this.listUnitys = company.transports;
+          this.listDrivers = company.drivers;
           //console.log(this.listRoutes);
         })
         .catch(e => {

@@ -102,6 +102,10 @@ const routerOptions = [
 		component: 'admin/units/ListUnits'
 	},
 	{
+		path: '/:company/admin/drivers/list-driver',
+		component: 'admin/drivers/ListDrivers'
+	},	
+	{
 		path: '/:company/admin/template/list-templates',
 		component: 'admin/template/ListTemplates'
 	},

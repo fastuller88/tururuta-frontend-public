@@ -19,6 +19,7 @@ export default AbilityBuilder.define({ subjectName }, can => {
   	can(['read', 'create', 'delete', 'update'], 'places')
   	can(['read', 'create', 'delete', 'update'], 'routes')
   	can(['read', 'create', 'delete', 'update'], 'prices')
+  	can(['read', 'create', 'delete', 'update'], 'drivers')
   	can(['read', 'create', 'delete', 'update'], 'transports')
   	can(['read', 'create', 'delete', 'update'], 'templates')
   	can(['read', 'create', 'delete', 'update'], 'timetables')
@@ -27,6 +28,7 @@ export default AbilityBuilder.define({ subjectName }, can => {
   	can(['read', 'create', 'delete', 'update', 'cancel'], 'tickets')
 	} else if (role == 'agent') {
   	can(['read'], 'transports')
+  	can(['read'], 'drivers')
   	can(['read'], 'timetables')
   	can(['read', 'cancel'], 'tickets')
 	} else {

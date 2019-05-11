@@ -7,7 +7,7 @@
           <thead>
             <tr v-if="getLogo()!='company_default.svg'">
               <th>
-                <img height="55px" :src="horario.company ? url+getLogo() : ''"></img>
+                <img height="55px" :src="horario.company ? getLogo() : ''"></img>
               </th>
               <th class="pa-2">
                 <!-- <span class="subheading">{{horario.company.name}}</span> -->
@@ -50,7 +50,15 @@
               <th>
                 <span>{{passanger.name}} {{passanger.last_name}}</span><br />
               </th>
-            </tr>
+            </tr>            
+            <tr>
+              <th>
+                <span>Indentificación:</span>
+              </th>
+              <th>
+                <span>{{passanger.identity_type}} {{passanger.identity_number}}</span><br />
+              </th>
+            </tr>            
             <tr>
               <th>
                 <span>Asiento N°:</span>
@@ -88,6 +96,11 @@
                 <div class="center" v-html="createQrCode(passanger.ticket_code)"></div>
               </th>
             </tr>
+            <tr>
+              <th colspan="2">
+                <div  class="left departure-track" v-html="horario.company.terms_service"></div>
+              </th>
+            </tr>            
 <!--             <tr>
               <th colspan="2" class="center">
                 <span class="gris--text app center">www.{{APP_NAME}}.com</span>
@@ -238,7 +251,7 @@ export default {
   mounted: function() {
     moment.locale(this.lenguaje);
     //console.log("imrpirmir pasajeros")
-    //console.log(this.passangers)
+    console.log(this.horario)
     this.passanger = this.passangers[0];
 
   }

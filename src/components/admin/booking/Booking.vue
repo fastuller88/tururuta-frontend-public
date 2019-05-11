@@ -63,6 +63,47 @@
                           </v-flex> -->
                         </v-layout>
                       </v-flex>
+                      <v-flex xs12 v-if="!conductorAsigado" text-xs-center mb-3>
+                        <v-layout wrap>
+                          <v-flex xs12>
+                          <el-collapse v-model="activeNames">
+                            <el-collapse-item title="Coductor no asignado" name="1">
+                              <v-flex xs12 text-xs-left>
+                                <!-- <span class="title gris--text">Asientos no generados. Selecciona una de las siguientes unidades que has ingresado</span> -->
+                                <el-alert :closable="false" title="Coductor no asignado" description="Elige un conductor de la lista." type="error">
+                                </el-alert>
+                              </v-flex>
+                              <v-flex xs12 mt-3>
+                                <v-autocomplete single-line outline :items="listDrivers" return-object v-model="driverSelected" item-text="name" label="">
+                                  <template slot="no-data">
+                                    <v-list-tile>
+                                      <v-list-tile-title>
+                                        Sin resultados
+                                      </v-list-tile-title>
+                                    </v-list-tile>
+                                  </template>
+                                  <template slot="item" slot-scope="{ item, tile }">
+                                    <v-list-tile-avatar color="primary" class="subheading font-weight-light white--text">
+                                      <!-- {{ item.number }} -->
+                                      <v-icon dark>person</v-icon>
+                                    </v-list-tile-avatar>
+                                    <v-list-tile-content>
+                                      <v-list-tile-title v-text="item.name"></v-list-tile-title>
+                                    </v-list-tile-content>
+                                    <v-list-tile-action>
+                                      <v-icon>mdi-coin</v-icon>
+                                    </v-list-tile-action>
+                                  </template>
+                                </v-autocomplete>
+                              </v-flex>
+                              <v-flex xs12>
+                                <v-btn class="button-completion" dark @click.native="putDriverInTour">ASIGNAR CONDUCTOR</v-btn>
+                              </v-flex>
+                            </el-collapse-item>
+                          </el-collapse>
+                        </v-flex>
+                        </v-layout>
+                      </v-flex>
                       <v-flex xs12>
                         <!-- <h2 class="violetalg--text">Seleccione al menos un asiento</h2> -->
                         <el-alert v-if=" pasajeros.length==0 && transporteAsigado" title="Seleccione al menos un asiento" type="warning">
@@ -120,7 +161,7 @@
                                     <span style="margin-left:20px" class="body-2">{{ pasajero.nombre }}
                                       {{ pasajero.apellido }}</span>
                                   </v-flex>
-<!--                                   <v-flex xs12 mt-2 class="mb-1">
+                                  <!--                                   <v-flex xs12 mt-2 class="mb-1">
                                     <v-icon small color="secondary">email</v-icon>
                                     <span class="body-1">Los boletos serán enviados a:</span><br />
                                     <span style="margin-left:20px" class="body-2">{{ pasajeros[0].email }}</span>
@@ -164,7 +205,8 @@
     </v-container>
     <v-dialog full-width v-model="dialog" max-width="360" persistent @keydown.esc="afterPayment" @keydown.enter="print">
       <v-card class="pa-3">
-        <PassBoard v-if="dialog"  :currency="currency" ref="passboard" :horario="horario" :passangers="passangersAfterPaid" @updateNumberPassBoard="updateNumberPassBoard($event)"></PassBoard>
+        <!this.isVisible, v-if="dialog"  :currency="currency" ref="passboard" :horario="horario" :passangers="passangersAfterPaid" @updateNumberPassBoard="updateNumberPassBoard($event)">
+        </PassBoard>
         <v-card-actions class="pt-3">
           <v-layout row wrap>
             <v-flex xs12 mt-1>
@@ -242,13 +284,18 @@ export default {
   data() {
     return {
       COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
+      activeNames: ['1'],
       prices: {},
       dialogError: false,
       dialogTimeout: false,
       idBusType: 1,
       listUnitys: [],
+      listDrivers: [],
       unitySelected: {},
+      driverSelected: {},
+
       transporteAsigado: true,
+      conductorAsigado: true,
       isCompleted: false,
       dialog: false,
       currency: '',
@@ -361,6 +408,27 @@ export default {
         tourId: this.idTour,
         attr: "unity",
         value: this.unitySelected
+      };
+
+      HTTP.post('admin/tour/change_in_tour', formData)
+        .then(response => {
+          this.$Progress.finish();
+          this.$router.go("/")
+          //console.log(response)
+
+        })
+        .catch(e => {
+          console.log(e)
+          this.$Progress.fail();
+
+        });
+    },
+    putDriverInTour() {
+      this.$Progress.start();
+      const formData = {
+        tourId: this.idTour,
+        attr: "driver",
+        value: this.driverSelected
       };
 
       HTTP.post('admin/tour/change_in_tour', formData)
@@ -494,6 +562,7 @@ export default {
         .then(response => {
           let company = response.data;
           this.listUnitys = company.transports;
+          this.listDrivers = company.drivers;
           //console.log(this.listRoutes);
         })
     },
@@ -703,6 +772,8 @@ export default {
     const idTrack = this.$route.params.idTrack;
     const idUser = localStorage.getItem('userId');
 
+    this.getUnitys();
+
     //console.log("Code view booking" + this.codeView);
     HTTP.get(`admin/tour/seats/${idTour}/${idTrack}/${idUser}/${this.codeView}`)
       .then(response => {
@@ -713,13 +784,14 @@ export default {
         this.currency = response.data.track.prices.currency.symbol;
         //this.prices = response.data.prices;
         this.horario.tourId = idTour;
+        this.conductorAsigado = this.horario.driver ? true : false;
+        console.log(this.horario)
         if (this.horario.unity) {
           this.transporteAsigado = true;
           this.totalSeats = this.horario.unity.seats[0].number;
           this.totalSeats = this.totalSeats - this.asientos.length;
           //console.log("dddd" + this.totalSeats, this.horario.unity.seats[0].number, this.asientos.length)
         } else {
-          this.getUnitys();
           this.transporteAsigado = false;
           let minimalUnity = { seats: 20 }
           this.horario.unity = minimalUnity;
