@@ -205,7 +205,7 @@
     </v-container>
     <v-dialog full-width v-model="dialog" max-width="360" persistent @keydown.esc="afterPayment" @keydown.enter="print">
       <v-card class="pa-3">
-        <!this.isVisible, v-if="dialog"  :currency="currency" ref="passboard" :horario="horario" :passangers="passangersAfterPaid" @updateNumberPassBoard="updateNumberPassBoard($event)">
+        <PassBoard v-if="dialog"  :currency="currency" ref="passboard" :horario="horario" :passangers="passangersAfterPaid" @updateNumberPassBoard="updateNumberPassBoard($event)">
         </PassBoard>
         <v-card-actions class="pt-3">
           <v-layout row wrap>
