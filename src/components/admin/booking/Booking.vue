@@ -5,7 +5,7 @@
       <v-layout row wrap>
         <v-flex xs12 mb-2>
           <div>
-            <span class="headline">Venta de boletos</span><br />
+            <span class="headline">Venta de boletos en ventanilla</span><br />
             <span class="counter-tramos">{{totalSeats}}</span><span class="mr-3 highlighted gris--text"> Asientos disponibles</span>
             <!--      <span class="gris--text subheading">Mira todos los precios asignados a una ruta</span><br/> -->
           </div>
@@ -66,42 +66,42 @@
                       <v-flex xs12 v-if="!conductorAsigado" text-xs-center mb-3>
                         <v-layout wrap>
                           <v-flex xs12>
-                          <el-collapse v-model="activeNames">
-                            <el-collapse-item title="Coductor no asignado" name="1">
-                              <v-flex xs12 text-xs-left>
-                                <!-- <span class="title gris--text">Asientos no generados. Selecciona una de las siguientes unidades que has ingresado</span> -->
-                                <el-alert :closable="false" title="Coductor no asignado" description="Elige un conductor de la lista." type="error">
-                                </el-alert>
-                              </v-flex>
-                              <v-flex xs12 mt-3>
-                                <v-autocomplete single-line outline :items="listDrivers" return-object v-model="driverSelected" item-text="name" label="">
-                                  <template slot="no-data">
-                                    <v-list-tile>
-                                      <v-list-tile-title>
-                                        Sin resultados
-                                      </v-list-tile-title>
-                                    </v-list-tile>
-                                  </template>
-                                  <template slot="item" slot-scope="{ item, tile }">
-                                    <v-list-tile-avatar color="primary" class="subheading font-weight-light white--text">
-                                      <!-- {{ item.number }} -->
-                                      <v-icon dark>person</v-icon>
-                                    </v-list-tile-avatar>
-                                    <v-list-tile-content>
-                                      <v-list-tile-title v-text="item.name"></v-list-tile-title>
-                                    </v-list-tile-content>
-                                    <v-list-tile-action>
-                                      <v-icon>mdi-coin</v-icon>
-                                    </v-list-tile-action>
-                                  </template>
-                                </v-autocomplete>
-                              </v-flex>
-                              <v-flex xs12>
-                                <v-btn class="button-completion" dark @click.native="putDriverInTour">ASIGNAR CONDUCTOR</v-btn>
-                              </v-flex>
-                            </el-collapse-item>
-                          </el-collapse>
-                        </v-flex>
+                            <el-collapse v-model="activeNames">
+                              <el-collapse-item title="Coductor no asignado" name="1">
+                                <v-flex xs12 text-xs-left>
+                                  <!-- <span class="title gris--text">Asientos no generados. Selecciona una de las siguientes unidades que has ingresado</span> -->
+                                  <el-alert :closable="false" title="Coductor no asignado" description="Elige un conductor de la lista." type="error">
+                                  </el-alert>
+                                </v-flex>
+                                <v-flex xs12 mt-3>
+                                  <v-autocomplete single-line outline :items="listDrivers" return-object v-model="driverSelected" item-text="name" label="">
+                                    <template slot="no-data">
+                                      <v-list-tile>
+                                        <v-list-tile-title>
+                                          Sin resultados
+                                        </v-list-tile-title>
+                                      </v-list-tile>
+                                    </template>
+                                    <template slot="item" slot-scope="{ item, tile }">
+                                      <v-list-tile-avatar color="primary" class="subheading font-weight-light white--text">
+                                        <!-- {{ item.number }} -->
+                                        <v-icon dark>person</v-icon>
+                                      </v-list-tile-avatar>
+                                      <v-list-tile-content>
+                                        <v-list-tile-title v-text="item.name"></v-list-tile-title>
+                                      </v-list-tile-content>
+                                      <v-list-tile-action>
+                                        <v-icon>mdi-coin</v-icon>
+                                      </v-list-tile-action>
+                                    </template>
+                                  </v-autocomplete>
+                                </v-flex>
+                                <v-flex xs12>
+                                  <v-btn class="button-completion" dark @click.native="putDriverInTour">ASIGNAR CONDUCTOR</v-btn>
+                                </v-flex>
+                              </el-collapse-item>
+                            </el-collapse>
+                          </v-flex>
                         </v-layout>
                       </v-flex>
                       <v-flex xs12>
@@ -205,7 +205,7 @@
     </v-container>
     <v-dialog full-width v-model="dialog" max-width="360" persistent @keydown.esc="afterPayment" @keydown.enter="print">
       <v-card class="pa-3">
-        <PassBoard v-if="dialog"  :currency="currency" ref="passboard" :horario="horario" :passangers="passangersAfterPaid" @updateNumberPassBoard="updateNumberPassBoard($event)">
+        <PassBoard v-if="dialog" :currency="currency" ref="passboard" :horario="horario" :passangers="passangersAfterPaid" @updateNumberPassBoard="updateNumberPassBoard($event)">
         </PassBoard>
         <v-card-actions class="pt-3">
           <v-layout row wrap>
@@ -284,7 +284,7 @@ export default {
   data() {
     return {
       COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
-      activeNames: ['1'],
+      activeNames: ['2'],
       prices: {},
       dialogError: false,
       dialogTimeout: false,
@@ -393,14 +393,40 @@ export default {
 
     },
     next() {
-      if (this.pasajeros.length > 0 && this.pasajeros[0].valid) this.$router.push('?step=2');
-      else {
-        this.$notify({
-          title: "Oops",
-          message: "Selecciona los asientos y completa la información de los pasajeros",
-          type: "warning"
-        });
-      }
+
+
+      let countOkPass = 0;
+      _.each(this.pasajeros, (pasajero, index) => {
+        let res = pasajero.valid;
+        console.log(res)
+        if (res == true)
+          countOkPass++;
+        if (this.pasajeros.indexOf(pasajero) + 1 == this.pasajeros.length) {
+          if (this.pasajeros.length > 0 && countOkPass == this.pasajeros.length) this.$router.push('?step=2')
+          else {
+            this.$notify({
+              title: "Oops",
+              message: "Selecciona los asientos y completa la información de los pasajeros",
+              type: "warning"
+            });
+          }
+
+        }
+
+      });
+
+
+
+
+
+      // if (this.pasajeros.length > 0 && this.pasajeros[0].valid) this.$router.push('?step=2');
+      // else {
+      //   this.$notify({
+      //     title: "Oops",
+      //     message: "Selecciona los asientos y completa la información de los pasajeros",
+      //     type: "warning"
+      //   });
+      // }
     },
     putUnityInTour() {
       this.$Progress.start();
@@ -605,6 +631,7 @@ export default {
           type_passanger: pasajero.tipo_pasajero,
           id_ticket: pasajero.id_ticket,
           value: pasajero.value,
+          isNew: pasajero.isNew
         }
         return pass;
       });
@@ -675,7 +702,22 @@ export default {
 
     },
     newPassanger(seat) {
-      let newPassanger = { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "", seat: seat.seat.number, valid: false, tipo_identificacion: "", identifiacion: "", tipo_pasajero: "adult", value: 0, id_ticket: seat.seat.id_ticket };
+      let newPassanger = {
+        nombre: "",
+        apellido: "",
+        email: "",
+        pais: "",
+        tipo: "",
+        numero: "",
+        seat: seat.seat.number,
+        valid: false,
+        tipo_identificacion: "CI",
+        identifiacion: "",
+        tipo_pasajero: "adult",
+        value: 0,
+        isNew: true,
+        id_ticket: seat.seat.id_ticket
+      };
       //console.log("nuevo pasajeros")
       //console.log(seat)
       this.pasajeros.push(newPassanger);

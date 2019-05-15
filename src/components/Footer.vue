@@ -10,8 +10,8 @@
         <v-flex md1></v-flex>
         <v-flex xs12 sm12 md2 mb-5 pr-3>
           <router-link to="/" class="link-blue">
-          <span class="logo-app" style="font-size:20px">{{APP_NAME}}</span>
-           <br />
+         <Logo size="18px" fillColor="#5468ff"></Logo>
+          <br />
          </router-link>
            © 2017 <br/>
 
@@ -124,12 +124,14 @@
   import facebookIco from 'vue-material-design-icons/facebook-box.vue'
   import instagramIco from 'vue-material-design-icons/instagram.vue'
   import twitterIco from 'vue-material-design-icons/twitter.vue'
+  import Logo from "../../static/img/icons/tururuta.vue"
   require('../../static/css/style.css')
   export default {
     components: {
       facebookIco,
       instagramIco,
-      twitterIco
+      twitterIco,
+      Logo
     },
     data(){
       return{

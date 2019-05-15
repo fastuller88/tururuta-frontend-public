@@ -251,7 +251,7 @@ export default {
       HTTP.post('schedule/find/oneday', data)
         .then(response => {
           this.tours = response.data
-          console.log(this.tours)
+          //console.log(this.tours)
           this.tourOriginal = this.tours;
           this.currency = this.tours[0] ? this.tours[0].prices.currency.symbol : '';
           this.isCompleted = true;

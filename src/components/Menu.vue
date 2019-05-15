@@ -47,11 +47,11 @@
               <span class="logo-small">{{APP_NAME}}</span></a>
             </v-flex> -->
             <v-flex style="margin:auto" pr-3>
-              <router-link to="/" class="caja-logo2 pr-3">
+              <router-link to="/" class="pr-3">
                 <v-layout row wrap>
          
-                    <Logo size="33px" fillColor="#5468ff"></Logo>
-                    <span class="logo-app display-1 font-weight-black">{{APP_NAME}}</span>
+                    <Logo size="28px" fillColor="#5468ff"></Logo>
+                    <!-- <span class="logo-app display-1 font-weight-black">{{APP_NAME}}</span> -->
 
                 </v-layout>
               </router-link>

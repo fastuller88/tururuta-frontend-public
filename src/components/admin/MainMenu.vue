@@ -2,19 +2,11 @@
   <div id="mainMenu" class="menu">
     <!--       <v-toolbar  flat class="negro container-lg" dark>     -->
     <v-toolbar flat color="menu" dark>
-      <v-toolbar-title class="ma-0 pr-3">
-        <router-link :to="COMPANY_DOMAIN+'/dashboard'" class="link pr-1">
-          <v-layout row wrap align-center>
-            <v-flex>
-              <Logo class="ma-auto" size="33px" fillColor="#5468ff"></Logo>
-            </v-flex>
-            <v-flex>
-                <span class="logo-app-white">{{APP_NAME}}</span>
-            </v-flex>
-          </v-layout>
-
-        </router-link>
-      </v-toolbar-title>
+      <router-link :to="COMPANY_DOMAIN+'/dashboard'" class="pr-1">
+        <v-layout row wrap align-center>
+          <Logo size="28px" fillColor="#fff"></Logo>
+        </v-layout>
+      </router-link>
       <v-toolbar-items class="hidden-sm-and-down ma-0 pa-0 text-xs-left">
       </v-toolbar-items>
       <v-spacer></v-spacer>

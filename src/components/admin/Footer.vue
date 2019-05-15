@@ -20,7 +20,7 @@
             </v-flex>
             <v-flex xs12 md2 py-2 text-xs-center order-md3 order-xs2>
               <!--            <span class="logonegativo">{{APP_NAME}}</span><br/> -->
-              <Logo size="24px" fillColor="#c6cbd1"></Logo>
+              <Logo size="14px" fillColor="#c6cbd1"></Logo>
               <!-- <div class="color-texto">Hecho con <v-icon color='buscar'>favorite</v-icon> en Cuenca</div> -->
             </v-flex>
             <v-flex xs12 md2 py-2 text-xs-center order-sm4 order-xs5>
