@@ -15,6 +15,7 @@
     "@casl/vue": "^0.5.1",
     "@toast-ui/vue-calendar": "^1.0.3",
     "ajv": "^6.9.2",
+    "alasql": "^0.4.11",
     "axios": "^0.17.1",
     "element-ui": "^2.4.11",
     "generatorics": "^1.1.0",

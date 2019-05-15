@@ -37,7 +37,7 @@
 					<span>{{getName()}}</span>
 				</v-flex>
 				<v-flex xs2>
-					<span>{{data.seller.name}}</span>
+					<span>{{data.seller ? data.seller.name : ''}}</span>
 				</v-flex>
 				<v-flex xs1>
 					 <!-- :disabled="data.status=='cancelled'" -->

@@ -3,166 +3,165 @@
     <Menu></Menu>
     <MenuTabs v-if="isEdit" :data="routeToEdit" :active="0"></MenuTabs>
     <div :class="isEdit  ? 'divir' : ''">
-
-    <div class="container-lg">
-      <v-container grid-list-md>
-        <v-layout row wrap>
-          <v-flex v-if="isEdit">
-            <h1>Editar Ruta</h1>
-          </v-flex>
-          <v-flex xs12 mb-3 v-if="!isEdit" mt-4>
-            <div class="subhead">
-              <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
-                Administración ·
-              </router-link>
-              <router-link :to="COMPANY_DOMAIN+'/admin/routes/list-routes'" class="headline link">
-                Rutas ·
-              </router-link>
-              <span class="headline" v-if="!isEdit">Crear nueva ruta</span>
-              <br />
-              <span v-if="isEdit" class="subheading negrita">Código de la ruta</span>
-              <v-chip v-if="isEdit" :color="backgroundChip" text-color="white">{{journeyNameStr}}</v-chip>
-            </div>
-            <!--       <v-progress-linear
+      <div class="container-lg">
+        <v-container grid-list-md>
+          <v-layout row wrap>
+            <v-flex v-if="isEdit">
+              <h1>Editar Ruta</h1>
+            </v-flex>
+            <v-flex xs12 mb-3 v-if="!isEdit" mt-4>
+              <div class="subhead">
+                <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
+                  Administración ·
+                </router-link>
+                <router-link :to="COMPANY_DOMAIN+'/admin/routes/list-routes'" class="headline link">
+                  Rutas ·
+                </router-link>
+                <span class="headline" v-if="!isEdit">Crear nueva ruta</span>
+                <br />
+                <span v-if="isEdit" class="subheading negrita">Código de la ruta</span>
+                <v-chip v-if="isEdit" :color="backgroundChip" text-color="white">{{journeyNameStr}}</v-chip>
+              </div>
+              <!--       <v-progress-linear
             color="primary"
             height="12"
             :value="100/totalPasos * (paso-1)"
           ></v-progress-linear>      -->
-          </v-flex>
-          <v-flex>
-            <v-slide-y-transition>
-              <v-card v-show="paso==1" class="transparent" flat>
-                <v-layout row wrap>
-                  <v-flex xs12 mb-4>
-                    <span class="headline">Ruta</span><br />
-                    <span class="gris--text">Ingresa el lugar de partida, paradas intermedias y lugar de llegada</span>
-                  </v-flex>
-                  <v-flex xs12>
-                    <v-layout row wrap>
-                      <v-flex xs12 sm12 md6 lg6>
-                        <v-card flat class="pa-4 caja-rutas">
-                          <v-layout row wrap>
-                            <SortableList v-if="stopsList.length > 0" :useDragHandle=isEdit lockAxis="y" @input="updateRoutes($event)" v-model="stopsList" class="transparent white--text mb-3">
-                              <v-layout row wrap v-for="(item, index) in stopsList" align-center>
-                                <v-flex xs10>
-                                  <SortableItem :isEdit="isEdit" :index="index" :key="index" :item="item"></SortableItem>
-                                </v-flex>
-                                <v-flex xs2 text-xs-right>
-                                  <!--                                   edita los lugares
-                                  <v-icon class="px-2" @click="handlerEditPlace(item)" small color="grey">edit</v-icon> -->
-                                  <v-icon @click="removeStop(item)" v-if="!isEdit" small color="grey">close</v-icon>
-                                </v-flex>
-                              </v-layout>
-                            </SortableList>
-                            <!--  seccion del buscador -->
+            </v-flex>
+            <v-flex>
+              <v-slide-y-transition>
+                <v-card v-show="paso==1" class="transparent" flat>
+                  <v-layout row wrap>
+                    <v-flex xs12 mb-4>
+                      <span class="headline">Ruta</span><br />
+                      <span class="gris--text">Ingresa el lugar de partida, paradas intermedias y lugar de llegada</span>
+                    </v-flex>
+                    <v-flex xs12>
+                      <v-layout row wrap>
+                        <v-flex xs12 sm12 md6 lg6>
+                          <v-card flat class="pa-4 caja-rutas">
                             <v-layout row wrap>
-                              <v-flex xs12 class="stops-list-header transparent">
-                                <v-layout wrap row>
-                                  <v-flex xs12 mt-2 v-if="!isEdit" pb-3>
-                                    <v-layout row wrap justify-center justify-space-between>
-                                      <v-autocomplete outline return-object @input="handleChangePlace" :items="placesList" item-text="label" v-model="lugarParada" :label="stopsList.length ==0 ? 'Terminal, dirección o ciudad de partida':' Terminal, dirección o ciudad de destino'" hide-details hide-selected prepend-inner-icon="trip_origin" clearable ref="selectplace">
-                                        <template slot="no-data">
-                                          <v-list-tile>
-                                            <v-list-tile-title>
-                                              <span class="caption">
-                                                Sin resultados. Agrega una nueva parada haciendo click en
-                                              </span>
-                                              <v-icon small color="primaryold" large>
-                                                add_location
-                                              </v-icon>
-                                            </v-list-tile-title>
-                                          </v-list-tile>
-                                        </template>
-                                        <template slot="item" slot-scope="{ item, tile }">
-                                          <v-list-tile-avatar color="primaryold" class="headline font-weight-light white--text">
-                                            {{ item.county ? item.county.charAt(0) : ''}}
-                                          </v-list-tile-avatar>
-                                          <v-list-tile-content>
-                                            <v-list-tile-title v-text="item.county"></v-list-tile-title>
-                                            <v-list-tile-sub-title v-text="item.name +', '+ item.country"></v-list-tile-sub-title>
-                                          </v-list-tile-content>
-                                          <v-list-tile-action>
-                                            <v-icon>mdi-coin</v-icon>
-                                          </v-list-tile-action>
-                                        </template>
-                                      </v-autocomplete>
-                                      </v-select>
-                                      <v-tooltip bottom class="mt-2 pl-3">
-                                        <v-icon color="primaryold" slot="activator" large @click="handlerAddPlace">
-                                          add_location
-                                        </v-icon>
-                                        <span>Agregar nuevo lugar</span>
-                                      </v-tooltip>
-                                      </v-tooltip>
-                                    </v-layout>
+                              <SortableList v-if="stopsList.length > 0" :useDragHandle=isEdit lockAxis="y" @input="updateRoutes($event)" v-model="stopsList" class="transparent white--text mb-3">
+                                <v-layout row wrap v-for="(item, index) in stopsList" align-center>
+                                  <v-flex xs10>
+                                    <SortableItem :isEdit="isEdit" :index="index" :key="index" :item="item"></SortableItem>
                                   </v-flex>
-                                  <!--                                    <v-flex xs12 mt-4>
+                                  <v-flex xs2 text-xs-right>
+                                    <!--                                   edita los lugares
+                                  <v-icon class="px-2" @click="handlerEditPlace(item)" small color="grey">edit</v-icon> -->
+                                    <v-icon @click="removeStop(item)" v-if="!isEdit" small color="grey">close</v-icon>
+                                  </v-flex>
+                                </v-layout>
+                              </SortableList>
+                              <!--  seccion del buscador -->
+                              <v-layout row wrap>
+                                <v-flex xs12 class="stops-list-header transparent">
+                                  <v-layout wrap row>
+                                    <v-flex xs12 mt-2 v-if="!isEdit" pb-3>
+                                      <v-layout row wrap justify-center justify-space-between>
+                                        <v-autocomplete outline return-object @input="handleChangePlace" :items="placesList" item-text="label" v-model="lugarParada" :label="stopsList.length ==0 ? 'Terminal, dirección o ciudad de partida':' Terminal, dirección o ciudad de destino'" hide-details hide-selected prepend-inner-icon="trip_origin" clearable ref="selectplace">
+                                          <template slot="no-data">
+                                            <v-list-tile>
+                                              <v-list-tile-title>
+                                                <span class="caption">
+                                                  Sin resultados. Agrega una nueva parada haciendo click en
+                                                </span>
+                                                <v-icon small color="primaryold" large>
+                                                  add_location
+                                                </v-icon>
+                                              </v-list-tile-title>
+                                            </v-list-tile>
+                                          </template>
+                                          <template slot="item" slot-scope="{ item, tile }">
+                                            <v-list-tile-avatar color="primaryold" class="headline font-weight-light white--text">
+                                              {{ item.county ? item.county.charAt(0) : ''}}
+                                            </v-list-tile-avatar>
+                                            <v-list-tile-content>
+                                              <v-list-tile-title v-text="item.county"></v-list-tile-title>
+                                              <v-list-tile-sub-title v-text="item.name +', '+ item.country"></v-list-tile-sub-title>
+                                            </v-list-tile-content>
+                                            <v-list-tile-action>
+                                              <v-icon>mdi-coin</v-icon>
+                                            </v-list-tile-action>
+                                          </template>
+                                        </v-autocomplete>
+                                        </v-select>
+                                        <v-tooltip bottom class="mt-2 pl-3">
+                                          <v-icon color="primaryold" slot="activator" large @click="handlerAddPlace">
+                                            add_location
+                                          </v-icon>
+                                          <span>Agregar nuevo lugar</span>
+                                        </v-tooltip>
+                                        </v-tooltip>
+                                      </v-layout>
+                                    </v-flex>
+                                    <!--                                    <v-flex xs12 mt-4>
                                       <span class="caption verde--text negrita">Importante: </span>
                                       <span class="caption gris--text">Empieza cada búsqueda con la palabra terminal, estación o aeropuerto <code class="primary--text">(Ej. Terminal Cuenca)</code>. En caso que no exista la ubicación, indica la dirección del lugar de partida o llegada <code class="primary--text">(Ej. Avenida España)</code>. Por último, si no encuentras lo buscado, solo escribe la ciudad <code class="primary--text">(Ej. Cuenca)</code>.</span><br/>
                                     </v-flex> -->
-                                </v-layout>
-                              </v-flex>
-                            </v-layout>
-                          </v-layout>
-                        </v-card>
-                      </v-flex>
-                      <v-flex xs12 sm12 md6 lg6 px-2>
-                        <div id="map" class="map" v-show="!dialogPlaces"></div>
-                        <v-card v-if="dialogPlaces">
-                          <v-toolbar dark color="primaryold">
-                            <v-btn icon dark @click="closePlace">
-                              <v-icon>close</v-icon>
-                            </v-btn>
-                            <v-toolbar-title>{{titleNewPlace}}</v-toolbar-title>
-                            <v-spacer></v-spacer>
-                          </v-toolbar>
-                          <v-card-text>
-                            <NewPlace :data="placeToEdit" @placeEdited="updatePlaceEdited($event)" @newPlaceAdded="updatePlace($event)"></NewPlace>
-                          </v-card-text>
-                        </v-card>
-                      </v-flex>
-                      <!-- El siguiente bloque no se mostrara nunca, solo para ejemplo  -->
-                      <v-flex xs12 sm12 md12 lg12 mb-3 v-show="stopsList.length > 1">
-                        <v-flex mt-3 v-show="stopsList.length > 10000">
-                          <span class="caption gris--text">Es muy importante que tus pasajeros sepan a donde ir para estar a tiempo en el lugar de partida.</span>
-                          <span class="caption gris--text negrita">La dirección que indiques será las que tus pasajeros verán.</span>
-                          <span class="caption gris--text">No obvies ningún detalle como andén u otros aspectos que facilitaran la ubicación de la estación.</span>
-                        </v-flex>
-                        <v-card flat class="forest pl-2 pr-4" v-show="stopsList.length > 10000">
-                          <v-timeline align-top dense>
-                            <v-timeline-item color="green" medium v-for="(item, index) in stopsList" icon="directions_bus">
-                              <v-layout pt-3>
-                                <v-flex xs5>
-                                  <strong class="white--text">{{item.value}}</strong>
-                                </v-flex>
-                                <v-flex>
-                                  <v-text-field :rules="[rules.required]" placeholder="Dirección completa del lugar de la salida o parada" solo></v-text-field>
+                                  </v-layout>
                                 </v-flex>
                               </v-layout>
-                            </v-timeline-item>
-                          </v-timeline>
-                        </v-card>
-                        <v-flex px-2>
-                          <v-divider></v-divider>
+                            </v-layout>
+                          </v-card>
                         </v-flex>
-                        <v-flex px-2 mt-3>
-                          <span class="headline negro--text font-weight-black">Duraciones</span>
+                        <v-flex xs12 sm12 md6 lg6 px-2>
+                          <div id="map" class="map" v-show="!dialogPlaces"></div>
+                          <v-card v-if="dialogPlaces">
+                            <v-toolbar dark color="primaryold">
+                              <v-btn icon dark @click="closePlace">
+                                <v-icon>close</v-icon>
+                              </v-btn>
+                              <v-toolbar-title>{{titleNewPlace}}</v-toolbar-title>
+                              <v-spacer></v-spacer>
+                            </v-toolbar>
+                            <v-card-text>
+                              <NewPlace :data="placeToEdit" @placeEdited="updatePlaceEdited($event)" @newPlaceAdded="updatePlace($event)"></NewPlace>
+                            </v-card-text>
+                          </v-card>
                         </v-flex>
-                        <v-form v-model="validHoras" ref="formHoras" lazy-validation>
-                          <v-card flat class="pl-2 pr-4 py-3 px-4">
-                            <v-layout row wrap class="mb-1">
-                              <v-flex md2>
-                              </v-flex>
-                              <v-flex md4 class="text-md-center">
-                                <span class="negro--text subheading">Duración</span>
-                              </v-flex>
-                              <v-flex md2>
-                              </v-flex>
-                              <v-flex md2 class="text-md-center">
-                                <span class="negro--text subheading" v-show="stopsList.length > 2">Tiempo de espera</span>
-                              </v-flex>
-                              <v-flex md2 class="text-md-center">
-                                <!--                                <span class="negro--text subheading">Reservable
+                        <!-- El siguiente bloque no se mostrara nunca, solo para ejemplo  -->
+                        <v-flex xs12 sm12 md12 lg12 mb-3 v-show="stopsList.length > 1">
+                          <v-flex mt-3 v-show="stopsList.length > 10000">
+                            <span class="caption gris--text">Es muy importante que tus pasajeros sepan a donde ir para estar a tiempo en el lugar de partida.</span>
+                            <span class="caption gris--text negrita">La dirección que indiques será las que tus pasajeros verán.</span>
+                            <span class="caption gris--text">No obvies ningún detalle como andén u otros aspectos que facilitaran la ubicación de la estación.</span>
+                          </v-flex>
+                          <v-card flat class="forest pl-2 pr-4" v-show="stopsList.length > 10000">
+                            <v-timeline align-top dense>
+                              <v-timeline-item color="green" medium v-for="(item, index) in stopsList" icon="directions_bus">
+                                <v-layout pt-3>
+                                  <v-flex xs5>
+                                    <strong class="white--text">{{item.value}}</strong>
+                                  </v-flex>
+                                  <v-flex>
+                                    <v-text-field :rules="[rules.required]" placeholder="Dirección completa del lugar de la salida o parada" solo></v-text-field>
+                                  </v-flex>
+                                </v-layout>
+                              </v-timeline-item>
+                            </v-timeline>
+                          </v-card>
+                          <v-flex px-2>
+                            <v-divider></v-divider>
+                          </v-flex>
+                          <v-flex px-2 mt-3>
+                            <span class="headline negro--text font-weight-black">Duraciones</span>
+                          </v-flex>
+                          <v-form v-model="validHoras" ref="formHoras" lazy-validation>
+                            <v-card flat class="pl-2 pr-4 py-3 px-4">
+                              <v-layout row wrap class="mb-1">
+                                <v-flex md2>
+                                </v-flex>
+                                <v-flex md4 class="text-md-center">
+                                  <span class="negro--text subheading">Duración</span>
+                                </v-flex>
+                                <v-flex md2>
+                                </v-flex>
+                                <v-flex md2 class="text-md-center">
+                                  <span class="negro--text subheading" v-show="stopsList.length > 2">Tiempo de espera</span>
+                                </v-flex>
+                                <v-flex md2 class="text-md-center">
+                                  <!--                                <span class="negro--text subheading">Reservable
                                </span>
                                 <v-tooltip bottom
                                 >
@@ -174,9 +173,53 @@
                                   >info</v-icon>
                                   <span>Marca las casillas donde se puedan comprar con anticipación</span>
                                 </v-tooltip> -->
-                              </v-flex>
-                            </v-layout>
-                            <v-layout row wrap v-for="(route, index) in routesList" :key="route._id" v-show="route.tramo_secuencial == true" class="mb-1">
+                                </v-flex>
+                              </v-layout>
+                              <v-layout row wrap v-for="(route, index) in routesList" :key="route._id" v-show="route.tramo_secuencial == true" class="mb-1">
+                                <v-flex x12 sm12 md12>
+                                  <v-layout row wrap>
+                                    <v-flex xs12 sm12 md2>
+                                      <span class="subheading negrita negro--text">{{route.lugar_origen.type == 'city' ? route.lugar_origen.name : route.lugar_origen.city}}</span><br />
+                                      <span class="caption negro--text">Lugar: {{route.lugar_origen.name}}</span>
+                                    </v-flex>
+                                    <v-flex xs12 sm12 md2>
+                                      <v-text-field class="mt-1" single-line outline @change="handeChangeTime" label="" suffix="hrs" prepend-inner-icon="timer" @blur="route.duracion_horas = minutesFormat(route.duracion_horas)" mask="###" value="000" v-model="route.duracion_horas" :rules="[rules.required]"></v-text-field>
+                                    </v-flex>
+                                    <v-flex xs12 sm12 md2>
+                                      <v-text-field class="mt-1" single-line outline label="" @change="handeChangeTime" prepend-inner-icon="timer" mask="##" suffix="min" value="00" @blur="route.duracion_minutos = minutesFormat(route.duracion_minutos)" v-model="route.duracion_minutos" :rules="[rules.required, rules.minutes]"></v-text-field>
+                                    </v-flex>
+                                    <v-flex xs2 pl-4>
+                                      <span class="subheading negrita negro--text">{{route.lugar_destino.type == 'city' ? route.lugar_destino.name : route.lugar_destino.city}}</span><br />
+                                      <span class="caption negro--text">Lugar: {{route.lugar_destino.name}}</span>
+                                    </v-flex>
+                                    <v-flex xs12 sm12 md2>
+                                      <v-text-field v-if="stopsList.length > 2 && route.lugar_destino.value != stopsList[stopsList.length-1].value" class="mt-1" single-line outline label="" @change="handeChangeTime" suffix="min" @blur="route.tiempo_espera = minutesFormat(route.tiempo_espera)" prepend-inner-icon="timelapse" v-model="route.tiempo_espera" :rules="[rules.required]"></v-text-field>
+                                    </v-flex>
+                                    <v-flex xs12 sm12 md2>
+                                      <!-- <v-switch  v-model="route.isreservable" color="fly" dark label="" class="ml-5"></v-switch> -->
+                                      <!--                              <v-checkbox
+                                class="ml-3 withe--text"
+                                color="white"
+                                v-model="route.isreservable"
+                                label="Reservable"
+                              ></v-checkbox> -->
+                                    </v-flex>
+                                  </v-layout>
+                                </v-flex>
+                              </v-layout>
+                            </v-card>
+                          </v-form>
+                          <v-flex px-2>
+                            <v-divider></v-divider>
+                          </v-flex>
+                          <v-flex px-2 mt-3 v-show="stopsList.length > 2">
+                            <span class="headline negro--text font-weight-black">Duraciones calculadas</span>
+                          </v-flex>
+                          <v-card flat class="py-3 mt-3 px-4" v-show="stopsList.length > 2">
+                            <v-flex xs12 mb-3 class="text-xs-center">
+                              <span v-show="stopsList.length > 3" class="subheading negro--text">Rutas entre los distintos tramos</span>
+                            </v-flex>
+                            <v-layout row wrap v-for="(route, index) in routesList" :key="route._id" v-show="route.tramo_secuencial == false" class="mb-1">
                               <v-flex x12 sm12 md12>
                                 <v-layout row wrap>
                                   <v-flex xs12 sm12 md2>
@@ -184,62 +227,18 @@
                                     <span class="caption negro--text">Lugar: {{route.lugar_origen.name}}</span>
                                   </v-flex>
                                   <v-flex xs12 sm12 md2>
-                                    <v-text-field class="mt-1" single-line outline @change="handeChangeTime" label="" suffix="hrs" prepend-inner-icon="timer" @blur="route.duracion_horas = minutesFormat(route.duracion_horas)" mask="###" value="000" v-model="route.duracion_horas" :rules="[rules.required]"></v-text-field>
+                                    <v-text-field class="mt-1" single-line outline label="" :disabled="route.tramo_secuencial == false" suffix="hrs" prepend-inner-icon="timer" mask="###" value="000" v-model="route.duracion_horas" :rules="[rules.required]"></v-text-field>
                                   </v-flex>
                                   <v-flex xs12 sm12 md2>
-                                    <v-text-field class="mt-1" single-line outline label="" @change="handeChangeTime" prepend-inner-icon="timer" mask="##" suffix="min" value="00" @blur="route.duracion_minutos = minutesFormat(route.duracion_minutos)" v-model="route.duracion_minutos" :rules="[rules.required, rules.minutes]"></v-text-field>
+                                    <v-text-field class="mt-1" single-line outline label="" prepend-inner-icon="timer" :disabled="route.tramo_secuencial == false" mask="##" suffix="min" value="00" v-model="route.duracion_minutos" :rules="[rules.required, rules.minutes]"></v-text-field>
                                   </v-flex>
                                   <v-flex xs2 pl-4>
                                     <span class="subheading negrita negro--text">{{route.lugar_destino.type == 'city' ? route.lugar_destino.name : route.lugar_destino.city}}</span><br />
                                     <span class="caption negro--text">Lugar: {{route.lugar_destino.name}}</span>
                                   </v-flex>
                                   <v-flex xs12 sm12 md2>
-                                    <v-text-field v-if="stopsList.length > 2 && route.lugar_destino.value != stopsList[stopsList.length-1].value" class="mt-1" single-line outline label="" @change="handeChangeTime" suffix="min" @blur="route.tiempo_espera = minutesFormat(route.tiempo_espera)" prepend-inner-icon="timelapse" v-model="route.tiempo_espera" :rules="[rules.required]"></v-text-field>
-                                  </v-flex>
-                                  <v-flex xs12 sm12 md2>
-                                    <!-- <v-switch  v-model="route.isreservable" color="fly" dark label="" class="ml-5"></v-switch> -->
-                                    <!--                              <v-checkbox
-                                class="ml-3 withe--text"
-                                color="white"
-                                v-model="route.isreservable"
-                                label="Reservable"
-                              ></v-checkbox> -->
-                                  </v-flex>
-                                </v-layout>
-                              </v-flex>
-                            </v-layout>
-                          </v-card>
-                        </v-form>
-                        <v-flex px-2>
-                          <v-divider></v-divider>
-                        </v-flex>
-                        <v-flex px-2 mt-3 v-show="stopsList.length > 2">
-                          <span class="headline negro--text font-weight-black">Duraciones calculadas</span>
-                        </v-flex>
-                        <v-card flat class="py-3 mt-3 px-4" v-show="stopsList.length > 2">
-                          <v-flex xs12 mb-3 class="text-xs-center">
-                            <span v-show="stopsList.length > 3" class="subheading negro--text">Rutas entre los distintos tramos</span>
-                          </v-flex>
-                          <v-layout row wrap v-for="(route, index) in routesList" :key="route._id" v-show="route.tramo_secuencial == false" class="mb-1">
-                            <v-flex x12 sm12 md12>
-                              <v-layout row wrap>
-                                <v-flex xs12 sm12 md2>
-                                  <span class="subheading negrita negro--text">{{route.lugar_origen.type == 'city' ? route.lugar_origen.name : route.lugar_origen.city}}</span><br />
-                                  <span class="caption negro--text">Lugar: {{route.lugar_origen.name}}</span>
-                                </v-flex>
-                                <v-flex xs12 sm12 md2>
-                                  <v-text-field class="mt-1" single-line outline label="" :disabled="route.tramo_secuencial == false" suffix="hrs" prepend-inner-icon="timer" mask="###" value="000" v-model="route.duracion_horas" :rules="[rules.required]"></v-text-field>
-                                </v-flex>
-                                <v-flex xs12 sm12 md2>
-                                  <v-text-field class="mt-1" single-line outline label="" prepend-inner-icon="timer" :disabled="route.tramo_secuencial == false" mask="##" suffix="min" value="00" v-model="route.duracion_minutos" :rules="[rules.required, rules.minutes]"></v-text-field>
-                                </v-flex>
-                                <v-flex xs2 pl-4>
-                                  <span class="subheading negrita negro--text">{{route.lugar_destino.type == 'city' ? route.lugar_destino.name : route.lugar_destino.city}}</span><br />
-                                  <span class="caption negro--text">Lugar: {{route.lugar_destino.name}}</span>
-                                </v-flex>
-                                <v-flex xs12 sm12 md2>
-                                  <v-text-field </v-flex> <v-flex xs12 sm12 md2>
-                                    <!--                              <v-switch
+                                    <v-text-field </v-flex> <v-flex xs12 sm12 md2>
+                                      <!--                              <v-switch
 
 
                                 class="ml-5 width--text"
@@ -251,67 +250,64 @@
                                              route.lugar_origen.value == stopsList[0].value"
                                 label=""
                               ></v-switch> -->
-                                    <v-tooltip bottom v-show="route.lugar_destino.value == stopsList[stopsList.length-1].value &&
+                                      <v-tooltip bottom v-show="route.lugar_destino.value == stopsList[stopsList.length-1].value &&
                                              route.lugar_origen.value == stopsList[0].value">
-                                      <v-icon class="ml-5 pt-3" slot="activator" color="primary" dark>info</v-icon>
-                                      <span>Ruta principal</span>
-                                    </v-tooltip>
-                                </v-flex>
-                              </v-layout>
-                            </v-flex>
-                          </v-layout>
-                        </v-card>
-                        <v-flex px-2 v-show="stopsList.length > 2">
-                          <v-divider></v-divider>
+                                        <v-icon class="ml-5 pt-3" slot="activator" color="primary" dark>info</v-icon>
+                                        <span>Ruta principal</span>
+                                      </v-tooltip>
+                                  </v-flex>
+                                </v-layout>
+                              </v-flex>
+                            </v-layout>
+                          </v-card>
+                          <v-flex px-2 v-show="stopsList.length > 2">
+                            <v-divider></v-divider>
+                          </v-flex>
+                          <v-flex xs12 sm12 md12 lg12 text-xs-right mt-3>
+                            <span class="red--text" v-if="showErrorMessage">Cierre la edición de parada antes de continuar<br /></span>
+                            <el-alert v-if="!validTotalTimeRoute" title="Los tiempos entre tramos no puede ser igual a cero" type="error">
+                            </el-alert>
+                            <v-btn large class="button-completion" @click="gotoNextStep" :disabled="!validHoras">Continuar</v-btn>
+                          </v-flex>
                         </v-flex>
-                        <v-flex xs12 sm12 md12 lg12 text-xs-right mt-3>
-                          <span class="red--text" v-if="showErrorMessage">Cierre la edición de parada antes de continuar<br /></span>
-                          <el-alert
-                            v-if="!validTotalTimeRoute"
-                            title="Los tiempos entre tramos no puede ser igual a cero"
-                            type="error">
-                          </el-alert>                          
-                          <v-btn large class="button-completion" @click="gotoNextStep" :disabled="!validHoras">Continuar</v-btn>
-                        </v-flex>
-                      </v-flex>
-                    </v-layout>
-                  </v-flex>
-                </v-layout>
-              </v-card>
-            </v-slide-y-transition>
-          </v-flex>
-          <!--      Resumen paso 1 -->
-          <v-flex xs6>
-          </v-flex>
-          <v-flex v-show="paso==2" xs6>
-            <v-btn flat color="transparent" style="padding:0px; margin:0" @click.stop="$router.go(-1)">
-              <span class="blue--text headline">Ruta</span>
-              <v-icon large class="px-2" color="turquoise">check_circle</v-icon>
-            </v-btn>
-            <!-- <span class="headline">1. Ruta<v-icon large class="px-2" color="turquoise">check_circle</v-icon></span> -->
-            <!-- <h3 style="margin-left: 30px">Ruta {{routeTextDescription}}</h3> -->
-          </v-flex>
-          <v-flex v-show="paso==2" xs2>
-            <v-btn block flat color="transparent" style="padding:0px; margin:0" @click.stop="paso--">
-              <!-- <span style="text-transform: lowercase;" class="blue--text body-1">Editar</span> -->
-            </v-btn>
-          </v-flex>
-          <v-flex xs8></v-flex>
-          <v-flex xs12 mb-4 v-show="paso==2" v-if="journey.length > 0">
-            <span v-if="!isEdit" class="subheading negrita">Código de la ruta</span>
-            <v-chip v-if="!isEdit" :color="backgroundChip" text-color="white">{{journeyNameStr}}</v-chip>
-          </v-flex>
-          <v-flex xs12 mb-4 v-show="paso==2" v-if="journey.length > 0">
-            <Ruta :journey="journey"></Ruta>
-            <hr />
-          </v-flex>
-          <v-flex v-if="paso==2" xs12 sm12 md12 lg12 text-xs-right mt-3>
-            <v-btn v-if="!isEdit" large class="button-completion" @click.native="saveNewRecord()">Crear ruta {{journeyNameStr}}</v-btn>
-            <v-btn v-if="isEdit" large class="button-completion" @click.native="saveEditRecord()">Actualizar ruta</v-btn>
-          </v-flex>
-        </v-layout>
-      </v-container>
-    </div>
+                      </v-layout>
+                    </v-flex>
+                  </v-layout>
+                </v-card>
+              </v-slide-y-transition>
+            </v-flex>
+            <!--      Resumen paso 1 -->
+            <v-flex xs6>
+            </v-flex>
+            <v-flex v-show="paso==2" xs6>
+              <v-btn flat color="transparent" style="padding:0px; margin:0" @click.stop="$router.go(-1)">
+                <span class="blue--text headline">Ruta</span>
+                <v-icon large class="px-2" color="turquoise">check_circle</v-icon>
+              </v-btn>
+              <!-- <span class="headline">1. Ruta<v-icon large class="px-2" color="turquoise">check_circle</v-icon></span> -->
+              <!-- <h3 style="margin-left: 30px">Ruta {{routeTextDescription}}</h3> -->
+            </v-flex>
+            <v-flex v-show="paso==2" xs2>
+              <v-btn block flat color="transparent" style="padding:0px; margin:0" @click.stop="paso--">
+                <!-- <span style="text-transform: lowercase;" class="blue--text body-1">Editar</span> -->
+              </v-btn>
+            </v-flex>
+            <v-flex xs8></v-flex>
+            <v-flex xs12 mb-4 v-show="paso==2" v-if="journey.length > 0">
+              <span v-if="!isEdit" class="subheading negrita">Código de la ruta</span>
+              <v-chip v-if="!isEdit" :color="backgroundChip" text-color="white">{{journeyNameStr}}</v-chip>
+            </v-flex>
+            <v-flex xs12 mb-4 v-show="paso==2" v-if="journey.length > 0">
+              <Ruta :journey="journey"></Ruta>
+              <hr />
+            </v-flex>
+            <v-flex v-if="paso==2" xs12 sm12 md12 lg12 text-xs-right mt-3>
+              <v-btn v-if="!isEdit" large class="button-completion" @click.native="saveNewRecord()">Crear ruta {{journeyNameStr}}</v-btn>
+              <v-btn v-if="isEdit" large class="button-completion" @click.native="saveEditRecord()">Actualizar ruta</v-btn>
+            </v-flex>
+          </v-layout>
+        </v-container>
+      </div>
     </div>
     <v-dialog v-model="dialog" max-width="320" persistent>
       <v-card>
@@ -338,7 +334,6 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
-
   </div>
 </template>
 <script>
@@ -584,19 +579,19 @@ export default {
     //this.mboxMap.scrollWheelZoom.disable();
   },
   methods: {
-    gotoNextStep(){
+    gotoNextStep() {
       this.validTotalTimeRoute == false;
       //console.log(this.routesList);
-      _.each(this.routesList, route=>{
+      _.each(this.routesList, route => {
         let tiempo = parseFloat(route.duracion_horas == null ? 0 : route.duracion_horas) + parseFloat(route.duracion_minutos == null ? 0 : route.duracion_minutos);
-          //route.duracion_horas = route.duracion_horas == null ? "00" : route.duracion_horas;
-          //route.duracion_minutos = route.duracion_minutos == null ? "00" : route.duracion_minutos;
-          console.log(tiempo)
+        //route.duracion_horas = route.duracion_horas == null ? "00" : route.duracion_horas;
+        //route.duracion_minutos = route.duracion_minutos == null ? "00" : route.duracion_minutos;
+        console.log(tiempo)
         this.validTotalTimeRoute = tiempo == 0 ? false : true;
       })
       //console.log(this.validTotalTimeRoute)
-      if(this.validTotalTimeRoute && this.$refs.formHoras.validate()){
-         this.$router.push('?step=2')  
+      if (this.validTotalTimeRoute && this.$refs.formHoras.validate()) {
+        this.$router.push('?step=2')
       }
     },
     goToNewPrices() {
@@ -1047,7 +1042,7 @@ export default {
             _id: i,
             lugar_origen: origin,
             lugar_destino: dest,
-            tramo: origin.city + ' - ' + dest.city,
+            tramo: origin.county + ' - ' + dest.county,
             tramo_corto: origin.name + ' - ' + dest.name,
             tramo_extendido: origin.value + ' - ' + dest.value,
             duracion_horas: 0,
@@ -1093,7 +1088,7 @@ export default {
         let valorigen = null;
         let tramo_secuencial = false
         let master_path = false
-       //console.log("generating route")
+        //console.log("generating route")
         for (let pair of cmb) {
           // console.log("j is" + j)
           const origin = this.stopsList[pair[0]]
@@ -1428,6 +1423,7 @@ export default {
     },
     saveEditRecord() {
       this.journeyNameStr = _.reduce(this.stopsList, (memo, item, idx) => { return memo + (idx > 0 ? '-' : '') + item.county.substr(0, 4).toUpperCase() }, '');
+   
 
       let codeStops = '';
       _.each(this.stopsList, (stop) => {
@@ -1442,8 +1438,29 @@ export default {
 
       this.routeToEdit.name = this.journeyNameStr;
       this.routeToEdit.stops = this.stopsList;
+
+      _.each(this.routesList, track =>{
+        console.log(track)
+        track.tramo = track.lugar_origen.county + ' - ' + track.lugar_destino.county;
+        track.tramo_corto = track.lugar_origen.name + ' - ' + track.lugar_destino.name;
+        track.tramo_extendido = track.lugar_origen.value + ' - ' + track.lugar_destino.value;
+
+      })
+
       this.routeToEdit.tracks = this.routesList;
       this.routeToEdit.color = this.backgroundChip;
+
+
+      const journeyStr = _.reduce(this.stopsList, (memo, item, idx) => { return memo + (idx > 0 ? ' - ' : '') + item.value }, '');
+      const journeyCitiesStr = _.reduce(this.stopsList, (memo, item, idx) => { return memo + (idx > 0 ? ' - ' : '') + item.county }, '');
+      const journeyShortStr = _.reduce(this.stopsList, (memo, item, idx) => { return memo + (idx > 0 ? ' - ' : '') + item.name }, '');
+
+
+
+      this.routeToEdit.trayecto = journeyCitiesStr;
+      this.routeToEdit.trayecto_extendido = journeyStr;
+      this.routeToEdit.trayecto_corto = journeyShortStr;
+
       HTTP.post('routes/update', {
           userId: store.state.userId,
           companyId: store.state.companyId,

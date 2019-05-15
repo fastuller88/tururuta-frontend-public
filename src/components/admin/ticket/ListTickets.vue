@@ -19,6 +19,7 @@
             <v-spacer></v-spacer>
             <v-flex text-xs-right>
               <v-layout class="justify-end align-end fill-height">
+                <v-btn flat color="gris" small @click="print('liquitation')">Imprimir Liquidación</v-btn>
                 <v-btn flat color="gris" small @click="print">Imprimir</v-btn>
                 <!--                   <v-btn  small flat  color="gris">Exportar</v-btn> -->
               </v-layout>
@@ -75,7 +76,11 @@
                       </el-select>
                     </v-flex>
                     <v-flex xs12 v-if="!isQueryListaPassangers">
-                      <el-date-picker style="width:100%" size='small' @change="handlerChangeDeparture" v-model="dateDeparture" type="date" placeholder="Partida" format="dd-MM-yyyy" value-format="dd-MM-yyyy">
+                      <el-date-picker style="width:100%" size='small' @change="handlerChangeDeparture" v-model="dateDeparture" type="date" placeholder="Inicio Rango Partida" format="dd-MM-yyyy" value-format="dd-MM-yyyy">
+                      </el-date-picker>
+                    </v-flex>
+                    <v-flex xs12 v-if="!isQueryListaPassangers">
+                      <el-date-picker style="width:100%" size='small' @change="handlerChangeDeparture" v-model="dateDepartureF" type="date" placeholder="Fin Rango Partida" format="dd-MM-yyyy" value-format="dd-MM-yyyy">
                       </el-date-picker>
                     </v-flex>
                     <v-flex xs12 v-if="!isQueryListaPassangers">
@@ -93,7 +98,7 @@
                 </v-flex>
                 <v-flex xs12 md1 text-xs-right ma-0>
                   <v-layout align-start justify-center row fill-height>
-                    <v-btn small block @click="getData()" class="button-primary" color="white--text">Buscar</v-btn>
+                    <v-btn small block @click="getData" class="button-primary" color="white--text">Buscar</v-btn>
                   </v-layout>
                   <!-- <el-button @click="getData()" style='height:38px, width:100%' class='button-primary body-2 pa-2 white--text'>Buscar</el-button> -->
                 </v-flex>
@@ -150,6 +155,7 @@
 // import ViewCardRoute from './ViewCardRoute'
 import print from 'print-js'
 import moment from 'moment'
+import alasql from 'alasql'
 import Menu from '../Menu';
 import PassBoard from "../ticket/PassBoard";
 import TicketViewCard from './TicketViewCard';
@@ -172,6 +178,7 @@ export default {
       isCompleted: false,
       numTransport: '',
       dateDeparture: null,
+      dateDepartureF: null,
       passanger: '',
       agent: '',
       trackSeleted: '',
@@ -236,6 +243,48 @@ export default {
         return memo + parseFloat(ticket.passanger ? ticket.passanger.value : 0.00);
       }, 0.00);
     },
+    makeLiquidation() {
+      let ticketsPaid = _.filter(this.listTickets, ticket => {
+        return ticket.status == 'paid' || ticket.status == 'cancelled'
+      });
+
+      let ticketsGForPrice = _.groupBy(ticketsPaid, 'seller.name');
+
+      //let ticketsGForPrice
+
+      let r = _.map(ticketsGForPrice, (t, index) => {
+        return _.map(t, ti => {
+          let parseT = {
+            price: parseFloat(ti.passanger.value),
+            seller: ti.seller ? ti.seller.name : '',
+            currency: ti.currency.symbol,
+            // total : = _.reduce([1, 2, 3], function(memo, num){ return memo + num; }, 0);
+          }
+          return parseT;
+        })
+      });
+      let flatTick = _.flatten(r);
+      let res = alasql('SELECT seller, price, COUNT(*) as amount, SUM(price) as total, currency FROM ? GROUP BY seller, price, currency', [flatTick]);
+      let totals = _.reduce(res, function(memo, s) {
+        return memo + s.total;
+      }, 0);
+      let amounts = _.reduce(res, function(memo, s) {
+        return memo + s.amount;
+      }, 0);
+      let summary = { seller: 'TOTALES', price: '', amount: amounts, total: totals, currency: res[0].currency };
+      res.push(summary);
+
+      res = _.map(res, r => {
+        r.price = r.currency + r.price;
+        r.total = r.currency + r.total;
+        return r
+      });
+
+      return res;
+      //console.log(res)
+      //let result = _.groupBy(ticketsPaid, "");
+
+    },
     makeListPassanger() {
       let contador = 1;
       let result = _.map(this.listTickets, ticket => {
@@ -276,13 +325,14 @@ export default {
         }
       });
     },
-    print() {
-      let datePrint = moment().format("LLLL");
-      let dataToPrint = "";
-      let titleToPrint = "";
-      let title = "";
-      let propertiesToPrint = "";
-      let styleToPrint = `
+    print(val = 'report') {
+      if (this.listTickets.length > 0) {
+        let datePrint = moment().format("LLLL");
+        let dataToPrint = "";
+        let titleToPrint = "";
+        let title = "";
+        let propertiesToPrint = "";
+        let styleToPrint = `
           font-family: 'VT323', monospace ! important;
           font-size: 12px;
           font-weight: 100 ! important;
@@ -293,7 +343,7 @@ export default {
           width: 1px;
       `;
 
-      let styleToPrinTitle = `
+        let styleToPrinTitle = `
           font-family: 'VT323', monospace ! important;
           font-size: 12px;
           font-weight: 100 ! important;
@@ -301,35 +351,43 @@ export default {
           border: 0px solid #3971A5;
           text-align: left;
       `;
-      //co      
-      //console.log(this.listTickets[0])
-      if (this.isQueryListaPassangers) {
-        dataToPrint = this.makeListPassanger();
-        //console.log(dataToPrint)
-        // titleToPrint = "Lista de pasajeros " + this.listTickets[0].departure + " " + moment(this.listTickets[0].shortdate).format("DD-MM-YYYY");
-        title = "Lista de pasajeros " + this.listTickets[0].departure + " " + moment(this.listTickets[0].shortdate).format("DD-MM-YYYY") + " ** Transporte: [" + this.listTickets[0].unity.number + "] " + this.listTickets[0].unity.owner + " ** Ruta: " + this.listTickets[0].route.name + " ** Placa: " + (this.listTickets[0].unity.plate || '') + " ** Conductor: " + (this.listTickets[0].driver ? this.listTickets[0].driver.name : '') + ' **';
-        titleToPrint = title;
-        // propertiesToPrint = ['asiento', 'pasajero', 'tramo', 'agente'];
-        propertiesToPrint = ['asi', 'pasajero', 'iden', 'tramo'];
-      } else {
-        dataToPrint = this.makeListReport();
-        titleToPrint = "Reporte boletos";
-        title = "Reporte boletos";
-        propertiesToPrint = ['n', 'fecha_venta', 'fecha_salida', 'boleto', 'tramo', 'transporte', 'estado', 'agente', ];
-      }
+        //co      
+        //console.log(this.listTickets[0])
+        if (val == 'liquitation') {
+          console.log("imprimir Liquidación")
+          dataToPrint = this.makeLiquidation();
+          title = "Liquidación " + this.listTickets[0].departure + " " + moment(this.listTickets[0].shortdate).format("DD-MM-YYYY") + " ** Transporte: [" + this.listTickets[0].unity.number + "] " + this.listTickets[0].unity.owner + " ** Ruta: " + this.listTickets[0].route.name + " ** Placa: " + (this.listTickets[0].unity.plate || '') + " ** Conductor: " + (this.listTickets[0].driver ? this.listTickets[0].driver.name : '') + ' **';
+          titleToPrint = this.isQueryListaPassangers ? title : 'Liquidación global desde: ' + this.dateDeparture + ' Hasta: ' + this.dateDepartureF;
+          propertiesToPrint = ['seller', 'price', 'amount', 'total'];
 
-      printJS({
-        printable: dataToPrint,
-        properties: propertiesToPrint,
-        type: 'json',
-        maxWidth: 272,
-        gridHeaderStyle: styleToPrint,
-        gridStyle: styleToPrint,
-        headerStyle: styleToPrinTitle,
-        //documentTitle: datePrint,
-        documentTitle: title,
-        header: titleToPrint,
-      })
+        } else if (this.isQueryListaPassangers) {
+          dataToPrint = this.makeListPassanger();
+          //console.log(dataToPrint)
+          // titleToPrint = "Lista de pasajeros " + this.listTickets[0].departure + " " + moment(this.listTickets[0].shortdate).format("DD-MM-YYYY");
+          title = "Lista de pasajeros " + this.listTickets[0].departure + " " + moment(this.listTickets[0].shortdate).format("DD-MM-YYYY") + " ** Transporte: [" + this.listTickets[0].unity.number + "] " + this.listTickets[0].unity.owner + " ** Ruta: " + this.listTickets[0].route.name + " ** Placa: " + (this.listTickets[0].unity.plate || '') + " ** Conductor: " + (this.listTickets[0].driver ? this.listTickets[0].driver.name : '') + ' **';
+          titleToPrint = title;
+          // propertiesToPrint = ['asiento', 'pasajero', 'tramo', 'agente'];
+          propertiesToPrint = ['asi', 'pasajero', 'iden', 'tramo'];
+        } else {
+          dataToPrint = this.makeListReport();
+          titleToPrint = "Reporte boletos";
+          title = "Reporte boletos";
+          propertiesToPrint = ['n', 'fecha_venta', 'fecha_salida', 'boleto', 'tramo', 'transporte', 'estado', 'agente', ];
+        }
+
+        printJS({
+          printable: dataToPrint,
+          properties: propertiesToPrint,
+          type: 'json',
+          maxWidth: 272,
+          gridHeaderStyle: styleToPrint,
+          gridStyle: styleToPrint,
+          headerStyle: styleToPrinTitle,
+          //documentTitle: datePrint,
+          documentTitle: title,
+          header: titleToPrint,
+        })
+      }
     },
     filtrarPassanger() {
       let result = _.filter(this.listTickets,
@@ -340,19 +398,21 @@ export default {
       this.listTickets = result
     },
     getData() {
+      this.listTickets = [];
       this.isCompleted = false;
       //console.log(moment(this.dateDeparture).isValid())
       //console.log(moment());
       let shortdate = moment(this.dateDeparture, "DD-MM-YYYY").isValid() ? moment(this.dateDeparture, "DD-MM-YYYY").format("DD-MM-YYYY") : '';
+      let shortdateF = this.dateDepartureF = moment(this.dateDepartureF, "DD-MM-YYYY").isValid() ? moment(this.dateDepartureF, "DD-MM-YYYY").format("DD-MM-YYYY") : shortdate;
       let tourId = this.$route.query.tour ? this.$route.query.tour : '';
       this.isQueryListaPassangers = tourId != '';
       let traksNames = [];
       this.$Progress.start();
       this.companyId = localStorage.getItem('companyId')
-      
+
       //console.log(shortdate);
-      
-      if (!shortdate) {
+
+      if (!shortdate || !shortdateF) {
         if (!this.desde) {
           this.desde = new Date();
         }
@@ -375,6 +435,7 @@ export default {
         passanger: this.passanger,
         agent: this.agent,
         shortdate: shortdate,
+        shortdateF: shortdateF,
         unity: this.numTransport,
         tour: tourId,
       }
