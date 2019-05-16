@@ -87,12 +87,12 @@
                   </v-flex>
                   <v-flex xs12 sm12 md1> </v-flex>
                   <v-flex xs12 mt-2>
-                    <v-layout row wrap v-for="(tour, index) in listTours" :key="tour._id">
+                    <v-layout row wrap v-for="(tour, index) in listTours" :key="tour._id" :class="tour.isEdit ? 'editing' : ''">
                       <v-flex xs12 sm12 md1>
-                        <v-text-field :disabled="!$can('update', 'timetables')" single-line outline label="Hora Salida" type="time"  v-model="tour.departure" :rules="[rules.required]"></v-text-field>
+                        <v-text-field @keypress="handlerSelectElementTour(tour)" :disabled="!$can('update', 'timetables')" single-line outline label="Hora Salida" type="time"  v-model="tour.departure" :rules="[rules.required]"></v-text-field>
                       </v-flex>
                       <v-flex md2>
-                        <v-autocomplete :disabled="getTicketsBooked(tour) > 0 || !$can('update', 'timetables')" single-line @input="handleChangeRoute(tour)" outline :rules="[rules.listRequired]" :items="listRoutes" return-object v-model="tour.route" item-text="name" item-value="_id" label="Ruta ...">
+                        <v-autocomplete  @change="handlerSelectElementTour(tour)" :disabled="getTicketsBooked(tour) > 0 || !$can('update', 'timetables')" single-line @input="handleChangeRoute(tour)" outline :rules="[rules.listRequired]" :items="listRoutes" return-object v-model="tour.route" item-text="name" item-value="_id" label="Ruta ...">
                           <template slot="no-data">
                             <v-list-tile>
                               <v-list-tile-title>
@@ -115,7 +115,7 @@
                         </v-autocomplete>
                       </v-flex>
                       <v-flex md2>
-                        <v-autocomplete single-line outline return-object :rules="[rules.listRequired]" :items="getPrices(tour)" v-model="tour.prices" :disabled="(tour.name == '' || getTicketsBooked(tour) > 0) || !$can('update', 'timetables')" item-value="_id" item-text="name" label="Precio ...">
+                        <v-autocomplete  @change="handlerSelectElementTour(tour)" single-line outline return-object :rules="[rules.listRequired]" :items="getPrices(tour)" v-model="tour.prices" :disabled="(tour.name == '' || getTicketsBooked(tour) > 0) || !$can('update', 'timetables')" item-value="_id" item-text="name" label="Precio ...">
                           <template slot="no-data">
                             <v-list-tile>
                               <v-list-tile-title>
@@ -139,7 +139,7 @@
                         </v-autocomplete>
                       </v-flex>
                       <v-flex md1>
-                        <v-autocomplete single-line outline :items="listUnitys" return-object v-model="tour.unity" item-text="number" label="">
+                        <v-autocomplete  @change="handlerSelectElementTour(tour)" single-line outline :items="listUnitys" return-object v-model="tour.unity" item-text="number" label="">
                           <template slot="no-data">
                             <v-list-tile>
                               <v-list-tile-title>
@@ -163,7 +163,7 @@
 
 
                       <v-flex md2>
-                        <v-autocomplete single-line outline :items="listDrivers" return-object v-model="tour.driver" item-text="name" label="">
+                        <v-autocomplete  @change="handlerSelectElementTour(tour)" single-line outline :items="listDrivers" return-object v-model="tour.driver" item-text="name" label="">
                           <template slot="no-data">
                             <v-list-tile>
                               <v-list-tile-title>
@@ -188,7 +188,7 @@
 
 
                       <v-flex xs12 md1>
-                        <v-text-field single-line :disabled="!$can('update', 'timetables')" outline label="" mask="###" suffix="min" v-model="tour.lead" :rules="[rules.required]"></v-text-field>
+                        <v-text-field  @keypress="handlerSelectElementTour(tour)" single-line :disabled="!$can('update', 'timetables')" outline label="" mask="###" suffix="min" v-model="tour.lead" :rules="[rules.required]"></v-text-field>
                       </v-flex>
                       <v-flex xs1>
 <!--                         <v-switch :disabled="!$can('update', 'timetables')" v-model="tour.overbooking" color="primary" label="Ov." class="ml-2"></v-switch> -->
@@ -380,8 +380,14 @@ export default {
       return "/admin/timetable/" + this.timeTableId + "/edit";
     }
   },
-  watch: {},
+  watch: {
+
+  },
   methods: {
+    handlerSelectElementTour(tour){
+      tour.isEdit = true;
+
+    },
     goDelete(tour){
       this.tourToDelete = tour;
       if(!tour.isNew)
@@ -439,6 +445,7 @@ export default {
 
     },
     sendSaveOneTour(tour){
+      tour.isEdit = false;
        let tourGenerated = this.generateOneTours(this.date, tour);
 
         let listTour = [];
@@ -608,7 +615,8 @@ export default {
         unity: "",
         route: [],
         prices: [],
-        isNew: true
+        isNew: true,
+        isEdit: true,
       };
 
       this.listTours.push(newTour);
@@ -819,6 +827,8 @@ export default {
 
 </script>
 <style>
-
+.editing{
+  background-color: #fdf6ec;
+}
 
 </style>
