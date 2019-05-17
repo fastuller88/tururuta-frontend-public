@@ -1,17 +1,17 @@
 <template>
-  <v-card class="elevation-0 card-resumen text-xs-center mx-auto printing">
+  <v-card class="elevation-0 card-resumen text-xs-center mx-auto printing" v-if="horario">
     <v-layout row wrap justy-center align-center class="pa-3">
       <v-flex xs12>
       <div class="card-resumen-inside text-xs-center">
         <table>
           <thead>
             <tr v-if="getLogo()!='company_default.svg'">
-              <th>
-                <img height="55px" :src="horario.company ? getLogo() : ''"></img>
-              </th>
-              <th class="pa-2">
+<!--               <th>
+                <img width="100px" :src="horario.company ? getLogo() : ''"></img>
+              </th> -->
+              <th colspan="2">
                 <!-- <span class="subheading">{{horario.company.name}}</span> -->
-                <span class="subheading">{{horario.company.name}}</span>
+                <span class="title font-weight-thin">{{horario.company.name}}</span>
               </th>
             </tr>
             <tr v-else>
@@ -22,6 +22,7 @@
             </tr>            
             <tr>
               <th colspan="2">
+                <br/>
                 <span class="title font-weight-thin">Unidad N°{{horario.unity.number}}</span>
               </th>
             </tr>
@@ -40,7 +41,8 @@
             </tr>
             <tr>
               <th colspan="2" class="center">
-                <span class="departure-track">{{horario.tramo_corto}}</span>
+                <!-- <span class="departure-track">{{horario.tramo_corto}}</span>   -->
+                <span>{{horario.tramo_corto}}</span>
               </th>
             </tr>
             <tr>
@@ -56,7 +58,8 @@
                 <span>Indentificación:</span>
               </th>
               <th>
-                <span>{{passanger.identity_type}} {{passanger.identity_number}}</span><br />
+                <!-- <span>{{passanger.identity_type}} {{passanger.identity_number}}</span><br /> -->
+                <span>{{passanger.identity_number}}</span><br />
               </th>
             </tr>            
             <tr>
@@ -158,17 +161,26 @@ export default {
       }],
       cssText: `
 
-        @import url("https://fonts.googleapis.com/css?family=VT323");
-        .negrita {
-          font-weight: bold;
-        }
+        @import url("https://fonts.googleapis.com/css?family=Roboto");
         .printing {
-          font-family: 'VT323', monospace ! important;
+          font-family: 'Roboto' ! important;
           max-width: 280px ! important;
           text-align: center;
           padding: 0.1em;
           margin: 0.1em auto;
         }
+        .negrita {
+          font-weight: bold;
+        }
+        .title{
+          font-size: 20px !important;
+        }
+        .subheading{
+          font-size: 16px !important;
+        }
+        .text{
+           font-size: 16px !important;
+        }        
         th{
           text-align: left;
         }
@@ -176,18 +188,17 @@ export default {
           text-align: center;
         }
         .departure{
-          font-size: 1em;
+          font-size: 1.8em;
         }
         .box-important{
-          color: #ffffff !important;
-          background-color: #000000 !important;
+
         }
         .app{
           text-transform: lowercase;
           text-align: center;
         }
         .departure-track{
-          font-size: 0.7em ! important;
+          font-size: 0.8em ! important;
           font-weight: 200;
         }
         @media print {
@@ -234,7 +245,7 @@ export default {
         launchPrint()
         this.position++; 
         this.$emit("updateNumberPassBoard", this.position);
-        if(this.position <= this.passangers.length)
+        if(this.position < this.passangers.length)
           this.passanger = this.passangers[this.position]
       }
       // text or urls is supported
@@ -259,9 +270,10 @@ export default {
 
 </script>
 <style scoped>
-@import url("https://fonts.googleapis.com/css?family=Questrial");
-@import url("https://fonts.googleapis.com/css?family=VT323");
-@import url("https://fonts.googleapis.com/css?family=IBM+Plex+Mono");
+/*@import url("https://fonts.googleapis.com/css?family=Questrial");*/
+/*@import url("https://fonts.googleapis.com/css?family=Roboto");*/
+/*@import url("https://fonts.googleapis.com/css?family=VT323");*/
+/*@import url("https://fonts.googleapis.com/css?family=IBM+Plex+Mono");*/
 
 /*font-family: "Questrial";*/
 .card-resumen {
@@ -309,6 +321,8 @@ th {
 }
 
 .box-important {
+/*          color: #ffffff !important;
+          background-color: #000000 !important;  */
 
 }
 @media print {

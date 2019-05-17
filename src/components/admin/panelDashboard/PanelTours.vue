@@ -6,10 +6,16 @@
           <v-flex xs12 md12 my-3>
             <span class="headline font-weight-thin">Recorridos <strong>{{convertDate}}</strong></span>
           </v-flex>
-          <v-flex xs6 mb-1>
-            <el-input placeholder="Filtrar recorridos..." v-model="searchInput" size="small" style="width:100%" clearable></el-input>
+          <v-flex xs2 pr-1>
+            <el-input placeholder="Hora..." v-model="searchInput" size="small" style="width:100%" clearable></el-input>
           </v-flex>
-          <v-flex xs6 mb-1 text-xs-right>
+          <v-flex xs3 pr-1>
+            <el-input placeholder="Partida..." v-model="searchInputDeparture" size="small" style="width:100%" clearable></el-input>
+          </v-flex>
+          <v-flex xs3>
+            <el-input placeholder="Destino..." v-model="searchInputArrival" size="small" style="width:100%" clearable></el-input>
+          </v-flex>
+          <v-flex xs4 mb-1 text-xs-right>
             <v-btn-toggle v-model="onTime" mandatory>
               <v-btn flat value="all">
                 Todos
@@ -42,7 +48,7 @@
                   <small :class="tour.driver ? 'negro--text' : 'buscar--text'" v-if="tour.driver">{{tour.driver ? tour.driver.name : ''}}</small>
                   <router-link :to="link(tour)" v-else class="link-blue">
                     <small :class="tour.unity ? 'negro--text' : 'buscar--text'">{{'Conductor no asignado'}}</small>
-                  </router-link>                  
+                  </router-link>
                 </div>
                 <div>
                   <small class="gris--text">[{{tour.time_start}} {{tour.stops[0].county}} - {{tour.stops[tour.stops.length - 1].county}}]</small>
@@ -146,6 +152,8 @@ export default {
       menuDate: false,
       currency: '',
       onTime: "ontime",
+      searchInputDeparture: '',
+      searchInputArrival: ''
     }
   },
   watch: {
@@ -153,10 +161,14 @@ export default {
       this.getTours();
     },
     searchInput(val) {
-      this.tours = _.filter(this.tourOriginal, function(o) {
-        //busqueda tipo like
-        return o.tramo.toLowerCase().indexOf(val.toLowerCase()) > -1;
-      });
+      this.applyFilters(val, this.searchInputDeparture, this.searchInputArrival)
+    },
+    searchInputDeparture(val) {
+      this.applyFilters(this.searchInput, val, this.searchInputArrival)
+    },
+    searchInputArrival(val) {
+      this.applyFilters(this.searchInput, this.searchInputDeparture, val)
+
     }
   },
   computed: {
@@ -165,6 +177,20 @@ export default {
     },
   },
   methods: {
+    applyFilters(dep, ori, arri) {
+      console.log(dep, ori, arri)
+      this.tours = _.filter(this.tourOriginal, function(o) {
+        console.log(o.lugar_origen.county.toLowerCase().indexOf(ori.toLowerCase()) > -1)
+
+
+
+        return (
+          (dep != '' ? o.departure.toLowerCase().indexOf(dep.toLowerCase()) > -1 : true) &&
+          (ori != '' ? o.lugar_origen.county.toLowerCase().indexOf(ori.toLowerCase()) > -1 : true) &&
+          (arri != '' ? o.lugar_destino.county.toLowerCase().indexOf(arri.toLowerCase()) > -1 : true))
+      });
+
+    },
     getIcon() {
       return this.onTime != 'true' ? 'visibility' : 'visibility_off';
     },

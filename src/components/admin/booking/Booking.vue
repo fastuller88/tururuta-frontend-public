@@ -593,7 +593,7 @@ export default {
         })
     },
     afterPayment() {
-      this.$router.push("/")
+      this.$router.go()
     },
     submit() {
       this.isCompleted = true;

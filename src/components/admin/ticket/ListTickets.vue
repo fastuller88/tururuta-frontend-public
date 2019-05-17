@@ -292,9 +292,10 @@ export default {
           return {
             pasajero: ticket.passanger ? ticket.passanger.name + ' ' + ticket.passanger.last_name : '',
             asi: ticket.passanger.number,
-            iden: ticket.passanger ? ticket.passanger.identity_type + ' ' + ticket.passanger.identity_number : '',
+            iden: ticket.passanger ? ticket.passanger.identity_number : '',
+            // iden: ticket.passanger ? ticket.passanger.identity_type + ' ' + ticket.passanger.identity_number : '',
             tramo: ticket.track,
-            agente: ticket.seller.name
+            agente: ticket.seller  ? ticket.seller.name : ''
           }
         }
       });
@@ -317,9 +318,10 @@ export default {
           fecha_venta: moment(ticket.date_created).format("DD-MM-YYYY"),
           fecha_salida: moment(ticket.shortdate).format("DD-MM-YYYY"),
           pasajero: ticket.passanger ? ticket.passanger.name + ' ' + ticket.passanger.last_name : '',
+          pasajero: ticket.passanger ? ticket.passanger.name + ' ' + ticket.passanger.last_name : '',
           asi: ticket.passanger ? ticket.passanger.number : '',
           tramo: ticket.track,
-          agente: ticket.seller.name,
+          agente: ticket.seller ? ticket.seller.name : '',
           estado: ticket.status == 'paid' ? 'pagado' : ticket.status == 'cancelled' ? 'cancelado' : ticket.status == 'checking' ? 'observado' : 'nosep',
           transporte: ticket.unity.number,
         }
@@ -334,21 +336,20 @@ export default {
         let propertiesToPrint = "";
         let styleToPrint = `
           font-family: 'VT323', monospace ! important;
-          font-size: 12px;
+          font-size: 16px;
           font-weight: 100 ! important;
           color: #000;  
-          border: 0px solid #3971A5;
           text-align: left;
           white-space: nowrap;
           width: 1px;
       `;
-
+          // border: 0px solid #3971A5;
         let styleToPrinTitle = `
           font-family: 'VT323', monospace ! important;
-          font-size: 12px;
+          font-size: 17px;
           font-weight: 100 ! important;
           color: #000;  
-          border: 0px solid #3971A5;
+
           text-align: left;
       `;
         //co      
