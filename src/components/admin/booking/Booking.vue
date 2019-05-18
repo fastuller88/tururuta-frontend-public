@@ -396,24 +396,42 @@ export default {
 
 
       let countOkPass = 0;
-      _.each(this.pasajeros, (pasajero, index) => {
-        let res = pasajero.valid;
-        console.log(res)
-        if (res == true)
-          countOkPass++;
-        if (this.pasajeros.indexOf(pasajero) + 1 == this.pasajeros.length) {
-          if (this.pasajeros.length > 0 && countOkPass == this.pasajeros.length) this.$router.push('?step=2')
-          else {
-            this.$notify({
-              title: "Oops",
-              message: "Selecciona los asientos y completa la información de los pasajeros",
-              type: "warning"
-            });
+
+      let indetitys = _.filter(this.pasajeros, pasajero => {
+        return pasajero.tipo_identifiacion != 'Desconocido' || pasajero.tipo_pasajero != 'Otros'
+      });
+
+      let iniqIndetitys = _.uniq(indetitys, "identifiacion");
+
+      if (iniqIndetitys.length == indetitys.length) {
+        _.each(this.pasajeros, (pasajero, index) => {
+          let res = pasajero.valid;
+          //console.log(res)
+          if (res == true)
+            countOkPass++;
+          if (this.pasajeros.indexOf(pasajero) + 1 == this.pasajeros.length) {
+            if (this.pasajeros.length > 0 && countOkPass == this.pasajeros.length) this.$router.push('?step=2')
+            else {
+              this.$notify({
+                title: "Oops",
+                message: "Selecciona los asientos y completa la información de los pasajeros.",
+                type: "warning"
+              });
+            }
+
           }
 
-        }
+        });
+      }else{
+              this.$notify({
+                title: "Oops",
+                message: "Identificaciones repetidas.",
+                type: "warning"
+              });        
 
-      });
+      }
+
+
 
 
 

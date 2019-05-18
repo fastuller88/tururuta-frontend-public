@@ -32,7 +32,7 @@
       <v-flex xs12 md6 v-if="isMain">
         <v-flex xs12><span class="body-1">Número identificación</span></v-flex>
         <el-form-item prop="identifiacion">
-          <el-input v-model="data.identifiacion" @blur="tryTogetPassanger" clearable>
+          <el-input v-model="data.identifiacion" @blur="tryTogetPassanger" @keyup.enter.native="tryTogetPassanger" clearable>
           </el-input>
         </el-form-item>
       </v-flex>
@@ -92,7 +92,7 @@
       <v-flex xs12 md6>
         <v-flex xs12><span class="body-1">Número identificación</span></v-flex>
         <el-form-item prop="identifiacion">
-          <el-input v-model="data.identifiacion" @blur="tryTogetPassanger" clearable>
+          <el-input v-model="data.identifiacion" @blur="tryTogetPassanger" clearable @keyup.enter.native="tryTogetPassanger">
           </el-input>
         </el-form-item>
       </v-flex>
@@ -134,7 +134,7 @@ export default {
   },
   data() {
     var validateCi = (rule, value, callback) => {
-      if (value === '') {
+      if (value === '' && (this.data.tipo_identificacion == 'CI' || this.data.tipo_identificacion == 'RUC' || this.data.tipo_identificacion == 'Pasaporte')) {
         callback(new Error('Requerido'));
       } else {
         let result = this.data.tipo_identificacion == 'CI' ? this.vCed(value) : true;
@@ -185,15 +185,26 @@ export default {
 
       },
       options: [{
-        value: 'CI',
-        label: 'CI'
-      }, {
-        value: 'Pasaporte',
-        label: 'Pasaporte'
-      }, {
-        value: 'Otros',
-        label: 'Otros'
-      }],
+          value: 'CI',
+          label: 'CI'
+        },
+        {
+          value: 'RUC',
+          label: 'RUC'
+        },
+        {
+          value: 'Pasaporte',
+          label: 'Pasaporte'
+        },
+        {
+          value: 'Desconocido',
+          label: 'Desconocido'
+        },
+        {
+          value: 'Otros',
+          label: 'Otros'
+        }
+      ],
       types_passenger: [{
         value: 'adult',
         label: 'Adulto'
@@ -228,7 +239,13 @@ export default {
     },
     "data.tipo_identificacion": function(val) {
       this.submitForm();
-      this.data.valid = this.isComponentValid
+      this.data.valid = this.isComponentValid;
+      if (val == 'Otros' || val == 'Desconocido') {
+        this.data.isNew = false;
+
+        //console.log("poner como no nuevo");
+      }
+      if (val == 'Desconocido') this.data.identifiacion = ''
     },
     "data.email": function(val) {
       this.submitForm();
@@ -415,34 +432,39 @@ export default {
       }
     },
     tryTogetPassanger() {
-      this.blockField = true;
-      if (this.data.identifiacion) {
-        HTTP.get(`client/${this.data.identifiacion}/${this.companyId}`)
-          .then(res => {
-            let pass = res.data
-            if (pass) {
-              this.data.tipo_identificacion = pass.identity_type;
-              this.data.identifiacion = pass.identity_number;
-              this.data.nombre = pass.name;
-              this.data.apellido = pass.last_name;
-              this.data.email = pass.email;
-              this.data.isNew = false;
-            }else{
-              this.data.nombre = '';
-              this.data.apellido = '';
-              this.data.email = '';           
-              this.data.isNew = true;
+      if (this.data.tipo_identificacion != 'Otros' && this.data.tipo_identificacion != 'Desconocido') {
+        this.blockField = true;
+        if (this.data.identifiacion) {
+          HTTP.get(`client/${this.data.identifiacion}/${this.companyId}`)
+            .then(res => {
+              let pass = res.data
+              if (pass) {
+                this.data.tipo_identificacion = pass.identity_type;
+                this.data.identifiacion = pass.identity_number;
+                this.data.nombre = pass.name;
+                this.data.apellido = pass.last_name;
+                this.data.email = pass.email;
+                this.data.isNew = false;
+              } else {
+                // this.data.nombre = '';
+                // this.data.apellido = '';
+                // this.data.email = '';
+                this.data.isNew = true;
 
-            }
-            this.blockField = false;
-          })
-          .catch(e => {
-            console.log(e);
-          });
+              }
+              this.blockField = false;
+            })
+            .catch(e => {
+              console.log(e);
+            });
+        } else {
+          this.blockField = false;
+        }
+        //console.log(this.data.identifiacion)
       } else {
-        this.blockField = false;
+        this.data.isNew = false;
       }
-      console.log(this.data.identifiacion)
+
     },
   },
   mounted() {

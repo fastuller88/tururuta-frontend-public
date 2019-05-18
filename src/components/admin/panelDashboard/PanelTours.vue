@@ -10,7 +10,7 @@
             <el-input placeholder="Hora..." v-model="searchInput" size="small" style="width:100%" clearable></el-input>
           </v-flex>
           <v-flex xs3 pr-1>
-            <el-input placeholder="Partida..." v-model="searchInputDeparture" size="small" style="width:100%" clearable></el-input>
+            <el-input placeholder="Origen..." v-model="searchInputDeparture" size="small" style="width:100%" clearable></el-input>
           </v-flex>
           <v-flex xs3>
             <el-input placeholder="Destino..." v-model="searchInputArrival" size="small" style="width:100%" clearable></el-input>
