@@ -6,9 +6,9 @@
         <v-container py-3>
           <v-layout row wrap>
             <v-flex xs12>
-            <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
-              Administración ·
-            </router-link>
+              <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
+                Administración ·
+              </router-link>
               <router-link :to="COMPANY_DOMAIN+'/admin/timetable/list-timetable'" class="headline link">
                 Mis Planificaciones ·
               </router-link>
@@ -24,7 +24,7 @@
       </div>
     </div>
     <div>
-      <v-container grid-list-md >
+      <v-container grid-list-md>
         <v-layout row wrap justify-center align-center>
           <v-flex xs12 v-show="isCompleted">
             <!-- <v-card flat class="card-resultado greygit pa-2"> -->
@@ -40,43 +40,50 @@
                   </v-flex>
                   <v-flex xs12 sm12 md1>
                     <span class="highlighted">
-                      <v-icon small color="primary">timer</v-icon>Salida (24h)</span>
+                      <v-icon small color="primary">timer</v-icon>Salida (24h)
+                    </span>
                   </v-flex>
                   <v-flex xs12 sm12 md2>
-                    <span class="highlighted"
-                      ><v-icon small color="primary">timeline</v-icon>
-                      Ruta</span>
+                    <span class="highlighted">
+                      <v-icon small color="primary">timeline</v-icon>
+                      Ruta
+                    </span>
                   </v-flex>
                   <v-flex xs12 sm12 md2>
-                    <span class="highlighted"
-                      ><v-icon small color="primary">attach_money</v-icon>
-                      Precio</span>
+                    <span class="highlighted">
+                      <v-icon small color="primary">attach_money</v-icon>
+                      Precio
+                    </span>
                   </v-flex>
                   <v-flex xs12 sm12 md1>
-                    <span class="highlighted"
-                      ><v-icon small color="primary">directions_bus</v-icon>
-                      Unidad</span>
+                    <span class="highlighted">
+                      <v-icon small color="primary">directions_bus</v-icon>
+                      Unidad
+                    </span>
                   </v-flex>
                   <v-flex xs12 sm12 md2>
-                    <span class="highlighted"
-                      ><v-icon small color="primary">person</v-icon>
-                      Conductor</span>
-                  </v-flex>                  
+                    <span class="highlighted">
+                      <v-icon small color="primary">person</v-icon>
+                      Conductor
+                    </span>
+                  </v-flex>
                   <v-flex xs12 sm12 md1>
                     <v-tooltip bottom max-width="200" color="primaryold">
-                      <span slot="activator" class="highlighted"
-                      ><v-icon small color="primary">timelapse</v-icon>
-                      Anticip.</span>
+                      <span slot="activator" class="highlighted">
+                        <v-icon small color="primary">timelapse</v-icon>
+                        Anticip.
+                      </span>
                       <span>
-                                    Son los
-                                    minutos con anticipación que se puede comprar boletos por
-                                    internet.<!--  En los horarios de alta demanda puedes activar
+                        Son los
+                        minutos con anticipación que se puede comprar boletos por
+                        internet.
+                        <!--  En los horarios de alta demanda puedes activar
                                     overbooking para vernder más boeltos de los
                                     disponibles. --></span>
                     </v-tooltip>
                   </v-flex>
                   <v-flex xs12 sm12 md1>
-<!--                     <v-tooltip bottom max-width="200" color="primaryold">
+                    <!--                     <v-tooltip bottom max-width="200" color="primaryold">
                       <span slot="activator" class="highlighted"
                       >
                       Ov.</span>
@@ -89,10 +96,10 @@
                   <v-flex xs12 mt-2>
                     <v-layout row wrap v-for="(tour, index) in listTours" :key="tour._id" :class="tour.isEdit ? 'editing' : ''">
                       <v-flex xs12 sm12 md1>
-                        <v-text-field @keypress="handlerSelectElementTour(tour)" :disabled="!$can('update', 'timetables')" single-line outline label="Hora Salida" type="time"  v-model="tour.departure" :rules="[rules.required]"></v-text-field>
+                        <v-text-field @keypress="handlerSelectElementTour(tour)" :disabled="!$can('update', 'timetables')" single-line outline label="Hora Salida" type="time" v-model="tour.departure" :rules="[rules.required]"></v-text-field>
                       </v-flex>
                       <v-flex md2>
-                        <v-autocomplete  @change="handlerSelectElementTour(tour)" :disabled="getTicketsBooked(tour) > 0 || !$can('update', 'timetables')" single-line @input="handleChangeRoute(tour)" outline :rules="[rules.listRequired]" :items="listRoutes" return-object v-model="tour.route" item-text="name" item-value="_id" label="Ruta ...">
+                        <v-autocomplete @change="handlerSelectElementTour(tour)" :disabled="getTicketsBooked(tour) > 0 || !$can('update', 'timetables')" single-line @input="handleChangeRoute(tour)" outline :rules="[rules.listRequired]" :items="listRoutes" return-object v-model="tour.route" item-text="name" item-value="_id" label="Ruta ...">
                           <template slot="no-data">
                             <v-list-tile>
                               <v-list-tile-title>
@@ -115,7 +122,7 @@
                         </v-autocomplete>
                       </v-flex>
                       <v-flex md2>
-                        <v-autocomplete  @change="handlerSelectElementTour(tour)" single-line outline return-object :rules="[rules.listRequired]" :items="getPrices(tour)" v-model="tour.prices" :disabled="(tour.name == '' || getTicketsBooked(tour) > 0) || !$can('update', 'timetables')" item-value="_id" item-text="name" label="Precio ...">
+                        <v-autocomplete @change="handlerSelectElementTour(tour)" single-line outline return-object :rules="[rules.listRequired]" :items="getPrices(tour)" v-model="tour.prices" :disabled="(tour.name == '' || getTicketsBooked(tour) > 0) || !$can('update', 'timetables')" item-value="_id" item-text="name" label="Precio ...">
                           <template slot="no-data">
                             <v-list-tile>
                               <v-list-tile-title>
@@ -139,7 +146,7 @@
                         </v-autocomplete>
                       </v-flex>
                       <v-flex md1>
-                        <v-autocomplete  @change="handlerSelectElementTour(tour)" single-line outline :items="listUnitys" return-object v-model="tour.unity" item-text="number" label="">
+                        <v-autocomplete @change="handlerSelectElementTour(tour)" single-line outline :items="listUnitys" return-object v-model="tour.unity" item-text="number" label="">
                           <template slot="no-data">
                             <v-list-tile>
                               <v-list-tile-title>
@@ -160,10 +167,8 @@
                           </template>
                         </v-autocomplete>
                       </v-flex>
-
-
                       <v-flex md2>
-                        <v-autocomplete  @change="handlerSelectElementTour(tour)" single-line outline :items="listDrivers" return-object v-model="tour.driver" item-text="name" label="">
+                        <v-autocomplete @change="handlerSelectElementTour(tour)" single-line outline :items="listDrivers" return-object v-model="tour.driver" item-text="name" label="">
                           <template slot="no-data">
                             <v-list-tile>
                               <v-list-tile-title>
@@ -172,10 +177,10 @@
                             </v-list-tile>
                           </template>
                           <template slot="item" slot-scope="{ item, tile }">
-                                <v-list-tile-avatar color="primary" class="subheading font-weight-light white--text">
-                                  <!-- {{ item.number }} -->
-                                  <v-icon dark>person</v-icon>
-                                </v-list-tile-avatar>                            
+                            <v-list-tile-avatar color="primary" class="subheading font-weight-light white--text">
+                              <!-- {{ item.number }} -->
+                              <v-icon dark>person</v-icon>
+                            </v-list-tile-avatar>
                             <v-list-tile-content>
                               <v-list-tile-title v-text="item.name"></v-list-tile-title>
                             </v-list-tile-content>
@@ -185,19 +190,17 @@
                           </template>
                         </v-autocomplete>
                       </v-flex>
-
-
                       <v-flex xs12 md1>
-                        <v-text-field  @keypress="handlerSelectElementTour(tour)" single-line :disabled="!$can('update', 'timetables')" outline label="" mask="###" suffix="min" v-model="tour.lead" :rules="[rules.required]"></v-text-field>
+                        <v-text-field @keypress="handlerSelectElementTour(tour)" single-line :disabled="!$can('update', 'timetables')" outline label="" mask="###" suffix="min" v-model="tour.lead" :rules="[rules.required]"></v-text-field>
                       </v-flex>
                       <v-flex xs1>
-<!--                         <v-switch :disabled="!$can('update', 'timetables')" v-model="tour.overbooking" color="primary" label="Ov." class="ml-2"></v-switch> -->
+                        <!--                         <v-switch :disabled="!$can('update', 'timetables')" v-model="tour.overbooking" color="primary" label="Ov." class="ml-2"></v-switch> -->
                       </v-flex>
                       <v-flex xs1 mt-2 text-xs-center>
                         <v-btn icon :loading="isProccesing(tour)" class="mx-0" @click="saveOneTour(tour)">
                           <v-icon color="green">save</v-icon>
                         </v-btn>
-                        <v-btn icon  v-if="getTicketsBooked(tour) == 0" :disabled="getTicketsBooked(tour) > 0 || !$can('update', 'timetables')" class="mx-0" @click="goDelete(tour)">
+                        <v-btn icon v-if="getTicketsBooked(tour) == 0" :disabled="getTicketsBooked(tour) > 0 || !$can('update', 'timetables')" class="mx-0" @click="goDelete(tour)">
                           <v-icon color="pink">delete</v-icon>
                         </v-btn>
                         <v-btn icon v-else class="mx-0">
@@ -286,16 +289,10 @@
         <v-card-title class="headline">
           <v-icon x-large color="fly" class="mr-2">warning</v-icon>Aviso
         </v-card-title>
-        <v-card-text><strong>Este horario ya tiene reservas.</strong><br/> Escribe un comentario por la razones que este horario ha sido modificado. Este mensaje junto los cambios serán automáticamente notificados al correo electrónico de los pasajeros.</span>
-          <br/> <br/>
-        <v-textarea
-         :rules="[rules.required]"
-          outline
-          label="Comentario para tus pasajeros"
-           v-model="messageReasonChange"
-        ></v-textarea>
+        <v-card-text><strong>Este horario ya tiene reservas.</strong><br /> Escribe un comentario por la razones que este horario ha sido modificado. Este mensaje junto los cambios serán automáticamente notificados al correo electrónico de los pasajeros.</span>
+          <br /> <br />
+          <v-textarea :rules="[rules.required]" outline label="Comentario para tus pasajeros" v-model="messageReasonChange"></v-textarea>
         </v-card-text>
-
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn color="btndialog" flat="flat" @click.native="dialogTexArea=!dialogTexArea">Cancelar</v-btn>
@@ -384,19 +381,19 @@ export default {
 
   },
   methods: {
-    handlerSelectElementTour(tour){
+    handlerSelectElementTour(tour) {
       tour.isEdit = true;
 
     },
-    goDelete(tour){
+    goDelete(tour) {
       this.tourToDelete = tour;
-      if(!tour.isNew)
+      if (!tour.isNew)
         this.dialogDelete = true;
       else
         this.confirmDeleteTour(tour);
 
     },
-    showInfoDelete(tour){
+    showInfoDelete(tour) {
       this.$notify({
         title: "Eliminado",
         message: "Horario eliminado",
@@ -405,7 +402,7 @@ export default {
         // position: 'top-left'
       });
     },
-    showInfo(tour){
+    showInfo(tour) {
       this.$notify({
         title: "Exitoso",
         message: "Horario " + tour.departure + " con ruta " + tour.route.name + " registrado con éxito",
@@ -415,7 +412,7 @@ export default {
       });
     },
     updateLoadings(tour, flag) {
-      this.loadings=[];
+      this.loadings = [];
       _.each(this.listTours, data => {
         let loading = { id: data._id, value: false }
         this.loadings.push(loading);
@@ -435,63 +432,69 @@ export default {
       let isP = _.filter(this.loadings, loading => { return loading.id == tour._id })
       return isP[0] ? isP[0].value : false;
     },
-    validIsNotRepeat(tour){
+    validIsNotRepeat(tour) {
       //console.log("+++++++++")
-      let tourForComapre = _.filter(this.listTours, sched=>{
+      let tourForComapre = _.filter(this.listTours, sched => {
         return sched.route._id == tour.route._id && sched.departure == tour.departure && sched.prices._id == tour.prices._id
       });
       return tourForComapre.length > 1;
 
 
     },
-    sendSaveOneTour(tour){
+    sendSaveOneTour(tour) {
       tour.isEdit = false;
-       let tourGenerated = this.generateOneTours(this.date, tour);
+      let tourGenerated = this.generateOneTours(this.date, tour);
 
-        let listTour = [];
-        listTour.push(tourGenerated);
-        this.dialogRepeat = false;
-        if (tour.isNew) {
-          if (this.$refs.formTimeTable.validate()) {
-            this.updateLoadings(tour, true);
-            //this.isSaved = true;
-            let data = {
-              companyId: this.companyId,
-              timetableId: this.timeTableId,
-              date: this.date,
-              data: listTour,
-              dataO: this.listToursOriginal
-            };
-            //console.log(data)
-            HTTP.post("admin/timetable/tour/one/insert", data)
-              .then(res => {
-                if (res.status == 200) {
-                  this.updateLoadings(tour, false);
-                  this.showInfo(tour);
-                  if(this.$route.query.tour == 'true')
-                    this.$router.push(this.COMPANY_DOMAIN+'/dashboard');
-
-                  //this.dialog = true;
-                  //this.isSaved = false;
-                }
-              })
-              .catch(err => {
-                console.log(err);
+      let listTour = [];
+      listTour.push(tourGenerated);
+      this.dialogRepeat = false;
+      console.log("Es nuevo " + tour.isNew);
+      console.log(tourGenerated);
+      if (tour.isNew) {
+        if (this.$refs.formTimeTable.validate()) {
+          this.updateLoadings(tour, true);
+          tour.isNew = false;
+          // this.isSaved = true;
+          let data = {
+            companyId: this.companyId,
+            timetableId: this.timeTableId,
+            date: this.date,
+            data: listTour,
+            dataO: this.listToursOriginal
+          };
+          //console.log(data)
+          HTTP.post("admin/timetable/tour/one/insert", data)
+            .then(res => {
+              if (res.status == 200) {
+                let tourSaved = res.data.data[0];
+                tour._id = tourSaved._id;
                 this.updateLoadings(tour, false);
-                this.$store.dispatch('emitError', err);
-                //this.isSaved = false;
-              });
-          } else this.updateLoadings(tour, false);
-        } else {
-          this.updateOneTour(tour)
-        }
-        //console.log(tourGenerated)
+                this.showInfo(tour);
+                if (this.$route.query.tour == 'true')
+                  this.$router.push(this.COMPANY_DOMAIN + '/dashboard');
+
+                //this.dialog = true;
+                // this.isSaved = false;
+              }
+            })
+            .catch(err => {
+              console.log(err);
+              this.updateLoadings(tour, false);
+              this.$store.dispatch('emitError', err);
+              //this.isSaved = false;
+            });
+        } else this.updateLoadings(tour, false);
+      } else {
+        console.log("actualziar tour")
+        this.updateOneTour(tour)
+      }
+      //console.log(tourGenerated)
     },
-    confirmUpdateOneTour(tour){
+    confirmUpdateOneTour(tour) {
       this.sendUpdateOneTour(tour, true);
     },
-    sendUpdateOneTour(tour, hasTickets = false){
-      //console.log(this.messageReasonChange)
+    sendUpdateOneTour(tour, hasTickets = false) {
+      console.log(tour)
       this.updateLoadings(tour, true);
       let date = this.date;
       let start = moment(date, "DD-MM-YYYY");
@@ -500,20 +503,31 @@ export default {
       let minutos = tour.departure.split(":")[1];
       let dateTi = day.add(horas, "h").add(minutos, "m");
       let tourChanged = tour;
-      tourChanged.date =  dateTi.format();
+      tourChanged.date = dateTi.format();
       tourChanged.shortdate = dateTi.format("YYYY-MM-DD");
+
+      let listTour = [];
+      listTour.push(tourChanged);
+
       let dataToUpdate = {
         tickets: hasTickets,
         tour: tourChanged,
-        mensaje: this.messageReasonChange
+        mensaje: this.messageReasonChange,
+        timetableId: this.timeTableId,
+        companyId: this.companyId,
+        date: this.date,
+        data: listTour,
+        dataO: this.listToursOriginal
       };
+
+
       HTTP.post("admin/timetable/tour/one/update", dataToUpdate)
         .then(res => {
           if (res.status == 200) {
             this.updateLoadings(tour, false);
             this.showInfo(tour);
-            if(this.$route.query.tour == 'true')
-              this.$router.push(this.COMPANY_DOMAIN+'/dashboard');            
+            if (this.$route.query.tour == 'true')
+              this.$router.push(this.COMPANY_DOMAIN + '/dashboard');
           }
         })
         .catch(err => {
@@ -524,21 +538,20 @@ export default {
 
       this.dialogTexArea = false;
     },
-    updateOneTour(tour){
+    updateOneTour(tour) {
       this.tourToSave = tour;
       let hasTickets = this.getTicketsBooked(tour);
-      if(hasTickets){
+      if (hasTickets) {
         this.dialogTexArea = true;
-      }
-      else{
+      } else {
         this.sendUpdateOneTour(tour, false);
       }
     },
     saveOneTour(tour) {
-      if(this.validIsNotRepeat(tour)){
+      if (this.validIsNotRepeat(tour)) {
         this.tourToSave = tour;
         this.dialogRepeat = true;
-      }else{
+      } else {
         this.sendSaveOneTour(tour);
       }
     },
@@ -557,7 +570,7 @@ export default {
     },
     goBack() {
       this.dialog = false;
-      this.$router.push(this.COMPANY_DOMAIN+"/admin/timetable/" + this.timeTableId + "/edit");
+      this.$router.push(this.COMPANY_DOMAIN + "/admin/timetable/" + this.timeTableId + "/edit");
     },
     generateOneTours(date, tour) {
       let start = moment(date, "DD-MM-YYYY");
@@ -653,34 +666,34 @@ export default {
         );
       };
     },
-    confirmDeleteTour(tour){
+    confirmDeleteTour(tour) {
       //console.log(tour)
       if (!tour.isNew) {
-          let data = {
-            tour: tour,
-          };
-          HTTP.post("admin/timetable/tour/one/delete", data)
-            .then(res => {
-              if (res.status == 200) {
-                this.deleteTour(tour)
-                this.showInfoDelete(tour);
-              }
-            })
-            .catch(err => {
-              console.log(err);
-              this.$store.dispatch('emitError', err);
-            });
-        }else{
-          this.deleteTour(tour);
-          this.showInfoDelete(tour);
-        }
+        let data = {
+          tour: tour,
+        };
+        HTTP.post("admin/timetable/tour/one/delete", data)
+          .then(res => {
+            if (res.status == 200) {
+              this.deleteTour(tour)
+              this.showInfoDelete(tour);
+            }
+          })
+          .catch(err => {
+            console.log(err);
+            this.$store.dispatch('emitError', err);
+          });
+      } else {
+        this.deleteTour(tour);
+        this.showInfoDelete(tour);
+      }
     },
     deleteTour(tour) {
       let tourList = _.filter(this.listTours, item => {
         return item._id != tour._id;
       });
       let recofTourList = _.map(tourList, (item, index) => {
-        if(item.isNew)
+        if (item.isNew)
           item._id = index;
         return item;
       });
@@ -782,6 +795,7 @@ export default {
       HTTP.get(`admin/find/tours/${this.companyId}/${this.timeTableId}`)
         .then(response => {
           let result = response.data;
+          console.log(result)
           this.data = result.data;
           //this.listRoutes = company.routes
           this.filtrarTourInTemplate();
@@ -827,7 +841,7 @@ export default {
 
 </script>
 <style>
-.editing{
+.editing {
   background-color: #fdf6ec;
 }
 

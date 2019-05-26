@@ -131,6 +131,7 @@ export default {
 
 
     //FIXME: reivsar si esta tomando de todo el día o solo los que están por salir y cambiar para que sea de todo el día
+    //TODO: no volver a consultar y recibir como paramatro la data
     HTTP.post('schedule/find/oneday', data)
       .then(response => {
         this.tours = response.data
