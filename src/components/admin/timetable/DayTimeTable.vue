@@ -122,7 +122,8 @@
                         </v-autocomplete>
                       </v-flex>
                       <v-flex md2>
-                        <v-autocomplete @change="handlerSelectElementTour(tour)" single-line outline return-object :rules="[rules.listRequired]" :items="getPrices(tour)" v-model="tour.prices" :disabled="(tour.name == '' || getTicketsBooked(tour) > 0) || !$can('update', 'timetables')" item-value="_id" item-text="name" label="Precio ...">
+                        <v-autocomplete @change="handlerSelectElementTour(tour)" single-line outline return-object :rules="[rules.listRequired]" :items="getPrices(tour)" v-model="tour.prices" :disabled="(tour.name == '') || !$can('update', 'timetables')" item-value="_id" item-text="name" label="Precio ...">
+ <!--                        <v-autocomplete @change="handlerSelectElementTour(tour)" single-line outline return-object :rules="[rules.listRequired]" :items="getPrices(tour)" v-model="tour.prices" :disabled="(tour.name == '' || getTicketsBooked(tour) > 0) || !$can('update', 'timetables')" item-value="_id" item-text="name" label="Precio ..."> -->                          
                           <template slot="no-data">
                             <v-list-tile>
                               <v-list-tile-title>
@@ -584,6 +585,7 @@ export default {
         departure: tour.departure,
         lead: tour.lead,
         unity: tour.unity,
+        driver: tour.driver,
         overbooking: tour.overbooking,
         prices: tour.prices, //este es el precio del tour y no de la ruta
         route: tour.route,
@@ -606,6 +608,7 @@ export default {
           departure: tour.departure,
           lead: tour.lead,
           unity: tour.unity,
+          driver: tour.driver,
           overbooking: tour.overbooking,
           prices: tour.prices, //este es el precio del tour y no de la ruta
           route: tour.route,
@@ -627,6 +630,7 @@ export default {
         lead: 60,
         unity: "",
         route: [],
+        driver: "",
         prices: [],
         isNew: true,
         isEdit: true,

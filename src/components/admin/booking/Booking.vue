@@ -750,7 +750,7 @@ export default {
       //console.log("--------- destruid tdo ----------------")
       //console.log(data)
       //se recupera los aientos, borrando todo lo que no este guardado por este agente
-      HTTP.get(`admin/tour/seats/${data.idTour}/${data.idTrack}/${data.idUser}/${data.code}`)
+      HTTP.get(`admin/tour/seats/${data.idTour}/${data.idTrack}/${data.idUser}/${data.code}/false`)
         .then(response => {
           //luego de que se han borrado los aientos no comprados por este agente se avisa a los otros agentes o usuario
           //avisar a los otros clientes que he abandonado la página enviando en blaco los datos
@@ -835,7 +835,7 @@ export default {
     this.getUnitys();
 
     //console.log("Code view booking" + this.codeView);
-    HTTP.get(`admin/tour/seats/${idTour}/${idTrack}/${idUser}/${this.codeView}`)
+    HTTP.get(`admin/tour/seats/${idTour}/${idTrack}/${idUser}/${this.codeView}/false`)
       .then(response => {
         this.asientos = response.data.seats;
         this.tramo = response.data.tramo;
