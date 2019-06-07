@@ -32,10 +32,10 @@
             <v-card flat>
               <v-layout row wrap px-2>
                 <v-flex xs12 v-if="isQueryListaPassangers" mb-5 text-xs-center>
-                  <span class="title font-weight-black">LISTA DE PASAJEROS</span> <br/>
-                  <span>FECHA: {{ listTickets[0] ? getDepartureDate(listTickets[0].shortdate) : ''}}</span> <br/>
-                  <span> UNIDAD: {{listTickets[0] ? listTickets[0].unity.number : ''}}</span><br/>
-                  <span> Ruta: {{listTickets[0] ? listTickets[0].route.name : ''}}</span>
+                  <span class="title font-weight-black">LISTA DE PASAJEROS</span> <br />
+                  <span>FECHA: {{ infoTour ? getDepartureDate(infoTour.shortdate) : ''}}</span> <br />
+                  <span> UNIDAD: {{infoTour.unity ? infoTour.unity.number : ''}}</span><br />
+                  <span> Ruta: {{infoTour.route ? infoTour.route.name : ''}}</span>
                 </v-flex>
                 <v-flex xs12 v-else mb-5 text-xs-center>
                   <span class="title font-weight-black">LISTA DE BOLETOS EN GENERAL</span>
@@ -100,7 +100,11 @@
                   <el-input v-model="passanger" size='small' style="width:100%" clearable></el-input>
                 </v-flex>
                 <v-flex xs12 md2>
-                  <el-input v-model="agent" size='small' style="width:100%" clearable></el-input>
+                  <!-- <el-input v-model="agent" size='small' style="width:100%" clearable></el-input> -->
+                  <el-select v-model="agent" size="small" style="width:100%" filterable placeholder="Agente..." clearable>
+                    <el-option v-for="item in listAgents" :key="item" :label="item" :value="item">
+                    </el-option>
+                  </el-select>
                 </v-flex>
                 <v-flex xs12 md1 text-xs-right ma-0>
                   <v-layout align-start justify-center row fill-height>
@@ -201,6 +205,8 @@ export default {
       isQueryListaPassangers: false,
       tour: {},
       passangerPassBoard: [],
+      listAgents: null,
+      infoTour: {}
 
     }
   },
@@ -221,7 +227,7 @@ export default {
     }
   },
   methods: {
-    getDepartureDate(date){
+    getDepartureDate(date) {
       return moment(date, "YYYY-MM-DD").format("dddd d MMM YYYY");
     },
     hanlderTicketSelected(val) {
@@ -340,7 +346,7 @@ export default {
       });
     },
     print(val = 'report') {
-      if (this.listTickets.length > 0) {
+      if (this.listTickets.length >= 0) {
         let datePrint = moment().format("LLLL");
         let dataToPrint = "";
         let titleToPrint = "";
@@ -368,16 +374,16 @@ export default {
         //console.log(this.listTickets[0])
         if (val == 'liquitation') {
           console.log("imprimir Liquidación")
-          dataToPrint = this.makeLiquidation();
-          title = "Liquidación " + this.listTickets[0].departure + " " + moment(this.listTickets[0].shortdate).format("DD-MM-YYYY") + " ** Transporte: [" + this.listTickets[0].unity.number + "] " + this.listTickets[0].unity.owner + " ** Ruta: " + this.listTickets[0].route.name + " ** Placa: " + (this.listTickets[0].unity.plate || '') + " ** Conductor: " + (this.listTickets[0].driver ? this.listTickets[0].driver.name : '') + ' **';
+          dataToPrint = this.listTickets.length >0 ? this.makeLiquidation() : [{ seller: 'TOTALES', price: 0, amount: 0, total: 0, currency: 0 }];
+          title = "Liquidación " + this.infoTour.departure + " " + moment(this.infoTour.shortdate).format("DD-MM-YYYY") + " ** Transporte: [" + this.infoTour.unity.number + "] " + this.infoTour.unity.owner + " ** Ruta: " + this.infoTour.route.name + " ** Placa: " + (this.infoTour.unity.plate || '') + " ** Conductor: " + (this.infoTour.driver ? this.infoTour.driver.name : '') + ' **';
           titleToPrint = this.isQueryListaPassangers ? title : 'Liquidación global desde: ' + this.dateDeparture + ' Hasta: ' + this.dateDepartureF;
           propertiesToPrint = ['seller', 'price', 'amount', 'total'];
 
         } else if (this.isQueryListaPassangers) {
           dataToPrint = this.makeListPassanger();
           //console.log(dataToPrint)
-          // titleToPrint = "Lista de pasajeros " + this.listTickets[0].departure + " " + moment(this.listTickets[0].shortdate).format("DD-MM-YYYY");
-          title = "Lista de pasajeros " + this.listTickets[0].departure + " " + moment(this.listTickets[0].shortdate).format("DD-MM-YYYY") + " ** Transporte: [" + this.listTickets[0].unity.number + "] " + this.listTickets[0].unity.owner + " ** Ruta: " + this.listTickets[0].route.name + " ** Placa: " + (this.listTickets[0].unity.plate || '') + " ** Conductor: " + (this.listTickets[0].driver ? this.listTickets[0].driver.name : '') + ' **';
+          // titleToPrint = "Lista de pasajeros " + this.infoTour.departure + " " + moment(this.infoTour.shortdate).format("DD-MM-YYYY");
+          title = "Lista de pasajeros " + this.infoTour.departure + " " + moment(this.infoTour.shortdate).format("DD-MM-YYYY") + " ** Transporte: [" + this.infoTour.unity.number + "] " + this.infoTour.unity.owner + " ** Ruta: " + this.infoTour.route.name + " ** Placa: " + (this.infoTour.unity.plate || '') + " ** Conductor: " + (this.infoTour.driver ? this.infoTour.driver.name : '') + ' **';
           titleToPrint = title;
           // propertiesToPrint = ['asiento', 'pasajero', 'tramo', 'agente'];
           propertiesToPrint = ['asi', 'pasajero', 'iden', 'tramo'];
@@ -459,15 +465,27 @@ export default {
         .then(response => {
 
           this.isCompleted = true;
-          let result = response.data;
+          let result = response.data.tickets;
+          this.infoTour = response.data.tour;
+          console.log(this.infoTour)
           this.listTickets = result;
-          console.log(response);
+          //console.log(response);
           if (this.listTracks.length == 0) {
             _.each(this.listTickets, ticket => {
               traksNames.push(ticket.track)
             });
             this.listTracks = _.uniq(traksNames);
           }
+
+          this.listAgents = _.map(this.listTickets, ticket => {
+            return ticket.seller.name
+
+          });
+
+          this.listAgents = _.uniq(this.listAgents);
+
+          // console.log("skere")
+          // console.log(this.listAgents)
 
           this.$Progress.finish();
 

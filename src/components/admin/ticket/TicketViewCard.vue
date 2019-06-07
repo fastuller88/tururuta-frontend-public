@@ -115,7 +115,8 @@
 				return status == 'paid' ? 'pagado' : status=='cancelled' ? 'cancelado' : status =='checking' ? 'observado' : 'sin estado';
 			},
       convertDate(date){
-      	return moment().format("DD-MM-YYYY");
+      	// console.log(date)
+      	return moment(date).format("DD-MM-YYYY");
       }
     }
 	};
