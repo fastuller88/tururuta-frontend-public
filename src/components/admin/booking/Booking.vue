@@ -257,13 +257,32 @@
 require('../../../../static/css/style.css');
 import io from 'socket.io-client';
 import { URLWEB, HTTP, SERVER } from "../../../app.config";
-import PassBoard from "../ticket/PassBoard";
 import axios from "axios";
-import LoadingCard from "../../cards/Loading";
+//import PassBoard from "../ticket/PassBoard";
+// import Passang from "./Passang";
+// import SummaryTrip from "./SummaryTrip";
+
+  const SummaryTrip = () => import(
+    /* webpackChunkName: "SummaryTrip" */ './SummaryTrip'
+  );
+
+
+
+  const Passang = () => import(
+    /* webpackChunkName: "Passang" */ './Passang'
+  );
+
+
+  const PassBoard = () => import(
+    /* webpackChunkName: "PassBoard" */ '../ticket/PassBoard'
+  );
+
+
+// import LoadingCard from "../../cards/Loading";
 import BusType1 from "../../bus_types/BusType1";
-import Payment from "../payment/Payment";
-import SummaryTrip from "./SummaryTrip";
-import Passang from "./Passang";
+// import Payment from "../payment/Payment";
+
+
 import VueTimers from "vue-timers/mixin";
 import Menu from '../Menu'
 const uuidv4 = require('uuid/v4');
@@ -273,12 +292,12 @@ const socket = io(SERVER);
 export default {
   components: {
     BusType1,
-    Payment,
+    // Payment,
     SummaryTrip,
     Passang,
     mixins: [VueTimers],
     Menu,
-    LoadingCard,
+    // LoadingCard,
     PassBoard
   },
   data() {
@@ -398,12 +417,14 @@ export default {
       let countOkPass = 0;
 
       let indetitys = _.filter(this.pasajeros, pasajero => {
-        return pasajero.tipo_identifiacion != 'Desconocido' || pasajero.tipo_pasajero != 'Otros'
+        return pasajero.tipo_identificacion != 'Desconocido' && pasajero.tipo_identificacion != 'Otros'
       });
 
-      let iniqIndetitys = _.uniq(indetitys, "identifiacion");
+      // console.log(indetitys)
 
-      if (iniqIndetitys.length == indetitys.length) {
+      let uniqIndetitys = _.uniq(indetitys, "identifiacion");
+
+      if (uniqIndetitys.length == indetitys.length) {
         _.each(this.pasajeros, (pasajero, index) => {
           let res = pasajero.valid;
           //console.log(res)
@@ -611,7 +632,8 @@ export default {
         })
     },
     afterPayment() {
-      this.$router.go()
+      // console.log("escapar")
+      this.$router.replace("/")
     },
     submit() {
       this.isCompleted = true;
@@ -665,7 +687,7 @@ export default {
       const payment = {
         total: this.totalToPay,
         payer: payer,
-        agent: this.userId,
+        agent: localStorage.getItem('userId'),
         channel: 'ventanilla'
       };
 
@@ -687,7 +709,7 @@ export default {
           this.isCompleted = false;
           this.passangersAfterPaid = response.data.data;
           this.dialog = true;
-          //console.log(this.passangersAfterPaid)
+          // console.log(this.passangersAfterPaid)
 
         })
         .catch(e => {
@@ -839,13 +861,14 @@ export default {
       .then(response => {
         this.asientos = response.data.seats;
         this.tramo = response.data.tramo;
+        //TODO: DEL LADO DEL SERVIDOR RETORNAR 
         this.horario = response.data.track;
         this.tramoCities = response.data.tramo_cities;
         this.currency = response.data.track.prices.currency.symbol;
         //this.prices = response.data.prices;
         this.horario.tourId = idTour;
         this.conductorAsigado = this.horario.driver ? true : false;
-        console.log(this.horario)
+        // console.log(this.horario)
         if (this.horario.unity) {
           this.transporteAsigado = true;
           this.totalSeats = this.horario.unity.seats[0].number;

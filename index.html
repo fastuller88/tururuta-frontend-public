@@ -39,20 +39,31 @@
   gtag('config', 'UA-136606092-1');
 
   </script>
-  <link href="https://fonts.googleapis.com/css?family=Hind|Poppins:200,300,400,500,600,700,800" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css?family=Material+Icons" rel="stylesheet">
-  <link href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" rel="stylesheet">
-  <link href='https://api.tiles.mapbox.com/mapbox-gl-js/v0.44.1/mapbox-gl.css' rel='stylesheet' media="none" onload="if(media!='all')media='all'" />
-  <link href='https://api.mapbox.com/mapbox.js/v3.0.1/mapbox.css' rel='stylesheet' media="none" onload="if(media!='all')media='all'">
-  <script async src='https://api.mapbox.com/mapbox.js/v3.0.1/mapbox.js'></script>
-  <script async src='https://api.tiles.mapbox.com/mapbox-gl-js/v0.44.1/mapbox-gl.js'></script>
-  <script src="https://embed.small.chat/THL47L3R7GHW9MF4K0.js" async></script>
+
+
+<script type="text/javascript" async defer>
+  WebFontConfig={google:{families:['Hind|Poppins:200,300,400,500,600,700,800','Material+Icons']}};
+  (function(){var wf=document.createElement('script');
+  wf.src=('https:'==document.location.protocol ? 'https' : 'http') + '://ajax.googleapis.com/ajax/libs/webfont/1/webfont.js';
+  wf.type='text/javascript';wf.async='true';
+  var s=document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(wf,s);})();
+</script>
+
+
   <!--     <script src="https://maps.googleapis.com/maps/api/js?key=EXAMPLE_GOOGLE_KEY_NOT_VALID&libraries=places"></script>  -->
   <!--  EXAMPLE_GOOGLE_KEY_NOT_VALID     -->
 </head>
 
 <body>
   <div id="app"></div>
+
+  <link async defer  href='https://api.tiles.mapbox.com/mapbox-gl-js/v0.44.1/mapbox-gl.css' rel='stylesheet' media="none" onload="if(media!='all')media='all'" />
+  <link async defer  href='https://api.mapbox.com/mapbox.js/v3.0.1/mapbox.css' rel='stylesheet' media="none" onload="if(media!='all')media='all'">
+  <script async defer  src='https://api.mapbox.com/mapbox.js/v3.0.1/mapbox.js'></script>
+  <script async defer  src='https://api.tiles.mapbox.com/mapbox-gl-js/v0.44.1/mapbox-gl.js'></script>
+  <script async defer  src="https://embed.small.chat/THL47L3R7GHW9MF4K0.js"></script>
+
   <!-- built files will be auto injected -->
   <!--  Scripts-->
 </body>

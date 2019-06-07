@@ -31,7 +31,7 @@
                         <span class="body-2">RUC de la empresa</span><br/>
                       </v-flex>
                       <v-flex xs12>
-                        <el-input  v-model="data.number_indetification"></el-input>
+                        <el-input  v-model="data.number_identification"></el-input>
                         <small class="gris--text">Número de identificación de tu empresa</small>
                       </v-flex>
 

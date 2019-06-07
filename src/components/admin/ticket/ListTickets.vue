@@ -20,7 +20,7 @@
             <v-flex text-xs-right>
               <v-layout class="justify-end align-end fill-height">
                 <v-btn flat color="gris" small @click="print('liquitation')">Imprimir Liquidación</v-btn>
-                <v-btn flat color="gris" small @click="print">Imprimir</v-btn>
+                <v-btn flat color="gris" small @click="print">Imprimir Lista</v-btn>
                 <!--                   <v-btn  small flat  color="gris">Exportar</v-btn> -->
               </v-layout>
             </v-flex>
@@ -31,8 +31,14 @@
           <v-flex xs12 hidden-xs-only>
             <v-card flat>
               <v-layout row wrap px-2>
-                <v-flex xs12 v-if="isQueryListaPassangers" mb-5>
-                  <span class="title">LISTA DE PASAJEROS</span>
+                <v-flex xs12 v-if="isQueryListaPassangers" mb-5 text-xs-center>
+                  <span class="title font-weight-black">LISTA DE PASAJEROS</span> <br/>
+                  <span>FECHA: {{ listTickets[0] ? getDepartureDate(listTickets[0].shortdate) : ''}}</span> <br/>
+                  <span> UNIDAD: {{listTickets[0] ? listTickets[0].unity.number : ''}}</span><br/>
+                  <span> Ruta: {{listTickets[0] ? listTickets[0].route.name : ''}}</span>
+                </v-flex>
+                <v-flex xs12 v-else mb-5 text-xs-center>
+                  <span class="title font-weight-black">LISTA DE BOLETOS EN GENERAL</span>
                 </v-flex>
                 <v-flex xs1><span class="font-weight-medium">Boleto</span></v-flex>
                 <v-flex xs2 text-xs-center><span class="font-weight-medium">Fecha de Reserva</span></v-flex>
@@ -215,8 +221,11 @@ export default {
     }
   },
   methods: {
+    getDepartureDate(date){
+      return moment(date, "YYYY-MM-DD").format("dddd d MMM YYYY");
+    },
     hanlderTicketSelected(val) {
-      //console.log(val);
+      console.log(val);
       this.tour = {
         company: val.company,
         unity: val.unity,
@@ -225,8 +234,11 @@ export default {
         lugar_origen: val.route.tracks[0].lugar_origen,
         lugar_destino: val.route.tracks[0].lugar_destino,
         tramo_corto: val.route.trayecto_corto,
+        route: val.route
       }
       val.passanger.ticket_code = val.ticket_code;
+      val.passanger.date_sale = val.date_sale;
+      val.passanger.agent = val.seller;
       this.passangerPassBoard = [val.passanger];
       //console.log(val)
       this.dialog = true;
@@ -295,7 +307,7 @@ export default {
             iden: ticket.passanger ? ticket.passanger.identity_number : '',
             // iden: ticket.passanger ? ticket.passanger.identity_type + ' ' + ticket.passanger.identity_number : '',
             tramo: ticket.track,
-            agente: ticket.seller  ? ticket.seller.name : ''
+            agente: ticket.seller ? ticket.seller.name : ''
           }
         }
       });
@@ -343,7 +355,7 @@ export default {
           white-space: nowrap;
           width: 1px;
       `;
-          // border: 0px solid #3971A5;
+        // border: 0px solid #3971A5;
         let styleToPrinTitle = `
           font-family: 'VT323', monospace ! important;
           font-size: 17px;

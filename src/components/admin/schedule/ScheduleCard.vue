@@ -54,7 +54,39 @@
                     <span class="caption gris--text text-capitalize">Ruta: {{horario.tramo_corto}}</span>
                   </v-flex>
                   <v-flex xs6 mt-2 text-xs-right>
-                    <span class="subheading gris--text"><span class="strong font-weight-black">{{horario. amount_seats_unity - horario.amount_seats_booking}}</span> asientos <br/>disponibles</span>
+                    <span class="subheading gris--text"><span class="strong font-weight-black">{{horario. amount_seats_unity - horario.amount_seats_booking}}</span> asientos <br />disponibles</span>
+                  </v-flex>
+                  <v-flex xs3>
+                    <div>
+                      <v-icon small :color="horario.unity ? horario.unity.color : ''">fas fa-rocket</v-icon>
+                      <span class="negro--text caption font-weight-black">{{horario.unity ? horario.unity.number : ''}}</span>
+                      <small v-if="horario.unity" :class="horario.unity ? 'negro--text' : 'buscar--text'">{{horario.unity ? horario.unity.owner : ''}}</small>
+                      <router-link :to="link(horario)" v-else class="link-blue">
+                        <small :class="horario.unity ? 'negro--text' : 'buscar--text'">{{'Transporte no asignado'}}</small>
+                      </router-link>
+                    </div>
+                    <div>
+                      <v-icon small :color="horario.driver ? 'primary' : 'gris'">person</v-icon>
+                      <small :class="horario.driver ? 'negro--text' : 'buscar--text'" v-if="horario.driver">{{horario.driver ? horario.driver.name : ''}}</small>
+                      <router-link :to="link(horario)" v-else class="link-blue">
+                        <small :class="horario.unity ? 'negro--text' : 'buscar--text'">{{'Conductor no asignado'}}</small>
+                      </router-link>
+                    </div>
+                    <div>
+                      <small class="gris--text">[{{horario.time_start}} {{horario.stops[0].county}} - {{horario.stops[horario.stops.length - 1].county}}]</small>
+                    </div>
+                  </v-flex>
+                  <v-flex>
+                    <div>
+                      <v-icon :color="utilisation(horario)" small>event_seat</v-icon>
+                      <span :class="utilisation(horario)">{{horario.amount_seats_booking}}/{{horario.amount_seats_unity}}</span>
+                    </div>
+                    <div>
+                      <v-icon small>people</v-icon>
+                      <router-link :to="COMPANY_DOMAIN+'/admin/tickets?tour='+horario.idTour" class="link">
+                        <span class="caption">Lista de pasajeros</span>
+                      </router-link>
+                    </div>
                   </v-flex>
                 </v-layout>
               </v-flex>
@@ -62,7 +94,7 @@
               <v-flex xs12 class="text-xs-left mt-3" style="margin-bottom:-10px;" hidden-sm-and-up>
                 <v-layout row wrap>
                   <v-flex xs3>
-                    <span class="body-1">{{ horario.lugar_origen.county  === 'Ciudad' ? horario.ciudad_origen.county : horario.lugar_origen.county }}</span>
+                    <span class="body-1">{{ horario.lugar_origen.county === 'Ciudad' ? horario.ciudad_origen.county : horario.lugar_origen.county }}</span>
                   </v-flex>
                   <v-flex xs2>
                   </v-flex>
@@ -95,7 +127,7 @@
               </v-layout>
             </v-flex>
             <v-spacer></v-spacer>
-            <!-- 	<v-btn outline small color="primaryold" @click="goToBooking">Vender</v-btn> -->
+            <!--  <v-btn outline small color="primaryold" @click="goToBooking">Vender</v-btn> -->
           </v-card-actions>
         </v-card>
       </v-flex>
@@ -122,18 +154,26 @@ export default {
     }
   },
   methods: {
+    utilisation(tour) {
+      let porcertUtilisation = tour.amount_seats_booking / tour.amount_seats_unity
+      return porcertUtilisation < 0.4 ? 'gris--text caption' : porcertUtilisation < 0.8 ? 'green--text caption' :
+        porcertUtilisation <= 1 ? 'fly--text caption' : 'red--text caption';
+    },    
+    link: function(tour) {
+      return this.COMPANY_DOMAIN + '/admin/booking/tour/' + tour.idTour + '/track/' + tour.id
+    },
     getTimeArrived(val) {
       return val.substring(0, 5)
     },
     goToBooking() {
       const idTour = this.horario.idTour;
       const idTrack = this.horario.id;
-      this.$router.push(this.COMPANY_DOMAIN+`/admin/booking/tour/${idTour}/track/${idTrack}`);
+      this.$router.push(this.COMPANY_DOMAIN + `/admin/booking/tour/${idTour}/track/${idTrack}`);
 
     }
   },
   mounted() {
-    //console.log(this.horario)
+    console.log(this.horario)
     this.currency = this.horario.prices.currency.symbol;
     this.companyId = localStorage.getItem('companyId');
   },

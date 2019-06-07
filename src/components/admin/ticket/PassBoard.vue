@@ -11,7 +11,8 @@
               </th> -->
               <th colspan="2">
                 <!-- <span class="subheading">{{horario.company.name}}</span> -->
-                <span class="title font-weight-thin">{{horario.company.name}}</span>
+                <span class="title font-weight-thin">{{horario.company.name}}</span><br/>
+                 <span>RUC: {{horario.company.number_identification}}</span>
               </th>
             </tr>
             <tr v-else>
@@ -42,7 +43,7 @@
             <tr>
               <th colspan="2" class="center">
                 <!-- <span class="departure-track">{{horario.tramo_corto}}</span>   -->
-                <span>{{horario.tramo_corto}}</span>
+                <span>{{horario.route.name}}</span>
               </th>
             </tr>
             <tr>
@@ -99,6 +100,40 @@
                 <div class="center" v-html="createQrCode(passanger.ticket_code)"></div>
               </th>
             </tr>
+            <tr>
+              <th colspan="2">
+                <hr/>
+              </th>
+            </tr>  
+            <tr>
+              <th>
+                <span>F. Venta:</span>
+              </th>
+              <th>
+                {{passanger.date_sale}}
+              </th>
+            </tr>  
+            <tr>
+              <th>
+                <span>Usuario:</span>
+              </th>
+              <th>
+                {{passanger.agent ? passanger.agent.name : ''}}
+              </th>
+            </tr>  
+            <tr>
+              <th>
+                <span>Oficina:</span>
+              </th>              
+              <th v-if="passanger.agent">
+                 {{passanger.agent.place ? passanger.agent.place.name : ''}}
+              </th>
+            </tr>                                   
+            <tr>
+              <th colspan="2">
+                <hr/>
+              </th>
+            </tr>                       
             <tr>
               <th colspan="2">
                 <div  class="left departure-track" v-html="horario.company.terms_service"></div>
@@ -173,13 +208,13 @@ export default {
           font-weight: bold;
         }
         .title{
-          font-size: 20px !important;
+          font-size: 18px !important;
         }
         .subheading{
-          font-size: 16px !important;
+          font-size: 14px !important;
         }
         .text{
-           font-size: 16px !important;
+           font-size: 14px !important;
         }        
         th{
           text-align: left;
@@ -188,7 +223,7 @@ export default {
           text-align: center;
         }
         .departure{
-          font-size: 1.8em;
+          font-size: 1.4em;
         }
         .box-important{
 
@@ -198,7 +233,7 @@ export default {
           text-align: center;
         }
         .departure-track{
-          font-size: 0.8em ! important;
+          font-size: 0.73em ! important;
           font-weight: 200;
         }
         @media print {
@@ -262,8 +297,9 @@ export default {
   mounted: function() {
     moment.locale(this.lenguaje);
     //console.log("imrpirmir pasajeros")
-    console.log(this.horario)
+
     this.passanger = this.passangers[0];
+        console.log(this.passanger)
 
   }
 };

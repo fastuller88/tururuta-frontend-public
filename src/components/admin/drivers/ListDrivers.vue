@@ -64,10 +64,10 @@
                   <td class="text-xs-left">{{ props.item.type_license}}</td>
                   <td class="text-xs-left">{{ props.item.number_license}}</td>
                   <td class="text-xs-right">
-                    <v-btn v-if="$can('update', 'prices')" color="transparent" flat small @click="props.expanded = !props.expanded; editSelected(props.item)">
+                    <v-btn v-if="$can('update', 'drivers')" color="transparent" flat small @click="props.expanded = !props.expanded; editSelected(props.item)">
                       <v-icon small class="px-2" color="gris2">edit</v-icon><span class="gris2--text caption">editar</span>
                     </v-btn>
-                    <v-btn v-if="$can('delete', 'prices')" color="transparent" flat small @click="deleteUnity(props.item)">
+                    <v-btn v-if="$can('delete', 'drivers')" color="transparent" flat small @click="deleteUnity(props.item)">
                       <v-icon small class="px-2" color="gris2">clear</v-icon><span class="gris2--text caption">eliminar</span>
                     </v-btn>
                   </td>

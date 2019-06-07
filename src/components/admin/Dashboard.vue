@@ -100,11 +100,28 @@
 </template>
 <script>
 require('../../../static/css/style.css')
-import PanelRoutes from './panelDashboard/PanelRoutes';
-import PanelTimeTables from './panelDashboard/PanelTimeTables';
+// import PanelRoutes from './panelDashboard/PanelRoutes';
+// import PanelTimeTables from './panelDashboard/PanelTimeTables';
 import PanelTours from './panelDashboard/PanelTours';
-import PanelStatistics from './panelDashboard/PanelStatistics';
-import PanelSteps from './panelDashboard/PanelSteps';
+// import PanelStatistics from './panelDashboard/PanelStatistics';
+// import PanelSteps from './panelDashboard/PanelSteps';
+  const PanelRoutes = () => import(
+    /* webpackChunkName: "PanelRoutes" */ './panelDashboard/PanelRoutes'
+  );
+
+  const PanelTimeTables = () => import(
+    /* webpackChunkName: "PanelTimeTables" */ './panelDashboard/PanelTimeTables'
+  );
+
+  const PanelStatistics = () => import(
+    /* webpackChunkName: "PanelTimeTables" */ './panelDashboard/PanelStatistics'
+  );
+
+  const PanelSteps = () => import(
+    /* webpackChunkName: "PanelTimeTables" */ './panelDashboard/PanelSteps'
+  );
+
+
 import store from '../../store'
 import { APIENDPOINT, URLWEB, HTTP } from '../../app.config';
 import Menu from './MainMenu'

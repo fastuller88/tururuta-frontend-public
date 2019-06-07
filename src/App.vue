@@ -21,7 +21,7 @@ export default {
   },
   watch: {
     stopWait: function(val) {
-      console.log(val);
+      // console.log(val);
 
     }
   },
@@ -39,9 +39,9 @@ export default {
 
 </script>
 <style>
-[v-cloak] {
+/*[v-cloak] {
   display: none;
-}
+}*/
 /*
 @import url('https://fonts.googleapis.com/css?family=Dosis:200,300,400,500,600,700,800');
 

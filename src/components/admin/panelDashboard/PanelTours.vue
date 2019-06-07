@@ -10,10 +10,18 @@
             <el-input placeholder="Hora..." v-model="searchInput" size="small" style="width:100%" clearable></el-input>
           </v-flex>
           <v-flex xs3 pr-1>
-            <el-input placeholder="Origen..." v-model="searchInputDeparture" size="small" style="width:100%" clearable></el-input>
+            <el-select v-model="searchInputDeparture" size="small" filterable placeholder="Origen..." clearable>
+              <el-option v-for="item in placesDeparture" :key="item" :label="item" :value="item">
+              </el-option>
+            </el-select>
+            <!-- <el-input placeholder="Origen..." v-model="searchInputDeparture" size="small" style="width:100%" clearable></el-input> -->
           </v-flex>
           <v-flex xs3>
-            <el-input placeholder="Destino..." v-model="searchInputArrival" size="small" style="width:100%" clearable></el-input>
+            <!-- <el-input placeholder="Destino..." v-model="searchInputArrival" size="small" style="width:100%" clearable></el-input> -->
+            <el-select v-model="searchInputArrival" size="small" filterable placeholder="Destino..." clearable>
+              <el-option v-for="item in placesArrival" :key="item" :label="item" :value="item">
+              </el-option>
+            </el-select>            
           </v-flex>
           <v-flex xs4 mb-1 text-xs-right>
             <v-btn-toggle v-model="onTime" mandatory>
@@ -148,6 +156,8 @@ export default {
       dialog: false,
       searchInput: "",
       tourOriginal: '',
+      placesDeparture: [],
+      placesArrival: [],
       isCompletedSales: true,
       menuDate: false,
       currency: '',
@@ -161,6 +171,7 @@ export default {
       this.getTours();
     },
     searchInput(val) {
+      this.searchInput = val = val + (val.length == 2 ? ':' : '')
       this.applyFilters(val, this.searchInputDeparture, this.searchInputArrival)
     },
     searchInputDeparture(val) {
@@ -178,9 +189,9 @@ export default {
   },
   methods: {
     applyFilters(dep, ori, arri) {
-      console.log(dep, ori, arri)
+      // console.log(dep, ori, arri)
       this.tours = _.filter(this.tourOriginal, function(o) {
-        console.log(o.lugar_origen.county.toLowerCase().indexOf(ori.toLowerCase()) > -1)
+        // console.log(o.lugar_origen.county.toLowerCase().indexOf(ori.toLowerCase()) > -1)
 
 
 
@@ -277,7 +288,17 @@ export default {
       HTTP.post('schedule/find/oneday', data)
         .then(response => {
           this.tours = response.data
-          //console.log(this.tours)
+          this.placesDeparture = _.map(this.tours, tour => {
+            return tour.lugar_origen.city
+          })
+          this.placesArrival = _.map(this.tours, tour => {
+            return tour.lugar_destino.city
+          })
+
+          this.placesDeparture = _.uniq(this.placesDeparture)
+          this.placesArrival = _.uniq(this.placesArrival)
+
+
           this.tourOriginal = this.tours;
           this.currency = this.tours[0] ? this.tours[0].prices.currency.symbol : '';
           this.isCompleted = true;
