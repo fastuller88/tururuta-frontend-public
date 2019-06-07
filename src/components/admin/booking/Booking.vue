@@ -261,26 +261,31 @@ import axios from "axios";
 //import PassBoard from "../ticket/PassBoard";
 // import Passang from "./Passang";
 // import SummaryTrip from "./SummaryTrip";
-
-  const SummaryTrip = () => import(
-    /* webpackChunkName: "SummaryTrip" */ './SummaryTrip'
-  );
-
-
-
-  const Passang = () => import(
-    /* webpackChunkName: "Passang" */ './Passang'
-  );
-
-
-  const PassBoard = () => import(
-    /* webpackChunkName: "PassBoard" */ '../ticket/PassBoard'
-  );
-
-
 // import LoadingCard from "../../cards/Loading";
-import BusType1 from "../../bus_types/BusType1";
 // import Payment from "../payment/Payment";
+
+const SummaryTrip = () => import(
+  /* webpackChunkName: "SummaryTrip" */
+  './SummaryTrip'
+);
+
+
+
+const Passang = () => import(
+  /* webpackChunkName: "Passang" */
+  './Passang'
+);
+
+
+const PassBoard = () => import(
+  /* webpackChunkName: "PassBoard" */
+  '../ticket/PassBoard'
+);
+
+
+
+import BusType1 from "../../bus_types/BusType1";
+
 
 
 import VueTimers from "vue-timers/mixin";
@@ -443,12 +448,12 @@ export default {
           }
 
         });
-      }else{
-              this.$notify({
-                title: "Oops",
-                message: "Identificaciones repetidas.",
-                type: "warning"
-              });        
+      } else {
+        this.$notify({
+          title: "Oops",
+          message: "Identificaciones repetidas.",
+          type: "warning"
+        });
 
       }
 

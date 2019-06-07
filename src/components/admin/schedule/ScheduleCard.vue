@@ -69,7 +69,7 @@
                       <v-icon small :color="horario.driver ? 'primary' : 'gris'">person</v-icon>
                       <small :class="horario.driver ? 'negro--text' : 'buscar--text'" v-if="horario.driver">{{horario.driver ? horario.driver.name : ''}}</small>
                       <router-link :to="link(horario)" v-else class="link-blue">
-                        <small :class="horario.unity ? 'negro--text' : 'buscar--text'">{{'Conductor no asignado'}}</small>
+                        <small :class="horario.driver ? 'negro--text' : 'buscar--text'">{{'Conductor no asignado'}}</small>
                       </router-link>
                     </div>
                     <div>

@@ -74,11 +74,12 @@ import Vuetify, {
   VListTileSubTitle,
   VTextarea,
   VSwitch,
- 	VAlert,
- 	VChip,
- 	VTab,
- 	VTabs,
-	VDataTable
+  VAlert,
+  VChip,
+  VTab,
+  VTabs,
+  VDataTable,
+  VProgressLinear
 
 
 } from 'vuetify/lib'
@@ -151,6 +152,8 @@ import {
   VueNotification,
   // Notification,
   // MessageBox,
+  Collapse,
+  CollapseItem,
   Dropdown,
   DropdownMenu,
   DropdownItem,
@@ -162,11 +165,16 @@ import {
   DatePicker,
   MessageBox,
   Message,
-  Notification  
+  Notification,
+  Radio,
+  RadioGroup,
+  RadioButton
 } from 'element-ui';
 
 // Vue.prototype.$ELEMENT = { size: 'small', zIndex: 3000 };
 
+Vue.use(Collapse);
+Vue.use(CollapseItem);
 Vue.use(Button)
 Vue.use(Select)
 Vue.use(Checkbox)
@@ -186,6 +194,9 @@ Vue.use(FormItem);
 Vue.use(Option);
 Vue.use(OptionGroup);
 Vue.use(DatePicker);
+Vue.use(Radio);
+Vue.use(RadioGroup);
+Vue.use(RadioButton);
 // Vue.use(MessageBox);
 // Vue.use(Message);
 // Vue.use(Notification);
@@ -248,8 +259,6 @@ const i18n = new VueI18n({
 })
 
 Vue.use(Vuetify, {
-
-
   iconfont: 'fa',
   theme: theme,
   components: {
@@ -305,8 +314,8 @@ Vue.use(Vuetify, {
     VChip,
     VTab,
     VTabs,
-    VDataTable
-
+    VDataTable,
+    VProgressLinear
 
   },
   directives: {

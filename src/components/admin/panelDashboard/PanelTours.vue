@@ -55,7 +55,7 @@
                   <v-icon small :color="tour.driver ? 'primary' : 'gris'">person</v-icon>
                   <small :class="tour.driver ? 'negro--text' : 'buscar--text'" v-if="tour.driver">{{tour.driver ? tour.driver.name : ''}}</small>
                   <router-link :to="link(tour)" v-else class="link-blue">
-                    <small :class="tour.unity ? 'negro--text' : 'buscar--text'">{{'Conductor no asignado'}}</small>
+                    <small :class="tour.driver ? 'negro--text' : 'buscar--text'">{{'Conductor no asignado'}}</small>
                   </router-link>
                 </div>
                 <div>
@@ -289,10 +289,10 @@ export default {
         .then(response => {
           this.tours = response.data
           this.placesDeparture = _.map(this.tours, tour => {
-            return tour.lugar_origen.city
+            return tour.lugar_origen.county
           })
           this.placesArrival = _.map(this.tours, tour => {
-            return tour.lugar_destino.city
+            return tour.lugar_destino.county
           })
 
           this.placesDeparture = _.uniq(this.placesDeparture)
