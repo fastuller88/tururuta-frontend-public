@@ -20,6 +20,7 @@ export default AbilityBuilder.define({ subjectName }, can => {
   	can(['read', 'create', 'delete', 'update'], 'routes')
   	can(['read', 'create', 'delete', 'update'], 'prices')
   	can(['read', 'create', 'delete', 'update'], 'drivers')
+  	can(['read', 'create', 'delete', 'update'], 'offices')
   	can(['read', 'create', 'delete', 'update'], 'transports')
   	can(['read', 'create', 'delete', 'update'], 'templates')
   	can(['read', 'create', 'delete', 'update'], 'timetables')
@@ -30,6 +31,7 @@ export default AbilityBuilder.define({ subjectName }, can => {
   	can(['read'], 'transports')
   	can(['read', 'create', 'delete', 'update'], 'drivers')
   	can(['read'], 'timetables')
+  	can(['read'], 'offices')
   	can(['read', 'cancel'], 'tickets')
 	} else {
 		console.log('No hay rol')

@@ -77,22 +77,28 @@ export default {
       listPrices: [],
       textTypesPassanger: '',
       typesPassenger: [{
-        value: 'adult',
-        label: 'Adulto',
-        labelp: 'Adultos'
-      }, {
-        value: 'child',
-        label: 'Niño',
-        labelp: 'Niños'
-      }, {
-        value: 'senior',
-        label: 'Tercera edad',
-        labelp: 'Tercera edad'
-      }, {
-        value: 'special',
-        label: 'Discapacitado',
-        labelp: 'Discapacitados'
-      }],
+          value: 'adult',
+          label: 'Adulto',
+          labelp: 'Adultos'
+        }, {
+          value: 'child',
+          label: 'Niño',
+          labelp: 'Niños'
+        }, {
+          value: 'senior',
+          label: 'Tercera edad',
+          labelp: 'Tercera edad'
+        }, {
+          value: 'special',
+          label: 'Discapacitado',
+          labelp: 'Discapacitados'
+        },
+        {
+          value: 'student',
+          label: 'Estudiante',
+          labelp: 'Estudiantes'
+        }
+      ],
     }
   },
   watch: {
@@ -161,7 +167,7 @@ export default {
   },
   created: function() {
     moment.locale(this.lenguaje);
-  },  
+  },
   mounted: function() {
     this.reviewPrices()
   }

@@ -87,7 +87,7 @@
 				return moment(date, "YYYY-MM-DD").format("DD-MM-YYYY");
 			},
 			gotoEdit(){
-				console.log(this.data)
+				// console.log(this.data)
 				this.$router.push(this.COMPANY_DOMAIN+`/admin/tour/${this.data.id_tour}/ticket/${this.data.id_ticket}/edit`);
 			},
 			getType(){

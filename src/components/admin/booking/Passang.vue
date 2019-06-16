@@ -214,10 +214,16 @@ export default {
       }, {
         value: 'senior',
         label: 'Tercera edad'
-      }, {
+      }, 
+      {
         value: 'special',
         label: 'Discapacitado'
-      }],
+      },
+      {
+        value: 'student',
+        label: 'Estudiante'
+      }      
+      ],
       value: '',
       countries: [],
       loading: false,

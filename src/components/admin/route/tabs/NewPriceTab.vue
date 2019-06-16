@@ -3,189 +3,201 @@
     <Menu></Menu>
     <MenuTabs class="mb-1" :data="data" :active="1"></MenuTabs>
     <div class="divir2">
-    <div class="container-lg">
-      <v-container grid-list-md>
-        <v-form v-model="validPrice" ref="formPrices" lazy-validation>
-          <v-layout row wrap justify-center align-center>
-            <!-- 				<v-flex mt-0 v-if="data.tracks">
-						<span v-if="data.tracks[0].prices"  class="counter-horarios">{{data.tracks[0].prices.length}}</span>
-						<div v-else>
-							<span class="counter-horarios mr-1">0</span><span class="mr-3 highlighted gris--text">Modelos de precios</span>
-						</div>
-						<span v-if="data.tracks[0].prices"  class="mr-3 highlighted gris--text">{{data.tracks[0].length === 1 ? 'Modelos de precios' : 'Modelo de precios'}}</span>
-				</v-flex>
-				<v-spacer></v-spacer>
-				<v-btn to="/admin/price/new-price" class="justify-end" color="primaryold white--text" small>Nuevo modelo de precios</v-btn>
+      <div class="container-lg">
+        <v-container grid-list-md>
+          <v-form v-model="validPrice" ref="formPrices" lazy-validation>
+            <v-layout row wrap justify-center align-center>
+              <!--        <v-flex mt-0 v-if="data.tracks">
+            <span v-if="data.tracks[0].prices"  class="counter-horarios">{{data.tracks[0].prices.length}}</span>
+            <div v-else>
+              <span class="counter-horarios mr-1">0</span><span class="mr-3 highlighted gris--text">Modelos de precios</span>
+            </div>
+            <span v-if="data.tracks[0].prices"  class="mr-3 highlighted gris--text">{{data.tracks[0].length === 1 ? 'Modelos de precios' : 'Modelo de precios'}}</span>
+        </v-flex>
+        <v-spacer></v-spacer>
+        <v-btn to="/admin/price/new-price" class="justify-end" color="primaryold white--text" small>Nuevo modelo de precios</v-btn>
  -->
-          </v-layout>
-          <v-flex xs12 text-xs-left>
-            <h1 v-if="!isEdit">Nuevo modelo de precios para {{data.name}}</h1>
-            <h1 v-else>Editar Precios</h1>
-<!--             <v-chip text-color="gris">{{ fullName }}</v-chip>
+            </v-layout>
+            <v-flex xs12 text-xs-left>
+              <h1 v-if="!isEdit">Nuevo modelo de precios para {{data.name}}</h1>
+              <h1 v-else>Editar Precios</h1>
+              <!--             <v-chip text-color="gris">{{ fullName }}</v-chip>
             <v-tooltip bottom>
               <v-icon slot="activator" color="green" dark>info</v-icon>
               <span>Código auto generado</span>
             </v-tooltip> -->
-          </v-flex>
-          <v-flex xs12 mt-3>
-            <v-card flat class="card-resultado px-4 py-3">
-              <v-layout row wrap>
-                <v-flex xs12 md12 text-xs-left mt-1 px-3>
-                  <span class="highlighted subheading">Nombre del grupo de precios</span>
-                </v-flex>
-
-                <v-flex xs12 md4 text-xs-left selected="false" px-3>
-                  <v-text-field counter="40" placeholder="Regular, feriado, etc." single-line label="Nombre" v-model="priceName" :rules="[rules.required, rules.max]" outline></v-text-field>
-                </v-flex>
-                <v-flex xs12>
-                  <v-card flat class="px-3 pt-3" v-if="this.routeSelected.name">
-                    <v-flex xs12 md12 text-xs-left mb-5>
-                      <v-layout row wrap>
-                        <v-flex xs12 sm1><span class="font-weight-thin gris--text"><strong>Ventanilla:</strong></span></v-flex>
-                        <v-flex xs12 sm11>
-                         <span class="font-weight-thin gris--text">Precios a los que vendes en tus oficinas.</span>
-                        </span>
+            </v-flex>
+            <v-flex xs12 mt-3>
+              <v-card flat class="card-resultado px-4 py-3">
+                <v-layout row wrap>
+                  <v-flex xs12 md12 text-xs-left mt-1 px-3>
+                    <span class="highlighted subheading">Nombre del grupo de precios</span>
+                  </v-flex>
+                  <v-flex xs12 md4 text-xs-left selected="false" px-3>
+                    <v-text-field counter="40" placeholder="Regular, feriado, etc." single-line label="Nombre" v-model="priceName" :rules="[rules.required, rules.max]" outline></v-text-field>
+                  </v-flex>
+                  <v-flex xs12>
+                    <v-card flat class="px-3 pt-3" v-if="this.routeSelected.name">
+                      <v-flex xs12 md12 text-xs-left mb-5>
+                        <v-layout row wrap>
+                          <v-flex xs12 sm1><span class="font-weight-thin gris--text"><strong>Ventanilla:</strong></span></v-flex>
+                          <v-flex xs12 sm11>
+                            <span class="font-weight-thin gris--text">Precios a los que vendes en tus oficinas.</span>
+                            </span>
+                          </v-flex>
+                          <v-flex xs12 sm1><span class="font-weight-thin gris--text"><strong>Internet:</strong></span></v-flex>
+                          <v-flex xs12 sm11>
+                            <span class="font-weight-thin gris--text"> Precios de ventas en internet. {{APP_NAME}} aumenta el valor de las comisiones por lo que recomendamos que sean los mismos que en ventanilla.</span>
+                          </v-flex>
+                          <v-flex xs12 sm1><span class="font-weight-thin gris--text"><strong>Puntos de venta:</strong></span></v-flex>
+                          <v-flex xs12 sm11>
+                            <span class="font-weight-thin gris--text">Precios a los que vendes en puntos de ventas externos, como pueden ser agencias de viajes u otras tiendas (post-pago). Estos precios estarán solamente disponibles para tus usuarios vendedores externos.</span>
+                          </v-flex>
+                        </v-layout>
+                        <v-flex xs12 mt-3>
+                          <span class="gris--text subheading">Estos son los tramos de tu ruta. Activa haciendo click
+                            en <strong>vender boletos en este tramo</strong> para
+                            cofigurar los diferentes precios</span><br />
                         </v-flex>
-                        <v-flex xs12 sm1><span class="font-weight-thin gris--text"><strong>Internet:</strong></span></v-flex>
-                        <v-flex xs12 sm11>
-                         <span class="font-weight-thin gris--text"> Precios de ventas en internet. {{APP_NAME}} aumenta el valor de las comisiones por lo que recomendamos que sean los mismos que en ventanilla.</span>
+                      </v-flex>
+                      <v-layout row wrap v-for="(track, index) in listTrackPrices" :key="index" align-center justify-center>
+                        <v-flex xs12 mb-4>
+                          <v-layout row align-center justify-center wrap>
+                            <v-flex xs3>
+                              <span class="title">{{
+                                routeSelected.tracks[index].lugar_origen.county
+                                }}</span><br />
+                              <span class="caption">{{
+                                routeSelected.tracks[index].lugar_origen.name
+                                }}</span>
+                            </v-flex>
+                            <v-flex xs1>
+                              <v-icon color="primary">keyboard_arrow_right</v-icon>
+                            </v-flex>
+                            <v-flex xs3 ml-4>
+                              <span class="title">{{
+                                routeSelected.tracks[index].lugar_destino.county
+                                }}</span><br />
+                              <span class="caption">{{
+                                routeSelected.tracks[index].lugar_destino.name
+                                }}</span>
+                            </v-flex>
+                            <v-flex text-xs-center xs4 pl-3>
+                              <v-switch solo v-model="track.isbooking" color="greengit" label="Vender boletos en este tramo" :rules="[rules.isActivedTracks]"></v-switch>
+                            </v-flex>
+                          </v-layout>
                         </v-flex>
-                        <v-flex xs12 sm1><span class="font-weight-thin gris--text"><strong>Puntos de venta:</strong></span></v-flex>
-                        <v-flex xs12 sm11>
-                         <span class="font-weight-thin gris--text">Precios a los que vendes en puntos de ventas externos, como pueden ser agencias de viajes u otras tiendas (post-pago). Estos precios estarán solamente disponibles para tus usuarios vendedores externos.</span>
+                        <v-flex xs12>
+                          <v-layout row wrap align-center v-if="track.isbooking">
+                            <v-flex md2></v-flex>
+                            <v-flex md2 text-xs-center d-inline-flex my-auto class="align-center justify-center">
+                              <span class="highlighted">
+                                <v-icon small color="primary">accessibility</v-icon>
+                                Adulto
+                              </span>
+                            </v-flex>
+                            <v-flex md2 text-xs-center d-inline-flex my-auto class="align-center justify-center"><span class="highlighted">
+                                <v-icon small color="primary">child_care</v-icon>
+                                Niño
+                              </span>
+                            </v-flex>
+                            <v-flex md2 text-xs-center d-inline-flex my-auto class="align-center justify-center">
+                              <span class="highlighted">
+                                <v-icon small color="primary">person</v-icon>
+                                Tercera edad
+                              </span>
+                            </v-flex>
+                            <v-flex md2 text-xs-center d-inline-flex my-auto class="align-center justify-center">
+                              <span class="highlighted">
+                                <v-icon small color="primary">accessible</v-icon>
+                                Discapacitado
+                              </span>
+                            </v-flex>
+                            <v-flex md2 text-xs-center d-inline-flex my-auto class="align-center justify-center">
+                              <span class="highlighted">
+                                <v-icon small color="primary">fas fa-user-graduate</v-icon>
+                                Estudiante
+                              </span>
+                            </v-flex>
+                            <!--                    <v-flex md1 text-xs-center></v-flex> -->
+                            <v-flex xs12 mt-2>
+                              <v-layout align-center v-for="(type, indexm) in track.types">
+                                <v-flex md1 t text-xs-rigth d-inline-flex my-auto class="align-center justify-center">
+                                  <span class="highlighted">{{
+                                    type.description
+                                    }}</span>
+                                </v-flex>
+                                <v-flex md1 t text-xs-rigth d-inline-flex my-auto class="align-center justify-center">
+                                  <v-checkbox color="greencompletion" :readonly="type.name == 'default'" v-model="type.active"></v-checkbox>
+                                </v-flex>
+                                <v-flex md2>
+                                  <v-text-field v-if="type.active" :ref="'txt' + index + indexm" :id="'txt' + index + indexm" single-line label="Precio" v-money="money" v-model.lazy="type.types.adult" :disabled="!type.active" :rules="[
+                                    rules.required,
+                                    rules.cantidad(
+                                      type.types.adult,
+                                      type.active
+                                    )
+                                  ]" outline></v-text-field>
+                                </v-flex>
+                                <v-flex md2>
+                                  <v-text-field single-line v-if="type.active" v-money="money" :disabled="!type.active" label="Precio" v-model.lazy="type.types.child" :rules="[
+                                    rules.required,
+                                    rules.cantidad(
+                                      type.types.child,
+                                      type.active
+                                    )
+                                  ]" outline></v-text-field>
+                                </v-flex>
+                                <v-flex md2>
+                                  <v-text-field single-line v-if="type.active" v-money="money" :disabled="!type.active" label="Precio" v-model.lazy="type.types.senior" :rules="[
+                                    rules.required,
+                                    rules.cantidad(
+                                      type.types.senior,
+                                      type.active
+                                    )
+                                  ]" outline></v-text-field>
+                                </v-flex>
+                                <v-flex md2>
+                                  <v-text-field v-if="type.active" single-line :disabled="!type.active" v-money="money" label="Precio" v-model.lazy="type.types.special" :rules="[
+                                    rules.required,
+                                    rules.cantidad(
+                                      type.types.special,
+                                      type.active
+                                    )
+                                  ]" outline></v-text-field>
+                                </v-flex>
+                                <v-flex md2>
+                                  <v-text-field v-if="type.active" single-line :disabled="!type.active" v-money="money" label="Precio" v-model.lazy="type.types.student" :rules="[
+                                    rules.required,
+                                    rules.cantidad(
+                                      type.types.student,
+                                      type.active
+                                    )
+                                  ]" outline></v-text-field>
+                                </v-flex>
+                              </v-layout>
+                            </v-flex>
+                          </v-layout>
+                          <v-flex xs12 mb-5 mt-4>
+                            <v-divider></v-divider>
+                          </v-flex>
                         </v-flex>
                       </v-layout>
-                      <v-flex xs12 mt-3>
-
-                      <span class="gris--text subheading">Estos son los tramos de tu ruta. Activa haciendo click
-                        en <strong>vender boletos en este tramo</strong> para
-                        cofigurar los diferentes precios</span><br/>
-                      </v-flex>
-                    </v-flex>
-                    <v-layout row wrap v-for="(track, index) in listTrackPrices" :key="index" align-center justify-center>
-                      <v-flex xs12 mb-4>
-                        <v-layout row align-center justify-center wrap>
-                          <v-flex xs3>
-                            <span class="title">{{
-                              routeSelected.tracks[index].lugar_origen.county
-                              }}</span><br />
-                            <span class="caption">{{
-                              routeSelected.tracks[index].lugar_origen.name
-                              }}</span>
-                          </v-flex>
-                          <v-flex xs1>
-                            <v-icon color="primary">keyboard_arrow_right</v-icon>
-                          </v-flex>
-                          <v-flex xs3 ml-4>
-                            <span class="title">{{
-                              routeSelected.tracks[index].lugar_destino.county
-                              }}</span><br />
-                            <span class="caption">{{
-                              routeSelected.tracks[index].lugar_destino.name
-                              }}</span>
-                          </v-flex>
-                          <v-flex text-xs-center xs4 pl-3>
-                            <v-switch solo v-model="track.isbooking" color="greengit" label="Vender boletos en este tramo" :rules="[rules.isActivedTracks]"></v-switch>
-                          </v-flex>
-                        </v-layout>
-                      </v-flex>
-                      <v-flex xs12>
-                        <v-layout row wrap align-center v-if="track.isbooking">
-                          <v-flex md3></v-flex>
-                          <v-flex md2 text-xs-center d-inline-flex my-auto class="align-center justify-center">
-                            <span class="highlighted">
-                              <v-icon small color="primary">accessibility</v-icon>
-                              Adulto
-                            </span>
-                          </v-flex>
-                          <v-flex md2 text-xs-center d-inline-flex my-auto class="align-center justify-center"><span class="highlighted">
-                              <v-icon small color="primary">child_care</v-icon>
-                              Niño
-                            </span>
-                          </v-flex>
-                          <v-flex md2 text-xs-center d-inline-flex my-auto class="align-center justify-center">
-                            <span class="highlighted">
-                              <v-icon small color="primary">person</v-icon>
-                              Tercera edad
-                            </span>
-                          </v-flex>
-                          <v-flex md2 text-xs-center d-inline-flex my-auto class="align-center justify-center">
-                            <span class="highlighted">
-                              <v-icon small color="primary">accessible</v-icon>
-                              Discapacitado
-                            </span>
-                          </v-flex>
-                          <v-flex md1 text-xs-center></v-flex>
-                          <v-flex xs12 mt-2>
-                            <v-layout align-center v-for="(type, indexm) in track.types">
-                              <v-flex md2 t text-xs-rigth d-inline-flex my-auto class="align-center justify-center">
-                                <span class="highlighted">{{
-                                  type.description
-                                  }}</span>
-                              </v-flex>
-                              <v-flex md1 t text-xs-rigth d-inline-flex my-auto class="align-center justify-center">
-                                <v-checkbox color="greencompletion"  :readonly="type.name == 'default'" v-model="type.active"></v-checkbox>
-                              </v-flex>
-                              <v-flex md2>
-
-                                <v-text-field   v-if="type.active" :ref="'txt' + index + indexm" :id="'txt' + index + indexm" single-line  label="Precio"  v-money="money"  v-model.lazy="type.types.adult" :disabled="!type.active" :rules="[
-																		rules.required,
-																		rules.cantidad(
-																			type.types.adult,
-																			type.active
-																		)
-																	]" outline></v-text-field>
-                              </v-flex>
-                              <v-flex md2>
-                                <v-text-field single-line v-if="type.active" v-money="money" :disabled="!type.active" label="Precio"  v-model.lazy="type.types.child" :rules="[
-																		rules.required,
-																		rules.cantidad(
-																			type.types.child,
-																			type.active
-																		)
-																	]" outline></v-text-field>
-                              </v-flex>
-                              <v-flex md2>
-                                <v-text-field single-line v-if="type.active" v-money="money" :disabled="!type.active" label="Precio"  v-model.lazy="type.types.senior" :rules="[
-																		rules.required,
-																		rules.cantidad(
-																			type.types.senior,
-																			type.active
-																		)
-																	]" outline></v-text-field>
-                              </v-flex>
-                              <v-flex md2>
-                                <v-text-field v-if="type.active" single-line :disabled="!type.active" v-money="money"  label="Precio"  v-model.lazy="type.types.special"  :rules="[
-																		rules.required,
-																		rules.cantidad(
-																			type.types.special,
-																			type.active
-																		)
-																	]" outline></v-text-field>
-                              </v-flex>
-                            </v-layout>
-                          </v-flex>
-                        </v-layout>
-                        <v-flex xs12 mb-5 mt-4>
-                          <v-divider></v-divider>
-                        </v-flex>
-                      </v-flex>
-                    </v-layout>
-                  </v-card>
-                </v-flex>
-              </v-layout>
-              <v-card-actions class="mt-2">
-                <v-spacer></v-spacer>
-                <!--    <v-btn  color="gris3"  @click="cancel()">Cancelar</v-btn> -->
-                <v-btn large v-if="!isEdit" class="button-completion" @click="submit">Crear Precios</v-btn>
-                <v-btn large :loading="loading" v-else class="button-completion" @click="submitEdit">Actualizar Precios</v-btn>
-              </v-card-actions>
-            </v-card>
-          </v-flex>
-        </v-form>
-      </v-container>
+                    </v-card>
+                  </v-flex>
+                </v-layout>
+                <v-card-actions class="mt-2">
+                  <v-spacer></v-spacer>
+                  <!--    <v-btn  color="gris3"  @click="cancel()">Cancelar</v-btn> -->
+                  <v-btn large v-if="!isEdit" class="button-completion" @click="submit">Crear Precios</v-btn>
+                  <v-btn large :loading="loading" v-else class="button-completion" @click="submitEdit">Actualizar Precios</v-btn>
+                </v-card-actions>
+              </v-card>
+            </v-flex>
+          </v-form>
+        </v-container>
+      </div>
     </div>
-  </div>
     <v-dialog v-model="dialog" max-width="320" persistent>
       <v-card>
         <v-card-title class="headline">
@@ -201,9 +213,10 @@
   </div>
 </template>
 <script>
-import {VMoney} from 'v-money'
+import { VMoney } from 'v-money'
 require("../../../../../static/css/style.css");
 import { _ } from "underscore";
+// import { l } from "lodash";
 import Menu from "../../Menu";
 import MenuTabs from "./MenuTabs";
 import axios from "axios";
@@ -215,19 +228,19 @@ export default {
     MenuTabs,
     Menu
   },
-  directives: {money: VMoney},
+  directives: { money: VMoney },
   data() {
     return {
-        price: 123.45,
-        money: {
-          decimal: '.',
-          thousands: '',
-          prefix: '$ ',
-          suffix: '',
-          precision: 2,
-          masked: false /* doesn't work with directive */
-        },
-    	APP_NAME: APP_NAME,
+      price: 123.45,
+      money: {
+        decimal: '.',
+        thousands: '',
+        prefix: '$ ',
+        suffix: '',
+        precision: 2,
+        masked: false /* doesn't work with directive */
+      },
+      APP_NAME: APP_NAME,
       COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
       loading: false,
       isEdit: false,
@@ -286,6 +299,55 @@ export default {
       companyId: null,
       tour: "",
       isTour: false,
+      types: [{
+          name: "default",
+          active: true,
+          description: "Ventanilla",
+          types: {
+            adult: "0.00",
+            child: "0.00",
+            senior: "0.00",
+            special: "0.00",
+            student: "0.00",
+          }
+        },
+        {
+          name: "internet",
+          active: false,
+          description: "Internet",
+          types: {
+            adult: "0.00",
+            child: "0.00",
+            senior: "0.00",
+            special: "0.00",
+            student: "0.00"
+          }
+        },
+        // {
+        //  name: "angecy",
+        //  active: false,
+        //  description: "Agencia",
+        //  types: {
+        //    adult: "0.00",
+        //    child: "0.00",
+        //    senior: "0.00",
+        //    special: "0.00"
+        //  }
+        // },
+        {
+          name: "point",
+          active: false,
+          description: "Puntos de venta",
+          types: {
+            adult: "0.00",
+            child: " 0.00",
+            senior: "0.00",
+            special: "0.00",
+            student: "0.00"
+          }
+        }
+      ]
+
     };
   },
   computed: {
@@ -321,6 +383,7 @@ export default {
       type.types.child = "0.00";
       type.types.senir = "0.00";
       type.types.special = "0.00";
+      type.types.student = "0.00";
     },
     /*Ya no se usa*/
     formatDollars(price) {
@@ -387,26 +450,25 @@ export default {
     },
     submit(isNew = true) {
 
-      if(this.priceName == ""){
-        window.scrollTo(0,0);
+      if (this.priceName == "") {
+        window.scrollTo(0, 0);
       }
       if (this.$refs.formPrices.validate()) {
-      let cloneListTrackPrices = JSON.parse( JSON.stringify( this.listTrackPrices ) );
-      _.each(this.listTrackPrices, (prices, idxpri)=>{
-        _.each(prices.types, (tp, idxp)=>{
-          _.each(tp.types, (t, idxt)=>{
-            let price = t;
-            price = price.split(" ");
-            if(price.length > 1){
-              price = price[price.length - 1]
-            }
-            else{
-              price = t;
-            }
-            cloneListTrackPrices[idxpri].types[idxp].types[idxt] = price;
+        let cloneListTrackPrices = JSON.parse(JSON.stringify(this.listTrackPrices));
+        _.each(this.listTrackPrices, (prices, idxpri) => {
+          _.each(prices.types, (tp, idxp) => {
+            _.each(tp.types, (t, idxt) => {
+              let price = t;
+              price = price.split(" ");
+              if (price.length > 1) {
+                price = price[price.length - 1]
+              } else {
+                price = t;
+              }
+              cloneListTrackPrices[idxpri].types[idxp].types[idxt] = price;
+            })
           })
         })
-      })
         _.map(this.routeSelected.tracks, (track, index) => {
           cloneListTrackPrices[index].name = this.priceName.toUpperCase();
           //console.log(!_.has(track, "prices"));
@@ -439,29 +501,28 @@ export default {
       }
     },
     submitEdit() {
-      if(this.priceName == ""){
-        window.scrollTo(0,0);
+      if (this.priceName == "") {
+        window.scrollTo(0, 0);
       }
-      let cloneListTrackPrices = JSON.parse( JSON.stringify( this.listTrackPrices ) );
+      let cloneListTrackPrices = JSON.parse(JSON.stringify(this.listTrackPrices));
 
       if (this.$refs.formPrices.validate()) {
         this.$Progress.start();
         this.loading = true;
-      _.each(this.listTrackPrices, (prices, idxpri)=>{
-        _.each(prices.types, (tp, idxp)=>{
-          _.each(tp.types, (t, idxt)=>{
-            let price = t;
-            price = price.split(" ");
-            if(price.length > 1){
-              price = price[price.length - 1]
-            }
-            else{
-              price = t;
-            }
-            cloneListTrackPrices[idxpri].types[idxp].types[idxt] = price;
+        _.each(this.listTrackPrices, (prices, idxpri) => {
+          _.each(prices.types, (tp, idxp) => {
+            _.each(tp.types, (t, idxt) => {
+              let price = t;
+              price = price.split(" ");
+              if (price.length > 1) {
+                price = price[price.length - 1]
+              } else {
+                price = t;
+              }
+              cloneListTrackPrices[idxpri].types[idxp].types[idxt] = price;
+            })
           })
         })
-      })
 
         let dataEdited = _.map(cloneListTrackPrices, (price, index) => {
           price.name = this.priceName.toUpperCase();
@@ -518,6 +579,23 @@ export default {
       });
       //onsole.log(this.idPrice)
       this.listTrackPrices = litP;
+
+      let listTrackPricesCopy = JSON.parse(JSON.stringify(this.listTrackPrices));
+      _.each(listTrackPricesCopy, (prices, idxpri) => {
+        prices.types = this.types;
+        _.each(prices.types, (tp, idxp) => {
+          listTrackPricesCopy[idxpri].types[idxp].active = this.listTrackPrices[idxpri].types[idxp].active;
+          _.each(tp.types, (tpy, idxpy) => {
+            let val = this.listTrackPrices[idxpri].types[idxp].types[idxpy];
+            val = val == undefined ? '0.00' : val;
+            listTrackPricesCopy[idxpri].types[idxp].types[idxpy] = val;
+          })
+        })
+      });
+
+
+      this.listTrackPrices = listTrackPricesCopy;
+
       this.priceName = this.listTrackPrices[0].name;
       //console.log(litP);
 
@@ -529,52 +607,8 @@ export default {
           name: this.priceName,
           isbooking: false,
           currency: this.currencyCompany,
-          types: [{
-              name: "default",
-              active: true,
-              description: "Ventanilla",
-              types: {
-                adult: "0.00",
-                child: "0.00",
-                senior: "0.00",
-                special: "0.00"
-              }
-            },
-            {
-              name: "internet",
-              active: false,
-              description: "Internet",
-              types: {
-                adult: "0.00",
-                child: "0.00",
-                senior: "0.00",
-                special: "0.00"
-              }
-            },
-            // {
-            // 	name: "angecy",
-            // 	active: false,
-            // 	description: "Agencia",
-            // 	types: {
-            // 		adult: "0.00",
-            // 		child: "0.00",
-            // 		senior: "0.00",
-            // 		special: "0.00"
-            // 	}
-            // },
-            {
-              name: "point",
-              active: false,
-              description: "Puntos de venta",
-              types: {
-                adult: "0.00",
-                child: " 0.00",
-                senior: "0.00",
-                special: "0.00"
-              }
-            }
-          ]
-        };
+          types: this.types
+        }
         this.listTrackPrices.push(pri);
       });
 
@@ -647,6 +681,7 @@ export default {
 </script>
 <style scoped>
 .v-input input {
-    text-align: right ! important;
+  text-align: right ! important;
 }
+
 </style>

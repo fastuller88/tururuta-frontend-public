@@ -45,7 +45,8 @@ const routerOptions = [
 	},
 	{
 		path: '/:company/admin/booking/tour/:idTour/track/:idTrack',
-		component: 'admin/booking/Booking'
+		component: 'admin/booking/Booking',
+		name: "booking"
 	},
 	{
 		path: '/about-us',
@@ -105,6 +106,10 @@ const routerOptions = [
 		path: '/:company/admin/drivers/list-driver',
 		component: 'admin/drivers/ListDrivers'
 	},	
+	{
+		path: '/:company/admin/offices/list-office',
+		component: 'admin/office/ListOffices'
+	},		
 	{
 		path: '/:company/admin/template/list-templates',
 		component: 'admin/template/ListTemplates'

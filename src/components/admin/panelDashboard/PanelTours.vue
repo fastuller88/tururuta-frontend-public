@@ -21,7 +21,7 @@
             <el-select v-model="searchInputArrival" size="small" filterable placeholder="Destino..." clearable>
               <el-option v-for="item in placesArrival" :key="item" :label="item" :value="item">
               </el-option>
-            </el-select>            
+            </el-select>
           </v-flex>
           <v-flex xs4 mb-1 text-xs-right>
             <v-btn-toggle v-model="onTime" mandatory>
@@ -40,9 +40,15 @@
           <v-timeline-item v-if="tour.status == 'ontime' || onTime == 'all'" :color="tour.status == 'let' ? 'grey' : tour.color" small :icon="tour.status == 'let' ? 'close' : ''" v-for="tour in tours">
             <v-layout row pt-3>
               <v-flex xs3>
-                <div>
+                <v-layout row wrap  align-center>
                   <strong class="negro--text">{{tour.departure}} - {{getArrivalTime(tour.arrival_time)}}</strong>
-                </div>
+                  <v-tooltip bottom max-width="200" color="primary">
+                    <v-icon slot="activator" small class="ml-2"  color="primary" :color="tour.prices.types[1].active ? 'greengit' : 'gris'">fas fa-globe-americas</v-icon>
+                    </v-icon>
+                    <span v-if="tour.prices.types[1].active">SI se vende por internet</span>
+                    <span v-else>NO se vende por internet</span>
+                  </v-tooltip>
+                </v-layout>
                 <div>
                   <v-icon small :color="tour.unity ? tour.unity.color : ''">fas fa-rocket</v-icon>
                   <span class="negro--text caption font-weight-black">{{tour.unity ? tour.unity.number : ''}}</span>
@@ -77,7 +83,7 @@
                 <div>
                   <v-icon small>people</v-icon>
                   <router-link :to="'admin/tickets?tour='+tour.idTour" class="link">
-                    <span class="caption">Lista de pasajeros</span>
+                    <span class="caption">Lista de pasajeros y liquidación</span>
                   </router-link>
                 </div>
               </v-flex>
@@ -273,6 +279,10 @@ export default {
     getArrivalTime(val) {
       return val.substring(0, 5)
     },
+    setDeparture() {
+      const office = localStorage.getItem('office') == 'undefined' ? '' : localStorage.getItem('office');
+      this.searchInputDeparture = office;
+    },
     link: function(tour) {
       return 'admin/booking/tour/' + tour.idTour + '/track/' + tour.id
     },
@@ -301,6 +311,8 @@ export default {
 
           this.tourOriginal = this.tours;
           this.currency = this.tours[0] ? this.tours[0].prices.currency.symbol : '';
+          this.setDeparture();
+          console.log(this.tours)
           this.isCompleted = true;
 
         })

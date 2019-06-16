@@ -79,7 +79,8 @@ import Vuetify, {
   VTab,
   VTabs,
   VDataTable,
-  VProgressLinear
+  VProgressLinear,
+  VContent
 
 
 } from 'vuetify/lib'
@@ -168,7 +169,8 @@ import {
   Notification,
   Radio,
   RadioGroup,
-  RadioButton
+  RadioButton,
+  Progress
 } from 'element-ui';
 
 // Vue.prototype.$ELEMENT = { size: 'small', zIndex: 3000 };
@@ -197,6 +199,7 @@ Vue.use(DatePicker);
 Vue.use(Radio);
 Vue.use(RadioGroup);
 Vue.use(RadioButton);
+Vue.use(Progress);
 // Vue.use(MessageBox);
 // Vue.use(Message);
 // Vue.use(Notification);
@@ -315,7 +318,8 @@ Vue.use(Vuetify, {
     VTab,
     VTabs,
     VDataTable,
-    VProgressLinear
+    VProgressLinear,
+    VContent
 
   },
   directives: {

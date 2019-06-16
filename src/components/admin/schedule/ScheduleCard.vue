@@ -84,7 +84,7 @@
                     <div>
                       <v-icon small>people</v-icon>
                       <router-link :to="COMPANY_DOMAIN+'/admin/tickets?tour='+horario.idTour" class="link">
-                        <span class="caption">Lista de pasajeros</span>
+                        <span class="caption">Lista de pasajeros y liquidación</span>
                       </router-link>
                     </div>
                   </v-flex>

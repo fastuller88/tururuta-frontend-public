@@ -64,6 +64,29 @@
         <v-card flat color="">
           <v-container fluid grid-list-md>
             <v-layout wrap>
+<!--               <v-flex xs12 v-if="$can('read', 'offices')">
+                  <v-layout row wrap py-2 px-4 class="transparent">
+                    <v-flex xs2 text-xs-left>
+                      <img src="/static/img/ilustraciones/undraw_Lighthouse_frb8.svg" height="70px" />
+                      </v-flex>
+                      <v-flex xs10 text-xs-left class="white--text" pl-5>
+                        <v-layout row wrap>
+                          <v-flex xs12 text-xs-left>
+                            <span class="title negro--text pl-2 font-weight-medium">Oficinas</span><br/>
+                            <div class="pl-2 ">
+                            <span class="gris--text font-weight-thin">Oficinas de tu empresa</span><br/>
+                          </div>
+                            <v-btn v-if="$can('read', 'offices')" class="button-secondary"  dark to="admin/offices/list-office">
+                              Mis Oficinas<v-icon class="pl-2">list</v-icon>
+                            </v-btn>                            
+                          </v-flex>
+                        </v-layout>
+                      </v-flex>
+                  </v-layout>
+              </v-flex>
+              <v-flex v-if="$can('read', 'places')">
+                <v-divider></v-divider>
+              </v-flex>  -->             
               <v-flex xs12 v-if="$can('read', 'places')">
                   <v-layout row wrap py-2 px-4 class="transparent">
                     <v-flex xs2 text-xs-left>
@@ -74,7 +97,7 @@
                           <v-flex xs12 text-xs-left>
                             <span class="title negro--text pl-2 font-weight-medium">Lugares</span><br/>
                             <div class="pl-2 ">
-                            <span class="gris--text font-weight-thin">Terminales, aeropuertos, estaciones o paradas de subida y bajada de pasajeros</span><br/>
+                            <span class="gris--text font-weight-thin">Oficinas, terminales, aeropuertos, estaciones o paradas de subida y bajada de pasajeros</span><br/>
                           </div>
 
                             <v-btn v-if="$can('create', 'places')"  class="button-primary"  dark to="admin/places/new">
@@ -82,7 +105,7 @@
                             </v-btn>
                             <v-btn v-if="$can('read', 'places')" class="button-secondary"  dark to="admin/places">
                               Mis Lugares<v-icon class="pl-2">list</v-icon>
-                            </v-btn>
+                            </v-btn>                         
                           </v-flex>
                         </v-layout>
                       </v-flex>

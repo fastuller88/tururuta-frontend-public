@@ -55,7 +55,7 @@
 		          				<span>{{place.label}}</span>
 		          			</v-flex>
 		          			<v-flex xs12 v-if="place.street">
-		          				<strong class="gris--text">Calle: </strong><span class="gris--text">{{place.street}}</span>
+		          				<strong class="gris--text">Dirección: </strong><span class="gris--text">{{place.address}}</span>
 		          			</v-flex>
 		          			<v-flex xs12>
 		          				<strong class="gris--text">Decripción: </strong><span class="gris--text">{{place.description}}</span>

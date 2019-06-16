@@ -10,10 +10,17 @@
       <v-toolbar-items class="hidden-sm-and-down ma-0 pa-0 text-xs-left">
       </v-toolbar-items>
       <v-spacer></v-spacer>
+
+<!--         <el-select v-model="searchInputDeparture" size="small" filterable placeholder="Origen..." clearable>
+          <el-option v-for="item in placesDeparture" :key="item" :label="item" :value="item">
+          </el-option>
+        </el-select> -->
+      <span class="font-weight-bold subheading">Oficina: {{office == '' ? 'sin oficina' : office}}</span>
+
       <v-tooltip bottom max-width="200" color="primary">
         <v-icon @click="gotoPublicPage()" slot="activator" class="px-3" :color="getColor()">{{getIcon()}}</v-icon>
-        <span v-if="getIcon()=='visibility'">Tus recorridos son visibles al público</span>
-        <span v-else>Tus recorridos NO son visibles al público</span>
+        <span v-if="getIcon()=='visibility'">Los recorridos de tu empresa son visibles al público</span>
+        <span v-else>Los recorridos de tu empresa NO son visibles al público</span>
       </v-tooltip>
       <!--       <h1 v-show="horario.logo" class="title gris--text mb-0">{{ horario.cooperativa }}</h1> -->
       <el-dropdown class="ma-0 pa-0">
@@ -113,6 +120,7 @@ export default {
     Logo,
   },
   data: () => ({
+    office: '',
     APP_NAME: APP_NAME,
     COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
     logo: '',
@@ -126,6 +134,7 @@ export default {
       this.$router.push(this.COMPANY_DOMAIN + '/admin/settings/profile');
 
     },
+
     getDomain() {
       return localStorage.getItem('domain');
     },
@@ -150,6 +159,7 @@ export default {
   },
   created() {
     this.logo = localStorage.getItem('logo') ? localStorage.getItem('logo') : 'company_default.svg';
+    this.office = localStorage.getItem('office') == 'undefined' ? '' : localStorage.getItem('office');
   }
 };
 

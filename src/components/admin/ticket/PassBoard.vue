@@ -2,158 +2,149 @@
   <v-card class="elevation-0 card-resumen text-xs-center mx-auto printing" v-if="horario">
     <v-layout row wrap justy-center align-center class="pa-3">
       <v-flex xs12>
-      <div class="card-resumen-inside text-xs-center">
-        <table>
-          <thead>
-            <tr v-if="getLogo()!='company_default.svg'">
-<!--               <th>
+        <div class="card-resumen-inside text-xs-center">
+          <table>
+            <thead>
+              <tr v-if="getLogo()!='company_default.svg'">
+                <!--               <th>
                 <img width="100px" :src="horario.company ? getLogo() : ''"></img>
               </th> -->
-              <th colspan="2">
-                <!-- <span class="subheading">{{horario.company.name}}</span> -->
-                <span class="title font-weight-thin">{{horario.company.name}}</span><br/>
-                 <span>RUC: {{horario.company.number_identification}}</span>
-              </th>
-            </tr>
-            <tr v-else>
-              <th colspan="2">
-                <!-- <span class="subheading">{{horario.company.name}}</span> -->
-                <span class="departure gris--text">{{horario.company.name}}</span>
-              </th>
-            </tr>            
-            <tr>
-              <th colspan="2">
-                <br/>
-                <span class="title font-weight-thin">Unidad N°{{horario.unity.number}}</span>
-              </th>
-            </tr>
-            <tr>
-              <th colspan="2" class="center">
-                <div class="box-important">
-                  <span class="departure box-important">{{fechaSalidaConvert}} {{horario.departure}} hrs.</span>
-                </div>
-              </th>
-            </tr>
-            <tr>
-              <th colspan="2" class="center">
-                <span class="departure negrita">{{horario.lugar_origen.city}} -</span>
-                <span class="departure negrita">{{horario.lugar_destino.city}}</span>
-              </th>
-            </tr>
-            <tr>
-              <th colspan="2" class="center">
-                <!-- <span class="departure-track">{{horario.tramo_corto}}</span>   -->
-                <span>{{horario.route.name}}</span>
-              </th>
-            </tr>
-            <tr>
-              <th>
-                <span>Pasajero:</span>
-              </th>
-              <th>
-                <span>{{passanger.name}} {{passanger.last_name}}</span><br />
-              </th>
-            </tr>            
-            <tr>
-              <th>
-                <span>Indentificación:</span>
-              </th>
-              <th>
-                <!-- <span>{{passanger.identity_type}} {{passanger.identity_number}}</span><br /> -->
-                <span>{{passanger.identity_number}}</span><br />
-              </th>
-            </tr>            
-            <tr>
-              <th>
-                <span>Asiento N°:</span>
-              </th>
-              <th>
-                <span class="departure">{{passanger.number}}</span>
-              </th>
-            </tr>
-            <tr>
-              <th>
-                <span>Tipo:</span>
-              </th>
-              <th>
-               {{getTypePassanger(passanger.type_passanger)}}
-              </th>
-            </tr>
-            <tr>
-              <th>
-                <span>Valor:</span>
-              </th>
-              <th>
-                <span>{{currency}} {{passanger.value}}</span>
-              </th>
-            </tr>
-            <tr>
-              <th>
-                <span>Detalles:</span>
-              </th>
-              <th>
-                {{horario.lugar_origen.description}}
-              </th>
-            </tr>            
-            <tr>
-              <th colspan="2">
-                <div class="center" v-html="createQrCode(passanger.ticket_code)"></div>
-              </th>
-            </tr>
-            <tr>
-              <th colspan="2">
-                <hr/>
-              </th>
-            </tr>  
-            <tr>
-              <th>
-                <span>F. Venta:</span>
-              </th>
-              <th>
-                {{passanger.date_sale}}
-              </th>
-            </tr>  
-            <tr>
-              <th>
-                <span>Usuario:</span>
-              </th>
-              <th>
-                {{passanger.agent ? passanger.agent.name : ''}}
-              </th>
-            </tr>  
-            <tr>
-              <th>
-                <span>Oficina:</span>
-              </th>              
-              <th v-if="passanger.agent">
-                 {{passanger.agent.place ? passanger.agent.place.name : ''}}
-              </th>
-            </tr>                                   
-            <tr>
-              <th colspan="2">
-                <hr/>
-              </th>
-            </tr>                       
-            <tr>
-              <th colspan="2">
-                <div  class="left departure-track" v-html="horario.company.terms_service"></div>
-              </th>
-            </tr>            
-<!--             <tr>
+                <th colspan="2">
+                  <!-- <span class="subheading">{{horario.company.name}}</span> -->
+                  <span class="title font-weight-thin">{{horario.company.name}}</span><br />
+                  <span>RUC: {{horario.company.number_identification}}</span><br />
+                  <span>Oficina: {{passanger.agent ? passanger.agent.place.nameStation : ''}}</span><br />
+                  <span>Dir: {{passanger.agent ? passanger.agent.place.address : ''}}</span>
+                </th>
+              </tr>
+              <tr v-else>
+                <th colspan="2">
+                  <!-- <span class="subheading">{{horario.company.name}}</span> -->
+                  <span class="departure gris--text">{{horario.company.name}}</span>
+                </th>
+              </tr>
+              <tr>
+                <th colspan="2">
+                  <br />
+                  <span class="title font-weight-thin">Unidad N°{{horario.unity.number}}</span>
+                </th>
+              </tr>
+              <tr>
+                <th colspan="2" class="center">
+                  <div class="box-important">
+                    <span class="departure box-important">{{fechaSalidaConvert}} {{horario.departure}} hrs.</span>
+                  </div>
+                </th>
+              </tr>
+              <tr>
+                <th colspan="2" class="center">
+                  <span class="departure negrita">{{horario.lugar_origen.city}} -</span>
+                  <span class="departure negrita">{{horario.lugar_destino.city}}</span>
+                </th>
+              </tr>
+              <tr>
+                <th colspan="2" class="center">
+                  <!-- <span class="departure-track">{{horario.tramo_corto}}</span>   -->
+                  <span>{{horario.route.name}}</span>
+                </th>
+              </tr>
+              <tr>
+                <th>
+                  <span>Pasajero:</span>
+                </th>
+                <th>
+                  <span>{{passanger.name}} {{passanger.last_name}}</span><br />
+                </th>
+              </tr>
+              <tr>
+                <th>
+                  <span>Indentificación:</span>
+                </th>
+                <th>
+                  <!-- <span>{{passanger.identity_type}} {{passanger.identity_number}}</span><br /> -->
+                  <span>{{passanger.identity_number}}</span><br />
+                </th>
+              </tr>
+              <tr>
+                <th>
+                  <span>Asiento N°:</span>
+                </th>
+                <th>
+                  <span class="departure">{{passanger.number}}</span>
+                </th>
+              </tr>
+              <tr>
+                <th>
+                  <span>Tipo:</span>
+                </th>
+                <th>
+                  {{getTypePassanger(passanger.type_passanger)}}
+                </th>
+              </tr>
+              <tr>
+                <th>
+                  <span>Valor:</span>
+                </th>
+                <th>
+                  <span>{{currency}} {{passanger.value}}</span>
+                </th>
+              </tr>
+              <tr>
+                <th>
+                  <span>Detalles:</span>
+                </th>
+                <th>
+                  {{horario.lugar_origen.description}}
+                </th>
+              </tr>
+              <tr>
+                <th colspan="2">
+                  <div class="center" v-html="createQrCode(passanger.ticket_code)"></div>
+                </th>
+              </tr>
+              <tr>
+                <th colspan="2">
+                  <hr />
+                </th>
+              </tr>
+              <tr>
+                <th>
+                  <span>F. Venta:</span>
+                </th>
+                <th>
+                  {{convertDate(passanger.date_sale)}}
+                </th>
+              </tr>
+              <tr>
+                <th>
+                  <span>Usuario:</span>
+                </th>
+                <th>
+                  {{passanger.agent ? passanger.agent.name : ''}}
+                </th>
+              </tr>
+              <tr>
+                <th colspan="2">
+                  <hr />
+                </th>
+              </tr>
+              <tr>
+                <th colspan="2">
+                  <div class="left departure-track" v-html="horario.company.terms_service"></div>
+                </th>
+              </tr>
+              <!--             <tr>
               <th colspan="2" class="center">
                 <span class="gris--text app center">www.{{APP_NAME}}.com</span>
               </th>
             </tr> -->
-
-          </thead>
-        </table>
-        <v-layout row wrap>
-        </v-layout>
-      </div>
-
+            </thead>
+          </table>
+          <v-layout row wrap>
+          </v-layout>
+        </div>
       </v-flex>
-
-      </v-layout>
+    </v-layout>
   </v-card>
 </template>
 <script>
@@ -166,34 +157,40 @@ export default {
   components: {
 
   },
-  props: ['horario', 'passangers','currency'],
+  props: ['horario', 'passangers', 'currency'],
   data() {
     return {
-      passanger:{},
+      passanger: {},
       APP_NAME: APP_NAME,
       lenguaje: 'es',
       url: URLWEB + 'upload/',
       valorTotal: 0,
       listPrices: [],
       textTypesPassanger: '',
-      position:0,
+      position: 0,
       typesPassenger: [{
-        value: 'adult',
-        label: 'Adulto',
-        labelp: 'Adultos'
-      }, {
-        value: 'child',
-        label: 'Niño',
-        labelp: 'Niños'
-      }, {
-        value: 'senior',
-        label: 'Tercera edad',
-        labelp: 'Tercera edad'
-      }, {
-        value: 'special',
-        label: 'Discapacitado',
-        labelp: 'Discapacitados'
-      }],
+          value: 'adult',
+          label: 'Adulto',
+          labelp: 'Adultos'
+        }, {
+          value: 'child',
+          label: 'Niño',
+          labelp: 'Niños'
+        }, {
+          value: 'senior',
+          label: 'Tercera edad',
+          labelp: 'Tercera edad'
+        }, {
+          value: 'special',
+          label: 'Discapacitado',
+          labelp: 'Discapacitados'
+        },
+        {
+          value: 'student',
+          label: 'Estudiante',
+          labelp: 'Estudiantes'
+        }
+      ],
       cssText: `
 
         @import url("https://fonts.googleapis.com/css?family=Roboto");
@@ -258,14 +255,17 @@ export default {
     }
   },
   methods: {
-    getTypePassanger(type){
-      let t = _.filter(this.typesPassenger, types=>{
+    convertDate(date) {
+      return moment(date).format("DD-MM-YYYY HH:mm")
+    },
+    getTypePassanger(type) {
+      let t = _.filter(this.typesPassenger, types => {
         return types.value == type
       })
       return t && t.length > 0 ? t[0].label : '';
     },
-    getLogo(){
-      return this.horario.company.logo ?  this.horario.company.logo : 'company_default.svg';
+    getLogo() {
+      return this.horario.company.logo ? this.horario.company.logo : 'company_default.svg';
     },
     createQrCode(codigo) {
       //console.log("ticket_code" + codigo)
@@ -278,9 +278,9 @@ export default {
     print() {
       const printCallback = ({ launchPrint }) => {
         launchPrint()
-        this.position++; 
+        this.position++;
         this.$emit("updateNumberPassBoard", this.position);
-        if(this.position < this.passangers.length)
+        if (this.position < this.passangers.length)
           this.passanger = this.passangers[this.position]
       }
       // text or urls is supported
@@ -299,7 +299,7 @@ export default {
     //console.log("imrpirmir pasajeros")
 
     this.passanger = this.passangers[0];
-        console.log(this.passanger)
+    console.log(this.passanger)
 
   }
 };
@@ -329,7 +329,7 @@ export default {
 }
 
 .printing {
-/*  max-width: 600px;*/
+  /*  max-width: 600px;*/
   /*border: solid 1px #ccc;*/
   /*  text-align: center;*/
   /*  padding: 1em;
@@ -352,17 +352,21 @@ th {
 .departure {
   font-size: 1.8em;
 }
-.departure-track{
+
+.departure-track {
   font-size: 0.8em ! important;
 }
 
 .box-important {
-/*          color: #ffffff !important;
+  /*          color: #ffffff !important;
           background-color: #000000 !important;  */
 
 }
+
 @media print {
-body {-webkit-print-color-adjust: exact;}
+  body {
+    -webkit-print-color-adjust: exact;
+  }
 }
 
 </style>

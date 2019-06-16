@@ -55,7 +55,11 @@
                   </v-flex>
                   <v-flex xs6>
                     <v-text-field outline label="Nombre del terminal u oficina de la parada" placeholder="Ej. Quitumbe" v-model="place.nameStation" :rules="[rules.required, rules.max40]"></v-text-field>
-                  </v-flex>                
+                  </v-flex>  
+                  <v-flex xs12>
+                    <!-- <small class="gris--text">Dirección de la oficina </small> -->
+                    <v-text-field outline label="Dirección" placeholder="Ej. Av. 12 de Abril" v-model="place.address" :rules="[rules.required, rules.max120]"></v-text-field>
+                  </v-flex>                                
                   <v-flex xs12>
                     <small class="gris--text">Describe extactamente de donde parten tus transportes. Se tan epecífico como puedas, sin olvidar andenes o referencias que puedan facilitar la ubicación, así tus clientes sabrán en donde tienen que econtrar los transportes de tu empresa.</small>
                     <v-text-field outline label="Detalles" placeholder="Ej. Directamente en el terminal, andenes del 10 al 15" v-model="place.description" :rules="[rules.required, rules.max120]"></v-text-field>
@@ -64,7 +68,8 @@
                     <el-alert title="Revisa que lo campos sean correctos"  type="info" :closable="false">
                     	<br />
                     	<p>
-                    		<strong>Ciudad: </strong> {{place.county}}<br/>
+                        <strong>Ciudad: </strong> {{place.county}}<br/>
+                    		<strong>Dirección: </strong> {{place.address}}<br/>
                     		<strong>Parte de: </strong>  {{place.type}} {{place.nameStation}}<br/>
                     		<strong>Detalles: </strong> {{place.description}}<br/>
                     	</p>
@@ -139,6 +144,7 @@ export default {
       place: {
         city: '',
         nameStation: '',
+        address: '',
         administrative: '',
         country: '',
         county: '',
@@ -470,7 +476,10 @@ export default {
           else if (_.has(address, "county")) nom = address.county
 
 
+            console.log(direccion)
+
           this.place.city = nom;
+          this.place.address = "";
           this.place.administrative = direccion.address.state;
           this.place.country = direccion.address.country;
           this.place.county = _.has(address, "county") ? direccion.address.county : direccion.address.city;

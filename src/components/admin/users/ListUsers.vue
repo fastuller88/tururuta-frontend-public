@@ -46,8 +46,9 @@
                   <v-flex md4>
                     <v-text-field label="Teléfono" v-model="form.phone"  outline></v-text-field>
                   </v-flex>
-                  <v-flex md4 v-if="form.role == 'agent'">
-                        <v-select :items="listPlaces" item-text="name" return-object  v-model="form.place" :rules="[rules.required]" label="Oficina" outline></v-select>
+                  <!-- <v-flex md4 v-if="form.role == 'agent'"> -->
+                  <v-flex md4>
+                        <v-autocomplete :items="listPlaces" item-text="nameStation" return-object  v-model="form.place" :rules="[rules.required]" label="Oficina" outline> </v-autocomplete>
                   </v-flex>
                   <v-flex xs12 v-if="form.role == 'foreign'">
                     <v-text-field label="Observaciones" placeholder="Esrcibe algunos detalles (dirección, contacto, etc) sobre este usuario post-pago" v-model="form.observations" outline></v-text-field>
@@ -119,8 +120,9 @@
                       <v-flex md4>
                         <v-text-field label="Teléfono" v-model="formUpdate.phone"  outline></v-text-field>
                       </v-flex>
-                      <v-flex md4 v-if="formUpdate.role == 'agent'">
-                        <v-select :items="listPlaces" item-text="name" return-object  v-model="formUpdate.place" :rules="[rules.required]" label="Oficina" outline></v-select>
+                      <!-- <v-flex md4 v-if="formUpdate.role == 'agent'"> -->
+                      <v-flex md4>
+                        <v-autocomplete :items="listPlaces" item-text="nameStation" return-object  v-model="formUpdate.place" :rules="[rules.required]" label="Oficina" outline></v-autocomplete>
                       </v-flex>
                       <v-flex xs12 v-if="formUpdate.role == 'foreign'">
                         <v-text-field label="Observaciones" placeholder="Esrcibe algunos detalles (dirección, contacto, etc) sobre este usuario post-pago" v-model="formUpdate.observations" outline></v-text-field>
@@ -257,8 +259,8 @@ export default {
       this.status = val == "enable" ? true : false;
     },
     "formUpdate.role"(val){
-      if (val == 'administrator')
-        this.formUpdate.place = "";
+      // if (val == 'administrator')
+        // this.formUpdate.place = "";
     },
     "form.role"(val) {
       if (val == 'administrator')
@@ -343,6 +345,7 @@ export default {
 
     },
     editSelected(item) {
+      console.log(item)
       this.formUpdate = _.clone(item);
       this.originalEmail = this.formUpdate.email;
       //console.log(this.formUpdate);

@@ -489,6 +489,8 @@ export default {
           date_salida: fechaEnviar
         }
 
+        // console.log(data)
+
         HTTP.post('schedule/find/', data)
           .then(response => {
             this.horarios = response.data

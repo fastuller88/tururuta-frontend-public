@@ -1,28 +1,28 @@
 <template>
   <div id="bustype1">
-  <div v-cloak>
-  <v-container grid-list-lg style="max-width:300px">
-    <v-layout row wrap :class="classBus" pa-3>
-      <!-- <v-progress-linear color="primaryold" v-if="loading" :indeterminate="true"></v-progress-linear> -->
-      <v-flex xs12 v-for="fila in numeroFilas">
-        <v-layout row wrap>
-          <v-flex xs2 text-xs-center ma-0 pa-0 v-for="seat, index in takeGroupSeats(fila, 'left')">
-             <!-- @loading="updateViewTransport($event)" -->
-            <Seat key="seat.number" @reload="hanlderReload($event)"  @loading="updateViewTransport($event)" :data="seat" :isCompleto="isCompleto" @updateCounterSeat="sumarSeat($event)"></Seat>
+    <div v-cloak>
+      <v-container grid-list-lg style="max-width:300px">
+        <v-layout row wrap :class="classBus" pa-3>
+          <!-- <v-progress-linear color="primaryold" v-if="loading" :indeterminate="true"></v-progress-linear> -->
+          <v-flex xs12 v-for="fila in numeroFilas">
+            <v-layout row wrap>
+              <v-flex xs2 text-xs-center ma-0 pa-0 v-for="seat, index in takeGroupSeats(fila, 'left')">
+                <!-- @loading="updateViewTransport($event)" -->
+                <Seat key="seat.number" @reload="hanlderReload($event)" @editTicket="editTicket($event)" @loading="updateViewTransport($event)" :data="seat" :isCompleto="isCompleto" @updateCounterSeat="sumarSeat($event)"></Seat>
+              </v-flex>
+              <v-flex xs4></v-flex>
+              <v-flex xs2 text-xs-center ma-0 pa-0 v-for="seat, index in takeGroupSeats(fila, 'rigth')">
+                <Seat key="seat.number" @reload="hanlderReload($event)" @editTicket="editTicket($event)"  @loading="updateViewTransport($event)" :data="seat" :isCompleto="isCompleto" @updateCounterSeat="sumarSeat($event)"></Seat>
+              </v-flex>
+            </v-layout>
           </v-flex>
-          <v-flex xs4></v-flex>
-          <v-flex xs2 text-xs-center ma-0 pa-0 v-for="seat, index in takeGroupSeats(fila, 'rigth')">
-            <Seat key="seat.number"  @reload="hanlderReload($event)"  @loading="updateViewTransport($event)" :data="seat" :isCompleto="isCompleto" @updateCounterSeat="sumarSeat($event)"></Seat>
-          </v-flex>
+          <v-flex xs2 mt-4 text-xs-left><span class="body-2 grey--text">Entrada</span></v-flex>
+          <v-spacer></v-spacer>
+          <v-icon large class="mr-3">perm_identity</v-icon>
         </v-layout>
-      </v-flex>
-      <v-flex xs2 mt-4 text-xs-left><span class="body-2 grey--text">Entrada</span></v-flex>
-      <v-spacer></v-spacer>
-      <v-icon large class="mr-3">perm_identity</v-icon>
-    </v-layout>
-  </v-container>
+      </v-container>
+    </div>
   </div>
-</div>
 </template>
 <script>
 import Seat from './Seat'
@@ -56,8 +56,8 @@ export default {
     }
   },
   watch: {
-    loading: function(val){
-      if(val)
+    loading: function(val) {
+      if (val)
         this.classBus = ["bus", "disabled"]
       else
         this.classBus = ["bus"]
@@ -70,8 +70,11 @@ export default {
     // }
   },
   methods: {
-    hanlderReload(val){
-      this.$emit("reload");
+    editTicket(val){
+      this.$emit("editTicket", val);
+    },
+    hanlderReload(val) {
+      this.$emit("error");
     },
     updateViewTransport(value) {
       this.loading = value;
@@ -93,7 +96,15 @@ export default {
       let isPar = totalAsiento % 2 == 0
       //console.log("es par +++" + isPar);
       if (!isPar)
-        this.listSeats.push({ nombre: "seat" + totalAsiento + 1, isOcupado: true, numero: totalAsiento + 1, horario: "", tramo: "", visible: false, cities:"" });
+        this.listSeats.push({
+          nombre: "seat" + totalAsiento + 1,
+          isOcupado: true,
+          numero: totalAsiento + 1,
+          horario: "",
+          tramo: "",
+          visible: false,
+          cities: ""
+        });
       this.listSeats.reverse();
       this.numeroFilas = this.listSeats.length / 4;
       this.numeroFilas = math.floor(this.numeroFilas) + 1;
@@ -131,7 +142,7 @@ export default {
       //console.log("total de asientos en este tour " + totalSeats)
 
       for (var i = 0; i < totalSeats; i++) {
-        let seat = { nombre: "seat" + (i + 1), isOcupado: false, seleccionado: false, numero: i + 1, horario: "", tramo: "", visible: true, is_payment: false, updated: false }
+        let seat = { nombre: "seat" + (i + 1), isOcupado: false, seleccionado: false, numero: i + 1, horario: "", tramo: "", visible: true, is_payment: false, updated: false, passanger: {} }
         this.listSeats.push(seat);
       }
       let totalSeatsInBd = this.seats ? this.seats.length : 0;
@@ -145,13 +156,23 @@ export default {
               //console.log(this.tramo)
               return bkt.is_payment == true;
             });
-            if (amountBougth.length > 0)
+            if (amountBougth.length > 0){
               this.listSeats[numSeat].is_payment = true;
-            else
+              let bktTramo = _.filter(this.seats[i].booking_tracks, bkt=>{
+                return bkt.name == this.tramo;
+              })
+              // console.log(this.tramo)
+              this.listSeats[numSeat].passanger = bktTramo[0].passanger;
+            }
+            else{
               this.listSeats[numSeat].is_payment = false;
+            }
 
           } else {
             this.listSeats[numSeat].is_payment = this.seats[i].booking_tracks[0].is_payment;
+            // console.log(this.seats[i].booking_tracks[0])
+            this.listSeats[numSeat].passanger = this.seats[i].booking_tracks[0].passanger;
+            // console.log()
           }
         }
       }
@@ -163,9 +184,15 @@ export default {
         this.listSeats[numSeat].isOcupado = true;
         this.listSeats[numSeat].is_payment = false;
         this.countSeatSelected++;
+        // console.log("reconstruccion" + this.countSeatSelected)
         //this.listSeats[numSeat].booking_tracks[0].isOcupado = false
 
       }
+
+      if (this.countSeatSelected < this.maxSeatSelected)
+        this.isCompleto = false
+      else
+        this.isCompleto = true      
 
       for (var i = 0; i < totalSeats; i++) {
         this.listSeats[i].horario = this.horario.tourId;
@@ -185,7 +212,10 @@ export default {
 
 </script>
 <style scoped>
-[v-cloak] { display: none; }
+[v-cloak] {
+  display: none;
+}
+
 .asiento {
   background-color: blue;
 
@@ -201,8 +231,7 @@ export default {
 
 }
 
-.disabled
-{
+.disabled {
   pointer-events: none;
   /* for "disabled" effect */
   opacity: 0.1;

@@ -124,7 +124,7 @@
             <v-flex xs12 md5 text-xs-center v-show="paso == 1 && transporteAsigado">
               <v-slide-y-transition>
                 <div v-cloak>
-                  <BusType1 :key="idBusType" :selecteds="seatsSelected" @addOrRemoveSeat="updatePassangers($event)" @error="handlerReload($event)" :horario="horario" :code="codeView" ref="bus" v-if="isVisbleBus" v-show="paso == 1" :seats="asientos" :maxSeatSelected="100" :tramo="tramo" :fechaSalida="horario.fecha_salida" :cities="tramoCities">
+                  <BusType1 :key="idBusType" :selecteds="seatsSelected" @editTicket="editTicket($event)" @addOrRemoveSeat="updatePassangers($event)" @error="handlerReload($event)" :horario="horario" :code="codeView" ref="bus" v-if="isVisbleBus" v-show="paso == 1" :seats="asientos" :maxSeatSelected="100" :tramo="tramo" :fechaSalida="horario.fecha_salida" :cities="tramoCities">
                   </BusType1>
                 </div>
               </v-slide-y-transition>
@@ -231,7 +231,7 @@
           </v-flex>
           <v-flex xs12 ml-2 class="text-xs-center px-5">
             <span class="title grey--tex">El tiempo de espera ha terminado o es posible que este horario ya no este diponible</span>
-            <v-btn large @click="afterPayment" block color="buscar white--text mt-3">Refrescar</v-btn>
+            <v-btn large @click="afterPayment(false)" block color="buscar white--text mt-3">Refrescar</v-btn>
             <v-btn mt-2 large flat @click="$router.replace('/')" block color="buscar white--text mt-3">Regresar</v-btn>
           </v-flex>
         </v-layout>
@@ -244,9 +244,33 @@
             <v-icon color="gray" size="130px">access_time</v-icon>
           </v-flex>
           <v-flex xs12 ml-2 class="text-xs-center px-5">
-            <span class="title grey--tex">Tiempo de espera terminado. Es posible que los asientos ya no estén disponibles</span>
-            <v-btn large @click="afterPayment" block color="buscar white--text mt-3">Refrescar</v-btn>
-            <v-btn mt-2 large flat @click="$router.replace('/')" block color="buscar white--text mt-3">Regresar</v-btn>
+            <span class="title grey--tex">Tiempo de espera terminado. Es posible que este recorrido ya no esté disponible.</span>
+            <!-- <v-btn large @click="afterPayment(false)" block color="buscar white--text mt-3">Refrescar</v-btn> -->
+            <v-btn mt-2 large @click="$router.replace('/')" block color="buscar white--text mt-3">Regresar al inicio</v-btn>
+          </v-flex>
+        </v-layout>
+      </v-card>
+    </v-dialog>
+    <v-dialog v-model="dialogEditTicket" max-width="380">
+      <v-card flat class="pa-4">
+        <v-layout row wrap align-center justify-center>
+          <v-flex xs12 text-xs-center mb-4>
+            <v-icon color="gray" size="50px">fas fa-ticket-alt</v-icon>
+          </v-flex>
+          <v-flex xs12 text-xs-center>
+            <span class="title grey--tex">¿Deseas editar este boleto?</span>
+          </v-flex>
+          <v-flex xs12 ml-2 class="text-xs-left" mt-3>
+            <v-icon   color="secondary">person</v-icon>
+            <span  class="body-2">{{ seatToEdit.passanger ? seatToEdit.passanger.name : '' }} {{ seatToEdit.passanger ? seatToEdit.passanger.last_name : '' }}</span>
+            <v-icon style="margin-left:20px" color="secondary">event_seat</v-icon>
+            <span class="body-2"> asiento {{ seatToEdit ? seatToEdit.numero : '' }}</span>
+            <br />
+            <!-- <v-btn large @click="afterPayment(false)" block color="buscar white--text mt-3">Refrescar</v-btn> -->
+          </v-flex>
+          <v-flex xs12 text-xs-center mt-2>
+            <v-btn mt-2 large @click="dialogEditTicket=false" class="button-secondary" color="mt-3">Cerrar</v-btn>
+            <v-btn mt-2 large @click="goToEditTicket" class="button-completion" color="mt-3">Editar</v-btn>
           </v-flex>
         </v-layout>
       </v-card>
@@ -309,6 +333,8 @@ export default {
     return {
       COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
       activeNames: ['2'],
+      seatToEdit: {},
+      dialogEditTicket: false,
       prices: {},
       dialogError: false,
       dialogTimeout: false,
@@ -371,6 +397,15 @@ export default {
     }
   },
   methods: {
+    goToEditTicket() {
+      this.$router.push(this.COMPANY_DOMAIN+`/admin/tour/${this.idTour}/ticket/${this.seatToEdit.passanger.id_ticket}/edit`);
+    },
+    editTicket(val) {
+      console.log("editar")
+      console.log(val)
+      this.seatToEdit = val;
+      this.dialogEditTicket = true;
+    },
     handlerReload(val) {
       this.reloadSeats();
     },
@@ -381,7 +416,7 @@ export default {
     },
     print() {
       this.$refs.passboard.print();
-      //this.afterPayment();
+      //this.afterPayment(isBack = false);
       // let datePrint = moment().format("LLLL");
       // let dataToPrint = "";
       // let titleToPrint = "";
@@ -636,9 +671,15 @@ export default {
           //console.log(this.listRoutes);
         })
     },
-    afterPayment() {
+    afterPayment(isBack = true) {
       // console.log("escapar")
-      this.$router.replace("/")
+      this.dialog = false;
+      this.pasajeros = [];
+      this.passangersAfterPaid = [];
+      this.seatsSelected = [];
+      this.reloadSeats();
+      if (isBack)
+        this.$router.go(-1)
     },
     submit() {
       this.isCompleted = true;
@@ -700,6 +741,7 @@ export default {
       const formData = {
         tourId: this.idTour,
         track: this.tramo,
+        idTrack: this.idTrack,
         code: this.codeView,
         companyId: localStorage.getItem('companyId'),
         trackCities: this.tramoCities,
@@ -773,9 +815,11 @@ export default {
 
     },
     beforeLoadPage(data) {
-      //alert("apaga y vamos")
+      // alert("apaga y vamos")
       //console.log("--------- destruid tdo ----------------")
-      //console.log(data)
+      console.log(this.$route)
+      let isEnter = this.$route.name == 'booking' || false;
+      console.log("is enter" + isEnter)
       //se recupera los aientos, borrando todo lo que no este guardado por este agente
       HTTP.get(`admin/tour/seats/${data.idTour}/${data.idTrack}/${data.idUser}/${data.code}/false`)
         .then(response => {
@@ -785,7 +829,10 @@ export default {
         })
         .catch(e => {
           console.log(e);
-          this.$router.replace("/timeout");
+          if (isEnter) {
+            console.log("mandar al timeout")
+            this.$router.replace("/timeout");
+          }
         });
     },
     siguiente() {
@@ -823,9 +870,73 @@ export default {
       }
 
     },
+    load() {
+
+      // this.$options.interval = setInterval(this.log, 60000);
+      this.totalSeats = 0;
+      //window.addEventListener('unload', this.beforeLoadPage());
+      this.startRealTime();
+      this.$Progress.start();
+      this.codeView = localStorage.getItem('token');
+      //console.log(this.codeView);
+      this.idTour = this.$route.params.idTour;
+      this.idTrack = this.$route.params.idTrack;
+      this.idUser = localStorage.getItem('userId');
+      const idTour = this.$route.params.idTour;
+      const idTrack = this.$route.params.idTrack;
+      const idUser = localStorage.getItem('userId');
+      this.getUnitys();
+      //console.log("Code view booking" + this.codeView);
+      HTTP.get(`admin/tour/seats/${idTour}/${idTrack}/${idUser}/${this.codeView}/false`)
+        .then(response => {
+          this.asientos = response.data.seats;
+          this.tramo = response.data.tramo;
+          //TODO: DEL LADO DEL SERVIDOR RETORNAR 
+          this.horario = response.data.track;
+          this.tramoCities = response.data.tramo_cities;
+          this.currency = response.data.track.prices.currency.symbol;
+          //this.prices = response.data.prices;
+          this.horario.tourId = idTour;
+          this.conductorAsigado = this.horario.driver ? true : false;
+          // console.log(this.horario)
+          if (this.horario.unity) {
+            this.transporteAsigado = true;
+            this.totalSeats = this.horario.unity.seats[0].number;
+            this.totalSeats = this.totalSeats - this.asientos.length;
+            //console.log("dddd" + this.totalSeats, this.horario.unity.seats[0].number, this.asientos.length)
+          } else {
+            this.transporteAsigado = false;
+            let minimalUnity = { seats: 20 }
+            this.horario.unity = minimalUnity;
+          }
+          this.showSummary = true;
+          this.isVisbleBus = true;
+          this.$Progress.finish();
+          //console.log(this.horario)
+
+        })
+        .catch(e => {
+          console.log(e);
+          this.$Progress.fail();
+          // this.dialogTimeout = true;
+        });
+      let session = {
+        idTour: idTour,
+        idTrack: idTrack,
+        idUser: idUser,
+        code: this.codeView
+      };
+      this.globalSession = session;
+      document.addEventListener('beforeunload', this.beforeLoadPage(session));
+      //document.addEventListener('onbeforeunload',this.beforeLoadPage(session));
+      if (this.$route.query.step == 2) {
+        this.$router.replace("");
+        this.paso = 1;
+      }
+    },
     log() {
       //console.log(this.contadorMin);
-      let minutosEspera = 15;
+      let minutosEspera = 1;
       this.contadorMin += 1;
       if (this.contadorMin == minutosEspera) {
         const idTour = this.$route.params.idTour;
@@ -845,74 +956,12 @@ export default {
     },
   },
   mounted() {
-    this.totalSeats = 0;
-    //window.addEventListener('unload', this.beforeLoadPage());
-    this.startRealTime();
-    this.$Progress.start();
-    this.codeView = localStorage.getItem('token');
-    //console.log(this.codeView);
-    this.idTour = this.$route.params.idTour;
-    this.idTrack = this.$route.params.idTrack;
-    this.idUser = localStorage.getItem('userId');
-
-    const idTour = this.$route.params.idTour;
-    const idTrack = this.$route.params.idTrack;
-    const idUser = localStorage.getItem('userId');
-
-    this.getUnitys();
-
-    //console.log("Code view booking" + this.codeView);
-    HTTP.get(`admin/tour/seats/${idTour}/${idTrack}/${idUser}/${this.codeView}/false`)
-      .then(response => {
-        this.asientos = response.data.seats;
-        this.tramo = response.data.tramo;
-        //TODO: DEL LADO DEL SERVIDOR RETORNAR 
-        this.horario = response.data.track;
-        this.tramoCities = response.data.tramo_cities;
-        this.currency = response.data.track.prices.currency.symbol;
-        //this.prices = response.data.prices;
-        this.horario.tourId = idTour;
-        this.conductorAsigado = this.horario.driver ? true : false;
-        // console.log(this.horario)
-        if (this.horario.unity) {
-          this.transporteAsigado = true;
-          this.totalSeats = this.horario.unity.seats[0].number;
-          this.totalSeats = this.totalSeats - this.asientos.length;
-          //console.log("dddd" + this.totalSeats, this.horario.unity.seats[0].number, this.asientos.length)
-        } else {
-          this.transporteAsigado = false;
-          let minimalUnity = { seats: 20 }
-          this.horario.unity = minimalUnity;
-        }
-        this.showSummary = true;
-        this.isVisbleBus = true;
-        this.$Progress.finish();
-        //console.log(this.horario)
-
-      })
-      .catch(e => {
-        console.log(e);
-        this.$Progress.fail();
-        this.dialogTimeout = true;
-      });
-    let session = {
-      idTour: idTour,
-      idTrack: idTrack,
-      idUser: idUser,
-      code: this.codeView
-    };
-    this.globalSession = session;
-    document.addEventListener('beforeunload', this.beforeLoadPage(session));
-    //document.addEventListener('onbeforeunload',this.beforeLoadPage(session));
-    if (this.$route.query.step == 2) {
-      this.$router.replace("");
-      this.paso = 1;
-    }
+    this.load();
   },
   created() {
     // It looks OK for the first look
     // But imagine that you have more than one timer
-    this.$options.interval = setInterval(this.log, 60000);
+
     // Ok? What about check if timer works?
     // And it's not reactive so you should create data option
     //console.log(this.$options.interval !== null);
