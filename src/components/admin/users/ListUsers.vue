@@ -44,11 +44,11 @@
                     <v-text-field outline label="Correo electrónico" v-model="form.email" :rules="[rules.required, rules.email, rules.email_unico]"></v-text-field>
                   </v-flex>
                   <v-flex md4>
-                    <v-text-field label="Teléfono" v-model="form.phone"  outline></v-text-field>
+                    <v-text-field label="Teléfono" v-model="form.phone" outline></v-text-field>
                   </v-flex>
                   <!-- <v-flex md4 v-if="form.role == 'agent'"> -->
                   <v-flex md4>
-                        <v-autocomplete :items="listPlaces" item-text="nameStation" return-object  v-model="form.place" :rules="[rules.required]" label="Oficina" outline> </v-autocomplete>
+                    <v-autocomplete :items="listPlaces" item-text="nameStation" return-object v-model="form.place" :rules="[rules.required]" label="Oficina" outline> </v-autocomplete>
                   </v-flex>
                   <v-flex xs12 v-if="form.role == 'foreign'">
                     <v-text-field label="Observaciones" placeholder="Esrcibe algunos detalles (dirección, contacto, etc) sobre este usuario post-pago" v-model="form.observations" outline></v-text-field>
@@ -77,7 +77,7 @@
               <template slot="items" slot-scope="props">
                 <tr>
                   <td class="text-xs-left">
-                    <span :class="getColorStatus(props.item.status)">{{ props.item.status == 'enable' ? 'activo' : props.item.status == 'pending' ?  'pendiente' : 'desactivo'}}</span>
+                    <span :class="getColorStatus(props.item.status)">{{ props.item.status == 'enable' ? 'activo' : props.item.status == 'pending' ? 'pendiente' : 'desactivo'}}</span>
                   </td>
                   <td class="text-xs-left">
                     <v-chip :color="getColor(props.item.role)" text-color="white">{{props.item.role == 'administrator' ? 'Administrador' : props.item.role == 'agent' ? 'Agente' : 'Externo'}}</v-chip>
@@ -104,7 +104,7 @@
                         <span class="title">Editar usuario</span>
                       </v-flex>
                       <v-flex xs12 v-if="formUpdate.status != 'pending'">
-                        <v-switch :disabled="disabled(props)"  @change="handlerChangeStatus(formUpdate.status); props.expanded = !props.expanded" color="greengit" v-model="status" :label="formUpdate.status == 'enable' ? 'activo' : 'desactivo'"></v-switch>
+                        <v-switch :disabled="disabled(props)" @change="handlerChangeStatus(formUpdate.status); props.expanded = !props.expanded" color="greengit" v-model="status" :label="formUpdate.status == 'enable' ? 'activo' : 'desactivo'"></v-switch>
                       </v-flex>
                       <v-flex xs12 md4>
                         <v-select :items="items" item-value="value" item-text="name" v-model="formUpdate.role" :rules="[rules.required]" label="Tipo" outline></v-select>
@@ -118,11 +118,11 @@
                         <v-text-field outline label="Correo electrónico" v-model="formUpdate.email" :rules="[rules.required, rules.email, rules.email_unico]"></v-text-field>
                       </v-flex>
                       <v-flex md4>
-                        <v-text-field label="Teléfono" v-model="formUpdate.phone"  outline></v-text-field>
+                        <v-text-field label="Teléfono" v-model="formUpdate.phone" outline></v-text-field>
                       </v-flex>
                       <!-- <v-flex md4 v-if="formUpdate.role == 'agent'"> -->
                       <v-flex md4>
-                        <v-autocomplete :items="listPlaces" item-text="nameStation" return-object  v-model="formUpdate.place" :rules="[rules.required]" label="Oficina" outline></v-autocomplete>
+                        <v-autocomplete :items="listPlaces" item-text="nameStation" return-object v-model="formUpdate.place" :rules="[rules.required]" label="Oficina" outline></v-autocomplete>
                       </v-flex>
                       <v-flex xs12 v-if="formUpdate.role == 'foreign'">
                         <v-text-field label="Observaciones" placeholder="Esrcibe algunos detalles (dirección, contacto, etc) sobre este usuario post-pago" v-model="formUpdate.observations" outline></v-text-field>
@@ -209,12 +209,12 @@ export default {
       ],
 
       formUpdate: {},
-      originalEmail:'',
+      originalEmail: '',
       company: '',
       data: [],
       headers: [
-      { text: 'Estado', value: 'status', align: 'left' },
-      {
+        { text: 'Estado', value: 'status', align: 'left' },
+        {
           text: 'Tipo',
           align: 'left',
           sortable: true,
@@ -254,13 +254,13 @@ export default {
 
   },
   watch: {
-    "formUpdate.status"(val){
+    "formUpdate.status"(val) {
       //console.log(val)
       this.status = val == "enable" ? true : false;
     },
-    "formUpdate.role"(val){
+    "formUpdate.role"(val) {
       // if (val == 'administrator')
-        // this.formUpdate.place = "";
+      // this.formUpdate.place = "";
     },
     "form.role"(val) {
       if (val == 'administrator')
@@ -274,7 +274,7 @@ export default {
       let result = _.filter(this.dataOriginal,
         function(o) {
           //console.log(o)
-          let isPlace = o.place ?  o.place.name.toLowerCase().indexOf(val.toLowerCase()) > -1  : false;
+          let isPlace = o.place ? o.place.name.toLowerCase().indexOf(val.toLowerCase()) > -1 : false;
           return o.name.toLowerCase().indexOf(val.toLowerCase()) > -1 ||
             o.email.toLowerCase().indexOf(val.toLowerCase()) > -1 || isPlace
         }
@@ -283,24 +283,24 @@ export default {
     }
   },
   methods: {
-    disabled(prop){
+    disabled(prop) {
       //console.log(user)
       let user = prop.item;
       let isSameUser = user._id == localStorage.getItem("userId");
       return isSameUser
     },
-    handlerChangeStatus(val){
+    handlerChangeStatus(val) {
       let status = this.status ? "enable" : "disabled";
-      let data =  {
-          companyId: this.companyId,
-          userId: this.formUpdate._id,
-          data: {
-            status: status,
-          }
-        };
+      let data = {
+        companyId: this.companyId,
+        userId: this.formUpdate._id,
+        data: {
+          status: status,
+        }
+      };
       this.updateUser(data);
     },
-    showInfo(){
+    showInfo() {
       this.$notify({
         title: "Exitoso",
         message: "Usuario guardado",
@@ -309,14 +309,17 @@ export default {
         // position: 'top-left'
       });
     },
-    loadPlaces(){
+    loadPlaces() {
       HTTP.get('company/places/' + localStorage.getItem('companyId'))
         .then(response => {
           //console.log(response);
           this.listPlaces = response.data;
+          this.listPlaces = _.filter(this.listPlaces, place => {
+            return place.type == 'shop'
+          });
         });
     },
-    getColorStatus(status){
+    getColorStatus(status) {
       return status == 'enable' ? 'greengit--text' : status == 'pending' ? 'gris--text' : 'pink--text'
     },
     getColor(role) {
@@ -325,27 +328,25 @@ export default {
     consultarEmail(email) {
       let mailIsSameUser = this.originalEmail == email;
       //console.log("Correo del mismo usuario " + mailIsSameUser +" "+this.originalEmail + " " + email) ;
-      if(!mailIsSameUser){
+      if (!mailIsSameUser) {
         HTTP.get('user/auth/' + email)
           .then(response => {
 
-            if (response.data.message == "ok"){
+            if (response.data.message == "ok") {
               this.validacion_email = true
-            }
-            else{ this.validacion_email = false}
+            } else { this.validacion_email = false }
           })
           .catch(e => {
             console.log(this.errors)
             this.validacion_email = false;
           })
-      }
-      else{
+      } else {
         this.validacion_email = true;
       }
 
     },
     editSelected(item) {
-      console.log(item)
+      // console.log(item)
       this.formUpdate = _.clone(item);
       this.originalEmail = this.formUpdate.email;
       //console.log(this.formUpdate);
@@ -405,36 +406,42 @@ export default {
       }
     },
     submitUpdate(props) {
-      let data =  {
-          companyId: this.companyId,
-          userId: this.formUpdate._id,
-          data: {
-              name: this.formUpdate.name,
-              role: this.formUpdate.role,
-              email: this.formUpdate.email,
-              phone: this.formUpdate.phone,
-              place: this.formUpdate.place,
-              observations: this.formUpdate.observations
-          }
-        };
-        //console.log(data)
+      let data = {
+        companyId: this.companyId,
+        userId: this.formUpdate._id,
+        data: {
+          name: this.formUpdate.name,
+          role: this.formUpdate.role,
+          email: this.formUpdate.email,
+          phone: this.formUpdate.phone,
+          place: this.formUpdate.place,
+          observations: this.formUpdate.observations
+        }
+      };
+      // console.log(data)
       this.updateUser(data);
       if (this.$refs.formUserUpdate.validate()) {
-          props.expanded = !props.expanded
+        props.expanded = !props.expanded
       }
     },
     newUser() {
       this.isVisbleNew = true;
     },
     deleteUser(user) {
-      //console.log(user)
+      console.log(user)
       this.toDelete = user
       this.dialog = true
     },
-    updateUser(data){
-      if (this.$refs.formUserUpdate.validate()) {
+    updateUser(data) {
+      let isValid = false;
+      console.log(data.data)
+      if(data.data.status == 'deleted')
+        isValid = true
+      else
+        isValid = this.$refs.formUserUpdate.validate();
+      if (isValid) {
         this.isCompleted = true;
-        this.$http.post('user/update',data).then((res) => {
+        this.$http.post('user/update', data).then((res) => {
             if (res.status == 200) {
               this.dialog = false
               this.cargarCompany()
@@ -450,15 +457,15 @@ export default {
       }
     },
     confirmDelete() {
-      let data =  {
-          companyId: this.companyId,
-          userId: this.toDelete._id,
-          data: {
-            status: "deleted",
-            reset_password_token: '',
-            token: ''
-          }
-        };
+      let data = {
+        companyId: this.companyId,
+        userId: this.toDelete._id,
+        data: {
+          status: "deleted",
+          reset_password_token: '',
+          token: ''
+        }
+      };
       this.updateUser(data);
     },
     cargarCompany() {

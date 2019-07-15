@@ -42,6 +42,7 @@
           { title: 'Empresa', icon: 'question_answer', url: 'company' },
           { title: 'Método de pago', icon: 'question_answer', url: 'payout' },
           { title: 'Términos del Servicio', icon: 'question_answer',  url: 'content'  },
+          { title: 'Contabilidad', icon: 'question_answer',  url: 'accounting'  },
           // { title: 'Apariencia', icon: 'question_answer' },
           // { title: 'Servicios externos', icon: 'question_answer' },
         ],

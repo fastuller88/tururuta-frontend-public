@@ -24,7 +24,7 @@
                     <span class="caption mr-1">Precio por {{adultos}} adulto</span>
                     <v-icon size="20px">person</v-icon>
                     <!-- <span class="body-1 ml-2 mr-1">$</span> -->
-                    <span class="headline font-weight-black negro--text">{{currency}} {{horario.prices.types[0].types.adult * adultos}}</span>
+                    <span class="headline font-weight-black negro--text">{{currency}} {{horario.prices.types[0].types.adult.value * adultos}}</span>
                   </v-flex>
                 </v-layout>
               </v-flex>
@@ -43,7 +43,7 @@
                   <v-flex xs1 class="text-xs-right">
                   </v-flex>
                   <v-flex xs3 class="text-xs-right">
-                    <span class="title verde--text">{{ $n(horario.prices.types[0].types.adult * adultos, 'currency') }}</span>
+                    <span class="title verde--text">{{ $n(horario.prices.types[0].types.adult.value * adultos, 'currency') }}</span>
                   </v-flex>
                 </v-layout>
               </v-flex>
@@ -83,8 +83,14 @@
                     </div>
                     <div>
                       <v-icon small>people</v-icon>
-                      <router-link :to="COMPANY_DOMAIN+'/admin/tickets?tour='+horario.idTour" class="link">
+                      <router-link :to="COMPANY_DOMAIN+'/admin/tickets?tour='+horario.idTour" class="link-blue">
                         <span class="caption">Lista de pasajeros y liquidación</span>
+                      </router-link>
+                    </div>
+                    <div>
+                      <v-icon small>fas fa-box</v-icon>
+                      <router-link :to="linkShipment(horario)" class="link-blue">
+                        <span class="caption">Agregar encomienda</span>
                       </router-link>
                     </div>
                   </v-flex>
@@ -154,11 +160,14 @@ export default {
     }
   },
   methods: {
+    linkShipment(tour){
+      return this.COMPANY_DOMAIN + '/admin/shipment/' + tour.idTour + '/' + tour.id;
+    },    
     utilisation(tour) {
       let porcertUtilisation = tour.amount_seats_booking / tour.amount_seats_unity
       return porcertUtilisation < 0.4 ? 'gris--text caption' : porcertUtilisation < 0.8 ? 'green--text caption' :
         porcertUtilisation <= 1 ? 'fly--text caption' : 'red--text caption';
-    },    
+    },
     link: function(tour) {
       return this.COMPANY_DOMAIN + '/admin/booking/tour/' + tour.idTour + '/track/' + tour.id
     },

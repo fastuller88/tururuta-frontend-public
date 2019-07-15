@@ -1,11 +1,11 @@
 <template>
-  <v-card class="elevation-0 card-resumen-summary">
+  <v-card class="elevation-0 card-resumen-summary" v-if="horario.lugar_origen">
     <v-card-title primary-title>
       <div>
         <div class="subheading">Detalles del Viaje</div>
-        <span class="headline">{{horario.lugar_origen.county}}</span>
-        <v-icon color="grey">trending_flat</v-icon><span class="ml-2 headline">{{horario.lugar_destino.county}}</span><br />
-        <small>{{horario.tramo_corto}}</small><br />
+        <span class="headline">{{horario.lugar_origen ? horario.lugar_origen.county : ''}}</span>
+        <v-icon color="grey">trending_flat</v-icon><span class="ml-2 headline">{{horario.lugar_destino ? horario.lugar_destino.county : ''}}</span><br />
+        <small>{{horario.tramo_corto ? horario.tramo_corto : ''}}</small><br />
         <span class="title mt-1"> {{passangers.length}} </span>
         <v-icon color="secondary">person</v-icon>
       </div>
@@ -13,13 +13,13 @@
     <div class="card-resumen-summary-inside">
       <v-layout row wrap>
         <v-flex d-felx xs6 text-xs-left>
-          <img v-show="horario.company.logo" height="22px" :src="horario.company.logo"></img><br />
+          <img v-show="horario.company? horario.company.logo : ''" height="22px" :src="horario.company? horario.company.logo : ''"></img><br />
         </v-flex>
         <v-flex d-felx xs6 text-xs-right>
-          <span class="subheading">{{horario.company.name}}</span>
+          <span class="subheading">{{horario.company? horario.company.name : ''}}</span>
         </v-flex>
         <v-flex d-felx xs12 text-xs-right>
-          <span v-if="horario.unity.number" class="headline">N° {{horario.unity.number}}</span>
+          <span v-if="horario.unity ? horario.unity.number : false" class="headline">N° {{horario.unity ? horario.unity.number : ''}}</span>
           <el-alert :closable="false" v-else title="Transporte no asignado" type="error">
           </el-alert>
         </v-flex>
@@ -27,11 +27,11 @@
           <span class="subheading">{{fechaSalidaConvert}}</span>
         </v-flex>
         <v-flex xs12 mt-3>
-          <span class="title">{{horario.departure}} - </span><span class="title">{{arrivalTime}}</span>
+          <span class="title">{{horario.departure ? horario.departure : ''}} - </span><span class="title">{{arrivalTime}}</span>
         </v-flex>
       </v-layout>
     </div>
-    <div class="card-resumen-summary-inside">
+    <div class="card-resumen-summary-inside" v-if="!isShipment">
       <v-layout row wrap>
         <!--         <v-flex xs9 class="caja-valores">
           <span class="caption">Pasajes ({{passangers.length}})</span><br /><br />
@@ -51,7 +51,7 @@
             <!-- <span class="caption">(incluido impuestos)</span> -->
           </span>
         </v-flex>
-        <v-flex xs4 class="text-xs-right caja-valores">
+        <v-flex xs4 class="text-xs-right caja-valores" >
           <span class="title negrita">{{currency}} {{valorTotal}}</span>
         </v-flex>
       </v-layout>
@@ -68,7 +68,7 @@ export default {
   components: {
 
   },
-  props: ['horario', 'passangers', 'currency'],
+  props: ['horario', 'passangers', 'currency', 'isShipment'],
   data() {
     return {
       lenguaje: 'es',
@@ -140,7 +140,7 @@ export default {
           return passanger.tipo_pasajero == types[index];
         });
         let numberPassangerType = passangerType.length
-        let valuePrice = typesValuePrices[index];
+        let valuePrice = typesValuePrices[index].value;
         if (numberPassangerType > 0)
           this.listPrices.push({ "type": types[index], amount: numberPassangerType, price: valuePrice })
       })
@@ -169,7 +169,10 @@ export default {
     moment.locale(this.lenguaje);
   },
   mounted: function() {
-    this.reviewPrices()
+    if(!this.isShipment){
+      this.reviewPrices()
+    }
+    
   }
 };
 

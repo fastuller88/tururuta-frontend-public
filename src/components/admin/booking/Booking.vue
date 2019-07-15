@@ -199,7 +199,7 @@
         <v-flex xs12 sm12 md12 lg4 xl4 order-xs1 class="mt-4 pt-3">
           <SummaryTrip :currency="currency" :key="idSummaryTrip" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros"></SummaryTrip>
           <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block @click.native="next" class="white--text button-primary hidden-md-and-down">CONTINUAR</v-btn>
-          <v-btn :loading="isCompleted" v-if="paso != 1" large block color="white--text" @click.native="submit" class="button-completion hidden-md-and-down">PAGAR</v-btn>
+          <v-btn :loading="isCompleted" v-if="paso != 1" large block color="white--text" @click.native="submit" class="button-completion hidden-md-and-down">GUARDAR</v-btn>
         </v-flex>
       </v-layout>
     </v-container>
@@ -447,7 +447,7 @@ export default {
       });
     },
     updateTotalToPay(value) {
-      //console.log("total a pagar ++++ " + value);
+      console.log("total a pagar ++++ " + value);
       this.totalToPay = value;
 
     },
@@ -698,7 +698,7 @@ export default {
       this.pasajeros = _.map(this.pasajeros, pasajero => {
         let valor = 0;
         _.each(types, (type, index) => {
-          if (type == pasajero.tipo_pasajero) valor = typesValuePrices[index];
+          if (type == pasajero.tipo_pasajero) valor = typesValuePrices[index].value;
         })
         pasajero.value = valor;
         return pasajero;

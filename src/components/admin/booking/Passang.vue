@@ -1,7 +1,7 @@
 <template>
   <el-form :model="data" :rules="rules" ref="ruleForm" v-if="isMain">
     <v-layout row wrap>
-      <v-flex xs12 mb-3>
+      <v-flex xs12 mb-3 v-if="isPassanger">
         <v-icon color="greencompletion">event_seat</v-icon><span class="title"> {{data.seat}}</span>
         <br />
         <span class="body-2" v-if="!isMain">
@@ -29,35 +29,42 @@
         </el-select>
       </el-form-item>
       </v-flex> -->
-      <v-flex xs12 md6 v-if="isMain">
-        <v-flex xs12><span class="body-1">Número identificación</span></v-flex>
+      <v-flex xs12 md6 px-2 v-if="isMain">
+       <span class="body-1">Número identificación</span>
         <el-form-item prop="identifiacion">
           <el-input v-model="data.identifiacion" @blur="tryTogetPassanger" @keyup.enter.native="tryTogetPassanger" clearable>
           </el-input>
         </el-form-item>
       </v-flex>
-      <v-flex xs12 md6>
+      <v-flex xs12 md6 px-2>
         <span class="body-1">Nombres</span>
         <el-form-item prop="nombre">
           <el-input :disabled="blockField" v-model="data.nombre" clearable>
           </el-input>
         </el-form-item>
       </v-flex>
-      <v-flex xs12 md6>
+      <v-flex xs12 md6 px-2>
         <span class="body-1">Apellidos</span>
         <el-form-item prop="apellido">
           <el-input v-model="data.apellido" clearable :disabled="blockField">
           </el-input>
         </el-form-item>
       </v-flex>
-      <!--       <v-flex xs12 md6 v-if="isMain">
+      <v-flex xs12 md6 px-2>
+        <span class="body-1">Teléfono</span>
+        <el-form-item prop="phone">
+          <el-input v-model="data.phone" clearable :disabled="blockField">
+          </el-input>
+        </el-form-item>
+      </v-flex>      
+      <!--       <v-flex xs12 md6 px-2 v-if="isMain">
         <v-flex xs12><span class="body-1">Email</span></v-flex>
         <el-form-item prop="email">
           <el-input v-model="data.email" clearable>
           </el-input>
         </el-form-item>
       </v-flex> -->
-      <v-flex xs12 md6>
+      <v-flex xs12 md6 px-2 v-if="isPassanger">
         <span class="body-1">Tipo pasajero</span>
         <el-form-item prop="tipo_pasajero">
           <el-select v-model="data.tipo_pasajero" :disabled="blockField" placeholder="" style="width:100%; margin-top:2px">
@@ -80,7 +87,7 @@
           <v-icon small color="git">person</v-icon> Pasajero Principal
         </span>
       </v-flex>
-      <v-flex xs12 md6>
+      <v-flex xs12 md6 px-2>
         <span class="body-1">Tipo identificación</span>
         <el-form-item prop="tipo_identificacion">
           <el-select v-model="data.tipo_identificacion" placeholder="" style="width:100%; margin-top:2px">
@@ -89,28 +96,28 @@
           </el-select>
         </el-form-item>
       </v-flex>
-      <v-flex xs12 md6>
-        <v-flex xs12><span class="body-1">Número identificación</span></v-flex>
+      <v-flex xs12 md6 px-2>
+       <span class="body-1">Número identificación</span>
         <el-form-item prop="identifiacion">
           <el-input v-model="data.identifiacion" @blur="tryTogetPassanger" clearable @keyup.enter.native="tryTogetPassanger">
           </el-input>
         </el-form-item>
       </v-flex>
-      <v-flex xs12 md6>
+      <v-flex xs12 md6 px-2>
         <span class="body-1">Nombres</span>
         <el-form-item prop="nombre">
           <el-input v-model="data.nombre" clearable>
           </el-input>
         </el-form-item>
       </v-flex>
-      <v-flex xs12 md6>
+      <v-flex xs12 md6 px-2>
         <span class="body-1">Apellidos</span>
         <el-form-item prop="apellido">
           <el-input v-model="data.apellido" clearable>
           </el-input>
         </el-form-item>
       </v-flex>
-      <v-flex xs12 md6>
+      <v-flex xs12 md6 px-2>
         <span class="body-1">Tipo pasajero</span>
         <el-form-item prop="tipo_pasajero">
           <el-select v-model="data.tipo_pasajero" placeholder="" style="width:100%; margin-top:2px">
@@ -130,7 +137,8 @@ export default {
   props: {
     // isOcupado: {default: false, type: Boolean},
     isMain: { default: false, type: Boolean },
-    data: { type: Object }
+    data: { type: Object },
+    isPassanger: { default: true, type: Boolean },
   },
   data() {
     var validateCi = (rule, value, callback) => {
@@ -206,23 +214,23 @@ export default {
         }
       ],
       types_passenger: [{
-        value: 'adult',
-        label: 'Adulto'
-      }, {
-        value: 'child',
-        label: 'Niño'
-      }, {
-        value: 'senior',
-        label: 'Tercera edad'
-      }, 
-      {
-        value: 'special',
-        label: 'Discapacitado'
-      },
-      {
-        value: 'student',
-        label: 'Estudiante'
-      }      
+          value: 'adult',
+          label: 'Adulto'
+        }, {
+          value: 'child',
+          label: 'Niño'
+        }, {
+          value: 'senior',
+          label: 'Tercera edad'
+        },
+        {
+          value: 'special',
+          label: 'Discapacitado'
+        },
+        {
+          value: 'student',
+          label: 'Estudiante'
+        }
       ],
       value: '',
       countries: [],
@@ -263,9 +271,7 @@ export default {
 
   },
   methods: {
-
     vCed(v) {
-
       let cedula = v;
       if (cedula.length == 10 && cedula != '2222222222') {
 
@@ -336,63 +342,22 @@ export default {
         return false;
       }
     },
+    validatePerson() {
+      let vm = this;
+      return new Promise(function(resolve, reject) {
+        vm.$refs.ruleForm.validate((valid) => {
+          if (valid) {
+            vm.isComponentValid = true;
+            resolve(true);
+          } else {
+            vm.isComponentValid = false;
+            reject(false);
+          }
+        });
 
-    // isCiValid(v) {
-    //   var cad = v;
-    //   var total = 0;
-    //   var longitud = cad.length;
-    //   var longcheck = longitud - 1;
+      });
 
-    //   if (cad !== "" && longitud === 10 || this.validStranger(v)) {
-    //     for (let i = 0; i < longcheck; i++) {
-    //       if (i % 2 === 0) {
-    //         var aux = cad.charAt(i) * 2;
-    //         if (aux > 9) aux -= 9;
-    //         total += aux;
-    //       } else {
-    //         total += parseInt(cad.charAt(i)); // parseInt o concatenará en lugar de sumar
-    //       }
-    //     }
-
-    //     total = total % 10 ? 10 - total % 10 : 0;
-
-    //     if (cad.charAt(longitud - 1) == total) {
-    //       return true;
-    //     } else {
-    //       return false;
-    //     }
-    //   } else {
-    //     return false;
-    //   }
-
-
-    // },
-    // isCiValid(v){
-    //   if (!v)
-    //     return false
-    //   else {
-    //     var cad = v;
-    //     var total = 0;
-    //     var longitud = cad.length;
-    //     var longcheck = longitud - 1;
-    //     var i = 0;
-    //     for (i = 0; i < longcheck; i++) {
-    //       if (i % 2 === 0) {
-    //         var aux = cad.charAt(i) * 2;
-    //         if (aux > 9) aux -= 9;
-    //         total += aux;
-    //       } else {
-    //         total += parseInt(cad.charAt(i)); // parseInt o concatenará en lugar de sumar
-    //       }
-    //     }
-    //     total = total % 10 ? 10 - total % 10 : 0;
-    //     if (cad.charAt(longitud - 1) == total) {
-    //       return true
-    //     } else {
-    //       return false
-    //     }
-    //   }
-    // },
+    },
     submitForm() {
       this.$refs.ruleForm.validate((valid) => {
         if (valid) {

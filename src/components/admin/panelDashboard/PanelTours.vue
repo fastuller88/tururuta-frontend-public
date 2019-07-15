@@ -79,13 +79,27 @@
                 <div>
                   <v-icon :color="utilisation(tour)" small>event_seat</v-icon>
                   <span :class="utilisation(tour)">{{tour.amount_seats_booking}}/{{tour.amount_seats_unity}}</span>
+                  <v-icon class="ml-2" size="13">fas fa-box</v-icon>
+                  <router-link :to="linkShipment(tour)" class="link-blue">
+                    <span class="caption">Agregar encomienda</span>
+                  </router-link>                  
                 </div>
                 <div>
                   <v-icon small>people</v-icon>
-                  <router-link :to="'admin/tickets?tour='+tour.idTour" class="link">
+                  <router-link :to="'admin/tickets?tour='+tour.idTour" class="link-blue">
                     <span class="caption">Lista de pasajeros y liquidación</span>
                   </router-link>
                 </div>
+                <div>
+
+                </div>   
+                <div>
+                  <v-icon small>list</v-icon>
+                  <!-- <router-link :to="linkShipment(tour)" class="link-blue"> -->
+                  <router-link :to="'admin/shipments?tour='+tour.idTour" class="link-blue">
+                    <span class="caption">Lista de encomiendas y liquidación</span>
+                  </router-link>
+                </div>                              
               </v-flex>
               <v-flex xs4 pl-4>
                 <v-card color="white" elevation="0">
@@ -280,8 +294,13 @@ export default {
       return val.substring(0, 5)
     },
     setDeparture() {
-      const office = localStorage.getItem('office') == 'undefined' ? '' : localStorage.getItem('office');
+      let office = localStorage.getItem('office') == 'undefined' ? '' : localStorage.getItem('office');
+      office = JSON.parse(office);
+      office = office.county;
       this.searchInputDeparture = office;
+    },
+    linkShipment(tour){
+      return 'admin/shipment/' + tour.idTour + '/' + tour.id;
     },
     link: function(tour) {
       return 'admin/booking/tour/' + tour.idTour + '/track/' + tour.id

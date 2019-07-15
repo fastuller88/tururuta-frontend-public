@@ -74,19 +74,19 @@
                           <v-checkbox disabled @change="handleActiveChanel(type)" :readonly="type.name == 'default'" v-model="type.active"></v-checkbox>
                         </v-flex>
                         <v-flex md2>
-                          <v-text-field v-if="type.active" readonly single-line label="Precio" v-model="type.types.adult" disabled outline></v-text-field>
+                          <v-text-field v-if="type.active" readonly single-line label="Precio" v-model="type.types.adult.value" disabled outline></v-text-field>
                         </v-flex>
                         <v-flex md2>
-                          <v-text-field single-line v-if="type.active" disabled label="Precio" v-model="type.types.child" outline></v-text-field>
+                          <v-text-field single-line v-if="type.active" disabled label="Precio" v-model="type.types.child.value" outline></v-text-field>
                         </v-flex>
                         <v-flex md2>
-                          <v-text-field single-line v-if="type.active" disabled label="Precio" v-model="type.types.senior" outline></v-text-field>
+                          <v-text-field single-line v-if="type.active" disabled label="Precio" v-model="type.types.senior.value" outline></v-text-field>
                         </v-flex>
                         <v-flex md2>
-                          <v-text-field v-if="type.active" single-line disabled label="Precio" v-model="type.types.special" outline></v-text-field>
+                          <v-text-field v-if="type.active" single-line disabled label="Precio" v-model="type.types.special.value" outline></v-text-field>
                         </v-flex>
                         <v-flex md2>
-                          <v-text-field v-if="type.active" single-line disabled label="Precio" v-model="type.types.student" outline></v-text-field>
+                          <v-text-field v-if="type.active" single-line disabled label="Precio" v-model="type.types.student.value" outline></v-text-field>
                         </v-flex>                        
                       </v-layout>
                     </v-flex>

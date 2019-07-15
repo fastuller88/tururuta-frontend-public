@@ -228,7 +228,7 @@ export default {
   },
   methods: {
     getDepartureDate(date) {
-      return moment(date, "YYYY-MM-DD").format("dddd d MMM YYYY");
+      return moment(date, "YYYY-MM-DD").format("dddd D MMM YYYY");
     },
     hanlderTicketSelected(val) {
       console.log(val);

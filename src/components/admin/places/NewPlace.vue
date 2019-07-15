@@ -4,7 +4,16 @@
     <div class="container-xl">
       <v-container grid-list-md>
         <v-layout row wrap justify-left align-center>
-          <v-flex xs12>
+          <v-flex xs12 v-if="isShop">
+            <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
+              Administración ·
+            </router-link>
+            <router-link :to="COMPANY_DOMAIN+'/admin/places?type=shops'" class="headline link">
+              Oficinas ·
+            </router-link>
+            <span class="headline">Nueva Oficina</span><br />
+          </v-flex>
+          <v-flex xs12 v-else>
             <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
               Administración ·
             </router-link>
@@ -12,7 +21,6 @@
               Lugares ·
             </router-link>
             <span class="headline">Nuevo Lugar</span><br />
-            <!--               <span class="gris--text subheading">Listado de vehículos de tu empresa</span><br /> -->
           </v-flex>
           <v-flex xs12 mb-3>
             <v-divider></v-divider>
@@ -39,42 +47,66 @@
                   <v-flex xs12>
                     <span class="title">Dirección</span><br />
                     <span class="title grey--text">{{ place.value }}</span><br />
-                    <!-- 				          <v-text-field
-						          	readonly
-						          	height="10px"
-						          	outline
-						          	label="Dirección"
-						          	v-model="place.name"
-						          ></v-text-field>	 -->
+                    <!--                  <v-text-field
+                        readonly
+                        height="10px"
+                        outline
+                        label="Dirección"
+                        v-model="place.name"
+                      ></v-text-field>   -->
                   </v-flex>
                   <v-flex xs12>
                     <v-text-field outline label="Ciudad o poblado" placeholder="Ej. Quito" v-model="place.county" :rules="[rules.required, rules.max40]"></v-text-field>
                   </v-flex>
-                  <v-flex xs6>
+                  <v-flex xs6 v-if="!isShop">
                     <v-select :items="itemsTipoParadas" item-value="value" item-text="name" v-model="place.type" label="Tipo" outline :rules="[rules.required]"></v-select>
                   </v-flex>
-                  <v-flex xs6>
+                  <v-flex xs6 v-if="!isShop">
                     <v-text-field outline label="Nombre del terminal u oficina de la parada" placeholder="Ej. Quitumbe" v-model="place.nameStation" :rules="[rules.required, rules.max40]"></v-text-field>
-                  </v-flex>  
+                  </v-flex>
+                  <v-flex xs12 v-else>
+                    <v-text-field outline label="Nombre de la oficina" placeholder="Ej. Principal cuenca" v-model="place.nameStation" :rules="[rules.required, rules.max40]"></v-text-field>
+                  </v-flex>
                   <v-flex xs12>
                     <!-- <small class="gris--text">Dirección de la oficina </small> -->
                     <v-text-field outline label="Dirección" placeholder="Ej. Av. 12 de Abril" v-model="place.address" :rules="[rules.required, rules.max120]"></v-text-field>
-                  </v-flex>                                
-                  <v-flex xs12>
+                  </v-flex>
+                  <v-flex xs12 v-if="!isShop">
                     <small class="gris--text">Describe extactamente de donde parten tus transportes. Se tan epecífico como puedas, sin olvidar andenes o referencias que puedan facilitar la ubicación, así tus clientes sabrán en donde tienen que econtrar los transportes de tu empresa.</small>
                     <v-text-field outline label="Detalles" placeholder="Ej. Directamente en el terminal, andenes del 10 al 15" v-model="place.description" :rules="[rules.required, rules.max120]"></v-text-field>
                   </v-flex>
-                  <v-flex xs12>
-                    <el-alert title="Revisa que lo campos sean correctos"  type="info" :closable="false">
-                    	<br />
-                    	<p>
-                        <strong>Ciudad: </strong> {{place.county}}<br/>
-                    		<strong>Dirección: </strong> {{place.address}}<br/>
-                    		<strong>Parte de: </strong>  {{place.type}} {{place.nameStation}}<br/>
-                    		<strong>Detalles: </strong> {{place.description}}<br/>
-                    	</p>
+                  <v-flex xs12 v-if="isShop && useAccounting">
+                    <small class="gris--text">Asocia una oficina a un local de tu contabilidad.</small>
+                    <v-autocomplete single-line outline :items="listShopAccounting" return-object v-model="place.accounting" item-text="description" item-value="id" label="Local contabilidad" :rules="[rules.listRequiredShops]">
+                      <template slot="no-data">
+                        <v-list-tile>
+                          <v-list-tile-title>
+                            Sin resultados
+                          </v-list-tile-title>
+                        </v-list-tile>
+                      </template>
+                      <template slot="item" slot-scope="{ item, tile }">
+                        <v-list-tile-avatar color="indigo" class="headline font-weight-light white--text">
+                          {{ item.description ? item.description.charAt(0) : "" }}
+                        </v-list-tile-avatar>
+                        <v-list-tile-content>
+                          <v-list-tile-title v-text="item.description"></v-list-tile-title>
+                          <v-list-tile-sub-title class="caption" v-text="item.address"></v-list-tile-sub-title>
+                        </v-list-tile-content>
+                      </template>
+                    </v-autocomplete>
+                  </v-flex>
+                  <v-flex xs12 v-if="!isShop">
+                    <el-alert title="Revisa que lo campos sean correctos" type="info" :closable="false">
+                      <br />
+                      <p>
+                        <strong>Ciudad: </strong> {{place.county}}<br />
+                        <strong>Dirección: </strong> {{place.address}}<br />
+                        <strong>Parte de: </strong> {{place.type}} {{place.nameStation}}<br />
+                        <strong>Detalles: </strong> {{place.description}}<br />
+                      </p>
                     </el-alert>
-                  </v-flex>                    
+                  </v-flex>
                 </v-layout>
                 <v-alert :value="alert" type="error" transition="scale-transition">
                   Complete todos los campos y seleccione un lugar en el mapa
@@ -131,6 +163,7 @@ export default {
   data() {
     return {
       isTour: false,
+      useAccounting: false,
       COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
       placesList: [],
       alert: false,
@@ -141,6 +174,10 @@ export default {
       },
       isEdit: false,
       errorTimeZone: false,
+      listShopAccounting: [
+        { id: "01", code: "010101001", description: "Sin contabilidad", type: "" }
+      ],
+      isShop: false,
       place: {
         city: '',
         nameStation: '',
@@ -153,7 +190,8 @@ export default {
         name: '',
         latlng: '',
         description: '',
-        value: ''
+        value: '',
+        accounting: {code: "", description: "", address: "" }
       },
       form: {
         label: null,
@@ -181,7 +219,12 @@ export default {
       rules: {
         required: value => !!value || "Requerido",
         max40: v => (v ? v.length <= 40 || "Máximo 40 caracteres" : true),
-        max120: v => (v ? v.length <= 120 || "Máximo 120 caracteres" : true)
+        max120: v => (v ? v.length <= 120 || "Máximo 120 caracteres" : true),
+        listRequired: value => {
+          value ? value.id || "Requerido" : true;
+        },
+        listRequiredShops: value => !!value || "Requerido"
+                
       }
     };
   },
@@ -198,16 +241,12 @@ export default {
       .setView([0, 0], 1);
     this.mboxMapNewPlace.on("click", e => this.changeMarker(e));
 
-    if (this.data !== null) {
-      //console.log(this.data);
-
-      //console.log(this.place);
-      //this.obtenerDireccion(this.data.latlng);
-      //this.handleChangePlace(this.data)
-    }
+    this.configPlacesFromAccounting();
   },
   created() {
     this.isTour = this.$route.query.tour == 'true';
+    this.isShop = this.$route.query.type == 'shops' || false;
+    this.useAccounting = localStorage.getItem('accounting') == 'true' ? true : false;
     //console.log(this.isTour)
     L.mapbox.accessToken = MBOX_ACC_TOKEN;
     if (this.$route.query.place) {
@@ -288,7 +327,13 @@ export default {
         .then(res => {
           this.showInfo();
           this.isLoadigTimeZone = false;
-          this.$router.push(this.COMPANY_DOMAIN + '/admin/places');
+          if (this.isShop)
+            this.$router.push(this.COMPANY_DOMAIN + '/admin/places?type=shops');
+          else
+            this.$router.push(this.COMPANY_DOMAIN + '/admin/places');
+
+
+
           //console.log(res.data.data);
 
         })
@@ -308,7 +353,10 @@ export default {
           this.isLoadigTimeZone = false;
           this.showInfo();
           if (!this.isTour)
-            this.$router.push(this.COMPANY_DOMAIN + '/admin/places');
+            if (this.isShop)
+              this.$router.push(this.COMPANY_DOMAIN + '/admin/places?type=shops');
+            else
+              this.$router.push(this.COMPANY_DOMAIN + '/admin/places');
           else
             this.$router.push(this.COMPANY_DOMAIN + '/dashboard');
         })
@@ -321,6 +369,7 @@ export default {
       //console.log(this.place)
       //let prefix = this.place.street == '' :
       //console.log(this.place)
+      this.place.type = this.isShop ? 'shop' : this.place.type;
       if (this.$refs.formPlaces.validate() && this.place.latlng) {
         this.isLoadigTimeZone = true;
         let name = this.place.nameStation;
@@ -339,7 +388,7 @@ export default {
         //   .replace("estacion", "")
         //   .replace("estación", "")
         //   .replace("Estación", "");
-        let typeRename = this.place.type == 'Estacion' ? 'Estación' : this.place.type;
+        let typeRename = this.place.type == 'Estacion' ? 'Estación' : this.place.type == 'shop' ? '' : this.place.type;
         this.place.nameStation = name.trim();
         this.place.name = typeRename + " " + name.trim();
         //console.log(this.place.name)
@@ -376,6 +425,56 @@ export default {
           this.alert = true;
         }
       }
+    },
+    async configPlacesFromAccounting() {
+      let conf = await this.getConfiguration(localStorage.getItem('companyId'));
+      this.listShopAccounting = await this.loadPlacesFromAccountig(conf, "shops");
+    },
+    getConfiguration(companyId) {
+      return new Promise(function(resolve, reject) {
+        HTTP.get('admin/company/' + companyId)
+          .then(response => {
+            let company = response.data.company
+            resolve(company);
+          }).catch(e => {
+            console.log(e)
+            reject(e)
+          });
+      });
+    },
+    loadPlacesFromAccountig(data, type) {
+      return new Promise(function(resolve, reject) {
+        let direction = _.filter(data.accounting.method.backward, backward => {
+          return backward.name == type
+        })
+        if (direction.length > 0) {
+          direction = direction[0]
+          let query = direction.url
+          let request = unirest.get(query)
+            .end(function(res) {
+              if (res.status == 200) {
+                let result = res.body;
+                let data = result[direction.results.data];
+                let dataResult = _.map(data, d => {
+                  console.log(d)
+                  let parse = {
+                    code: d.idlocal,
+                    description: d.nombre,
+                    address: d.direccion
+                  }
+                  return parse;
+                })
+                resolve(dataResult)
+              } else {
+                resolve([])
+              }
+
+            });
+        } else {
+          resolve([]);
+        }
+      });
+
     },
     handleChangePlace(val) {
       //console.log(val)
@@ -451,19 +550,19 @@ export default {
           //console.log(this.isEdit);
 
           // let datos = {
-          // 	city: direccion.address.city,
-          // 	administrative: direccion.address.state,
-          // 	country: direccion.address.country,
-          // 	county: direccion.address.county,
-          // 	postcode: direccion.address.postcode,
-          // 	street: direccion.address.road,
-          // 	name: this.totalName,
-          // 	value: "",
-          // 	label: "",
-          // 	type: "",
-          // 	nameStation: "",
-          // 	latlng: latlng,
-          // 	description: ""
+          //  city: direccion.address.city,
+          //  administrative: direccion.address.state,
+          //  country: direccion.address.country,
+          //  county: direccion.address.county,
+          //  postcode: direccion.address.postcode,
+          //  street: direccion.address.road,
+          //  name: this.totalName,
+          //  value: "",
+          //  label: "",
+          //  type: "",
+          //  nameStation: "",
+          //  latlng: latlng,
+          //  description: ""
           // };
 
           let oriPlace = this.place;
@@ -476,7 +575,7 @@ export default {
           else if (_.has(address, "county")) nom = address.county
 
 
-            console.log(direccion)
+          console.log(direccion)
 
           this.place.city = nom;
           this.place.address = "";
@@ -489,6 +588,7 @@ export default {
           this.place.latlng = latlng;
           this.place.description = oriPlace.description;
           this.place.value = "";
+          this.place.accounting = oriPlace.accounting | { id: "", code: "", description: "", type: "" };
           //this.place.type = "";
           //this.place = datos;
 

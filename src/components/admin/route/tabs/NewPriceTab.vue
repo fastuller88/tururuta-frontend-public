@@ -28,7 +28,7 @@
             </v-tooltip> -->
             </v-flex>
             <v-flex xs12 mt-3>
-              <v-card flat class="card-resultado px-4 py-3">
+              <v-card flat class="card-resultado px-4 py-3" :key="keyAll">
                 <v-layout row wrap>
                   <v-flex xs12 md12 text-xs-left mt-1 px-3>
                     <span class="highlighted subheading">Nombre del grupo de precios</span>
@@ -127,50 +127,64 @@
                                     type.description
                                     }}</span>
                                 </v-flex>
-                                <v-flex md1 t text-xs-rigth d-inline-flex my-auto class="align-center justify-center">
+                                <v-flex md1 text-xs-rigth d-inline-flex my-auto class="align-center justify-center">
                                   <v-checkbox color="greencompletion" :readonly="type.name == 'default'" v-model="type.active"></v-checkbox>
                                 </v-flex>
                                 <v-flex md2>
-                                  <v-text-field v-if="type.active" :ref="'txt' + index + indexm" :id="'txt' + index + indexm" single-line label="Precio" v-money="money" v-model.lazy="type.types.adult" :disabled="!type.active" :rules="[
+                                  <small class="error--text" v-if="type.active && useAccounting && !type.types.adult.accounting.description">No asociado</small>
+                                  <small v-if="type.active && useAccounting && type.types.adult.accounting.description" class="greengit--text">Asociado</small>
+                                  <v-text-field v-if="type.active" :readonly="useAccounting" @click="openDialogArticles(index, indexm, 'adult')" :ref="'txt' + index + indexm" :id="'txt' + index + indexm" single-line label="Precio" v-money="money" v-model="type.types.adult.value" :disabled="!type.active" :rules="[
                                     rules.required,
                                     rules.cantidad(
-                                      type.types.adult,
+                                      type.types.adult.value,
                                       type.active
                                     )
                                   ]" outline></v-text-field>
                                 </v-flex>
                                 <v-flex md2>
-                                  <v-text-field single-line v-if="type.active" v-money="money" :disabled="!type.active" label="Precio" v-model.lazy="type.types.child" :rules="[
+
+                                  <small class="error--text" v-if="type.active && useAccounting && !type.types.child.accounting.description">Sin referencia</small>
+                                  <small v-if="type.active && useAccounting && type.types.child.accounting.description" class="greengit--text">Referenciado</small>                                  
+                                  <v-text-field v-if="type.active" :readonly="useAccounting" @click="openDialogArticles(index, indexm, 'child')" :ref="'txt' + index + indexm" :id="'txt' + index + indexm" single-line label="Precio" v-money="money" v-model.lazy="type.types.child.value" :disabled="!type.active" :rules="[
                                     rules.required,
                                     rules.cantidad(
-                                      type.types.child,
+                                      type.types.child.value,
                                       type.active
                                     )
                                   ]" outline></v-text-field>
                                 </v-flex>
                                 <v-flex md2>
-                                  <v-text-field single-line v-if="type.active" v-money="money" :disabled="!type.active" label="Precio" v-model.lazy="type.types.senior" :rules="[
+
+                                  <small class="error--text" v-if="type.active && useAccounting && !type.types.senior.accounting.description">Sin referencia</small>
+                                  <small v-if="type.active && useAccounting && type.types.senior.accounting.description" class="greengit--text">Referenciado</small>                                  
+                                  <v-text-field v-if="type.active" :readonly="useAccounting" @click="openDialogArticles(index, indexm, 'senior')" :ref="'txt' + index + indexm" :id="'txt' + index + indexm" single-line label="Precio" v-money="money" v-model.lazy="type.types.senior.value" :disabled="!type.active" :rules="[
                                     rules.required,
                                     rules.cantidad(
-                                      type.types.senior,
+                                      type.types.senior.value,
                                       type.active
                                     )
                                   ]" outline></v-text-field>
                                 </v-flex>
                                 <v-flex md2>
-                                  <v-text-field v-if="type.active" single-line :disabled="!type.active" v-money="money" label="Precio" v-model.lazy="type.types.special" :rules="[
+
+                                  <small class="error--text" v-if="type.active && useAccounting && !type.types.special.accounting.description">Sin referencia</small>
+                                  <small v-if="type.active && useAccounting && type.types.special.accounting.description" class="greengit--text">Referenciado</small>                                  
+                                  <v-text-field v-if="type.active" :readonly="useAccounting" @click="openDialogArticles(index, indexm, 'special')" :ref="'txt' + index + indexm" :id="'txt' + index + indexm" single-line label="Precio" v-money="money" v-model.lazy="type.types.special.value" :disabled="!type.active" :rules="[
                                     rules.required,
                                     rules.cantidad(
-                                      type.types.special,
+                                      type.types.special.value,
                                       type.active
                                     )
                                   ]" outline></v-text-field>
                                 </v-flex>
                                 <v-flex md2>
-                                  <v-text-field v-if="type.active" single-line :disabled="!type.active" v-money="money" label="Precio" v-model.lazy="type.types.student" :rules="[
+
+                                  <small class="error--text" v-if="type.active && useAccounting && !type.types.student.accounting.description">Sin referencia</small>
+                                  <small v-if="type.active && useAccounting && type.types.student.accounting.description" class="greengit--text">Referenciado</small>                                  
+                                  <v-text-field v-if="type.active" :readonly="useAccounting" @click="openDialogArticles(index, indexm, 'student')" :ref="'txt' + index + indexm" :id="'txt' + index + indexm" single-line label="Precio" v-money="money" v-model.lazy="type.types.student.value" :disabled="!type.active" :rules="[
                                     rules.required,
                                     rules.cantidad(
-                                      type.types.student,
+                                      type.types.student.value,
                                       type.active
                                     )
                                   ]" outline></v-text-field>
@@ -210,6 +224,71 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+    <v-dialog v-model="showArticles" max-width="500px">
+      <v-card class="radius">
+        <v-card-title v-if="indexS!=null" :key="keyTitle">
+          <v-layout row align-center justify-center wrap>
+            <v-flex xs3>
+              <span class="subheading">{{
+                routeSelected.tracks[indexS].lugar_origen.county
+                }}</span><br />
+            </v-flex>
+            <v-flex xs1>
+              <v-icon color="primary">keyboard_arrow_right</v-icon>
+            </v-flex>
+            <v-flex xs3 ml-4>
+              <span class="subheading">{{
+                routeSelected.tracks[indexS].lugar_destino.county
+                }}</span><br />
+            </v-flex>
+            <v-flex xs12 mt-2>
+              <span class="subheading">{{listTrackPrices[indexS].types[indexmS].description}}</span><br />
+              <span class="subheading font-weight-bold">{{typesTranslate[typeS]}}</span>
+            </v-flex>
+          </v-layout>
+        </v-card-title>
+        <v-card-text>
+          <v-form v-model="validAccounting" ref="formAccountig" lazy-validation>
+            <v-layout row wrap>
+              <v-flex xs12>
+                <small class="gris--text">Precio de venta</small>
+                <v-text-field single-line :key="keyPriceSelect" label="Precio" v-money.lazy="money" v-model.lazy="priceSelected" :rules="[rules.cantidad2]" outline></v-text-field>
+              </v-flex>
+              <v-flex xs12>
+                <small class="gris--text">Artículo contable de referencia</small>
+                <v-autocomplete :filter="customFilter" outline :items="listArticles" :key="keyArticleSelect" return-object v-model="selectedArticle" item-text="description" item-value="code" label="Artículo" :rules="[rules.listRequiredArticles]">
+                  <template slot="no-data">
+                    <v-list-tile>
+                      <v-list-tile-title>
+                        Sin resultados
+                      </v-list-tile-title>
+                    </v-list-tile>
+                  </template>
+                  <template slot="item" slot-scope="{ item, tile }">
+                    <v-list-tile-avatar color="indigo" class="headline font-weight-light white--text">
+                      {{ item ? item.description.charAt(0) : "" }}
+                    </v-list-tile-avatar>
+                    <v-list-tile-content>
+                      <v-list-tile-title v-text="item.value"></v-list-tile-title>
+                      <v-list-tile-sub-title v-text="item.description"></v-list-tile-sub-title>
+                    </v-list-tile-content>
+                    <v-list-tile-action>
+                      <v-icon>mdi-coin</v-icon>
+                    </v-list-tile-action>
+                  </template>
+                </v-autocomplete>
+              </v-flex>
+            </v-layout>
+          </v-form>
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn @click="showArticles = false" class="button-destruction">Cancelar</v-btn>
+          <v-btn class="button-completion" @click.native="changeAccounting">Aceptar</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+    </v-dialog>
   </div>
 </template>
 <script>
@@ -217,6 +296,7 @@ import { VMoney } from 'v-money'
 require("../../../../../static/css/style.css");
 import { _ } from "underscore";
 // import { l } from "lodash";
+var unirest = require('unirest');
 import Menu from "../../Menu";
 import MenuTabs from "./MenuTabs";
 import axios from "axios";
@@ -231,6 +311,7 @@ export default {
   directives: { money: VMoney },
   data() {
     return {
+      listArticles: [],
       price: 123.45,
       money: {
         decimal: '.',
@@ -240,15 +321,21 @@ export default {
         precision: 2,
         masked: false /* doesn't work with directive */
       },
+      search: null,
+      keyAll: 0,
+      selectedArticle: {},
       APP_NAME: APP_NAME,
       COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
       loading: false,
+      useAccounting: false,
       isEdit: false,
       dataMenu: [],
       data: [],
       route: "",
       currencyCompany: {},
       isVisbleNew: false,
+      keyTitle: 0,
+      showAll: true,
       form: {
         number: "",
         owner: "",
@@ -258,14 +345,43 @@ export default {
       },
       rules: {
         required: value => !!value || "Requerido",
+        listRequired: value => {
+          // console.log(value)
+          // return true;
+          try {
+            return value.accounting.description ? true : "Requerido";
+          } catch (err) {
+            return "Requerido"
+          }
+        },
+        listRequiredArticles: value => {
+          // console.log(value)
+          // return true;
+          try {
+            return value.description ? true : "Requerido";
+          } catch (err) {
+            return "Requerido"
+          }
+        },
         existe_codigo: v => this.existeCodigo(v) || "Ya existe este código",
         max: v => v.length <= 40 || "Máximo 40 caracteres",
+        cantidadList: (val, active) => {
+          if (active)
+            if (val > 0) return true;
+            else return "Valor cero";
+          else return true;
+        },
         cantidad: (v, active) => {
           let val = v.split(' ')[1];
           if (active)
             if (val > 0) return true;
             else return "Valor cero";
           else return true;
+        },
+        cantidad2: (v) => {
+          let val = v.split(' ')[1];
+          if (val > 0) return true;
+          else return "Valor cero";
         },
         isActivedTracks: value => {
           let tracksActived = _.find(this.listTrackPrices, track => {
@@ -280,9 +396,12 @@ export default {
       items: ["Uno", "Dos"],
       listRoutes: [],
       validPrice: false,
+      validAccounting: false,
       routeSelected: [],
       rutaSelectedCombo: "CODIGO-RUTA",
       listTrackPrices: [],
+      trackS: '',
+      priceSelected: "",
       prices: {
         _id: "",
         name: "",
@@ -290,25 +409,39 @@ export default {
         types: []
       },
       dialog: false,
+      typeSDecription: "",
       priceName: "",
+      typesTranslate: {
+        adult: "Adulto",
+        child: "Niño",
+        student: "Estudiante",
+        special: "Discapacitado",
+        senior: "Tercera edad"
+      },
       priceDefault: [],
       trayectos: [],
       trayectosOriginal: [],
       searchInput: "",
       toDelete: "",
+      showArticles: false,
       companyId: null,
       tour: "",
       isTour: false,
+      indexS: null,
+      indexmS: null,
+      typeS: null,
+      keyPriceSelect: 0,
+      keyArticleSelect: 0,
       types: [{
           name: "default",
           active: true,
           description: "Ventanilla",
           types: {
-            adult: "0.00",
-            child: "0.00",
-            senior: "0.00",
-            special: "0.00",
-            student: "0.00",
+            adult: { value: "0.00", accounting: { code: "" } },
+            child: { value: "0.00", accounting: { code: "" } },
+            senior: { value: "0.00", accounting: { code: "" } },
+            special: { value: "0.00", accounting: { code: "" } },
+            student: { value: "0.00", accounting: { code: "" } },
           }
         },
         {
@@ -316,11 +449,11 @@ export default {
           active: false,
           description: "Internet",
           types: {
-            adult: "0.00",
-            child: "0.00",
-            senior: "0.00",
-            special: "0.00",
-            student: "0.00"
+            adult: { value: "0.00", accounting: { code: "" } },
+            child: { value: "0.00", accounting: { code: "" } },
+            senior: { value: "0.00", accounting: { code: "" } },
+            special: { value: "0.00", accounting: { code: "" } },
+            student: { value: "0.00", accounting: { code: "" } },
           }
         },
         // {
@@ -339,11 +472,11 @@ export default {
           active: false,
           description: "Puntos de venta",
           types: {
-            adult: "0.00",
-            child: " 0.00",
-            senior: "0.00",
-            special: "0.00",
-            student: "0.00"
+            adult: { value: "0.00", accounting: { code: "" } },
+            child: { value: "0.00", accounting: { code: "" } },
+            senior: { value: "0.00", accounting: { code: "" } },
+            special: { value: "0.00", accounting: { code: "" } },
+            student: { value: "0.00", accounting: { code: "" } },
           }
         }
       ]
@@ -356,14 +489,59 @@ export default {
     }
   },
   watch: {
-    searchInput(val) {
-      this.trayectos = _.filter(this.trayectosOriginal, function(o) {
-        //busqueda tipo like
-        return o[0].trayecto.toLowerCase().indexOf(val.toLowerCase()) > -1;
-      });
+    search(val) {
+      // console.log(val)
+      let result = _.filter(this.listArticles,
+        function(o) {
+          return o.value.toLowerCase().indexOf(val.toLowerCase()) > -1 || String(o.accounting.description).indexOf(String(val)) > -1 || String(o.accounting.code).indexOf(String(val)) > -1
+        }
+      )
+      // this.listArticles = result;
+      return result;
+
     }
   },
   methods: {
+    changeAccounting() {
+      if (this.$refs.formAccountig.validate()) {
+        this.listTrackPrices[this.indexS].types[this.indexmS].types[this.typeS].value = this.priceSelected;
+        this.listTrackPrices[this.indexS].types[this.indexmS].types[this.typeS].accounting = this.selectedArticle;
+        this.keyAll++;
+        this.showArticles = false;
+      }
+      // this.showAll = true;
+
+    },
+    openDialogArticles(index, indexm, type, track) {
+      if (this.useAccounting) {
+        this.indexS = index;
+        this.indexmS = indexm;
+        this.typeS = type;
+        this.trackS = track;
+        // this.priceSelected = "";     
+        this.priceSelected = this.listTrackPrices[index].types[indexm].types[type].value;
+        this.selectedArticle = this.listTrackPrices[index].types[indexm].types[type].accounting;
+        console.log(this.selectedArticle)
+        this.showArticles = true;
+        this.keyPriceSelect++;
+        this.keyArticleSelect++;
+        this.keyTitle++;
+      }
+    },
+    customFilter(item, queryText, itemText) {
+      try {
+        const textOne = item.value.toLowerCase()
+        const textTwo = item.code.toLowerCase();
+        const textThree = item.description.toLowerCase();
+        const searchText = queryText.toLowerCase()
+        return textOne.indexOf(searchText) > -1 ||
+          textTwo.indexOf(searchText) > -1 || textThree.indexOf(searchText) > -1
+
+      } catch (err) {
+        return false;
+      }
+
+    },
     showInfo(tour) {
       this.$notify({
         title: "Exitoso",
@@ -379,11 +557,11 @@ export default {
     },
     handleActiveChanel(type) {
       //console.log(type)
-      type.types.adult = "0.00";
-      type.types.child = "0.00";
-      type.types.senir = "0.00";
-      type.types.special = "0.00";
-      type.types.student = "0.00";
+      type.types.adult.value = "0.00";
+      type.types.child.value = "0.00";
+      type.types.senir.value = "0.00";
+      type.types.special.value = "0.00";
+      type.types.student.value = "0.00";
     },
     /*Ya no se usa*/
     formatDollars(price) {
@@ -458,14 +636,17 @@ export default {
         _.each(this.listTrackPrices, (prices, idxpri) => {
           _.each(prices.types, (tp, idxp) => {
             _.each(tp.types, (t, idxt) => {
-              let price = t;
+              let price = t.value;
+              console.log(price)
+              //split para quitar el currency
               price = price.split(" ");
               if (price.length > 1) {
+                //asigno la segunda parte de la division
                 price = price[price.length - 1]
               } else {
-                price = t;
+                price = t.value;
               }
-              cloneListTrackPrices[idxpri].types[idxp].types[idxt] = price;
+              cloneListTrackPrices[idxpri].types[idxp].types[idxt].value = price;
             })
           })
         })
@@ -512,14 +693,14 @@ export default {
         _.each(this.listTrackPrices, (prices, idxpri) => {
           _.each(prices.types, (tp, idxp) => {
             _.each(tp.types, (t, idxt) => {
-              let price = t;
+              let price = t.value;
               price = price.split(" ");
               if (price.length > 1) {
                 price = price[price.length - 1]
               } else {
-                price = t;
+                price = t.value;
               }
-              cloneListTrackPrices[idxpri].types[idxp].types[idxt] = price;
+              cloneListTrackPrices[idxpri].types[idxp].types[idxt].value = price;
             })
           })
         })
@@ -570,6 +751,22 @@ export default {
       return ["a", "b"];
     },
     handleSelect(item) {},
+    comparePrices(code, value) {
+      console.log("dentro" + this.listArticles.length)
+      let art = _.filter(this.listArticles, art => {
+        return art.accounting.code == code;
+      });
+
+      if (art.length > 0) {
+        art = art[0];
+        console.log("comparando " + String(art.value) == String(value))
+        return String(art.value) == String(value);
+      } else {
+        return false;
+      }
+
+
+    },
     loadPrices() {
       let litP = []
       _.each(this.routeSelected.tracks, (track, idx) => {
@@ -588,6 +785,15 @@ export default {
           _.each(tp.types, (tpy, idxpy) => {
             let val = this.listTrackPrices[idxpri].types[idxp].types[idxpy];
             val = val == undefined ? '0.00' : val;
+            // if (this.useAccounting && this.listTrackPrices[idxpri].types[idxp].types[idxpy].accounting.description) {
+            //   const accountingCode = this.listTrackPrices[idxpri].types[idxp].types[idxpy].accounting.code;
+            //   let resultCompare = this.comparePrices(accountingCode, val.value);
+            //   console.log(val)
+            //   console.log(resultCompare)
+            //   if (!resultCompare) {
+            //     val.accounting = { code: "" }
+            //   }
+            // }
             listTrackPricesCopy[idxpri].types[idxp].types[idxpy] = val;
           })
         })
@@ -640,6 +846,44 @@ export default {
       //this.handleChangeRoute();
       //this.loadData();
     },
+    loadPricesFromAccounting(data) {
+      return new Promise(function(resolve, reject) {
+        let directionArticles = _.filter(data.accounting.method.backward, backward => {
+          return backward.name == "articles"
+        })
+        directionArticles = directionArticles[0]
+        let query = directionArticles.url
+        let request = unirest.get(query)
+          .end(function(res) {
+            if (res.status == 200) {
+              let result = res.body;
+              let data = result[directionArticles.results.data];
+              data = _.filter(data, art=>{
+                return art.tipo == 'Pasaje'
+              }); 
+              let articulos = _.map(data, art => {
+                // console.log(art)
+                let parse = {
+                  // value: String(art.precioVenta),
+                  // accounting: { code: art.codigo, description: art.nombre, value: String(art.precioVenta) }
+                  code: art.idarticulo,
+                  description: art.nombre,
+                  value: String(art.precioVenta)
+                }
+                return parse;
+              })
+              resolve(articulos)
+            } else {
+
+              resolve([])
+            }
+
+          });
+      });
+
+      // this.listArticles = [{ value: "3000.00", accounting: { code: "010020304020", description: "Boleto CUE-GUA Normal", value: "10.00" } }]
+
+    },
     loadData() {
       //console.log(this.routeSelected);
     },
@@ -649,10 +893,20 @@ export default {
         .then(response => {
           let result = response.data;
           this.data = result.data[0];
+          if (this.useAccounting) {
+            this.loadPricesFromAccounting(this.data).then(articles => {
+              this.listArticles = articles;
+              this.handleChangeRoute();
+            });
+          }
+          console.log(this.data)
           this.currencyCompany = this.data.currency;
           this.prices = this.currencyCompany;
           this.money.prefix = this.currencyCompany.symbol + " ";
-          this.handleChangeRoute();
+          if (!this.useAccounting) {
+            this.handleChangeRoute();
+          }
+
           this.$Progress.finish();
           //console.log(this.data);
         })
@@ -668,6 +922,7 @@ export default {
     this.isTour = this.$route.query.tour == 'true';
     this.route = this.$route.params.route;
     this.companyId = localStorage.getItem("companyId");
+    this.useAccounting = localStorage.getItem('accounting') == 'true' ? true : false;
     this.cargarCompany();
     this.idPrice = this.$route.query.price;
     if (this.idPrice)
@@ -682,6 +937,10 @@ export default {
 <style scoped>
 .v-input input {
   text-align: right ! important;
+}
+
+.radius {
+  border-radius: 12px ! important;
 }
 
 </style>

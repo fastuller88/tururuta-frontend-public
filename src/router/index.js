@@ -180,6 +180,10 @@ const routerOptions = [
 		component: 'admin/settings/PayoutSettings'
 	},
 	{
+		path: '/:company/admin/settings/accounting',
+		component: 'admin/settings/AccountingSettings'
+	},	
+	{
 		path: '/:company/admin/users',
 		component: 'admin/users/ListUsers'
 	},
@@ -214,6 +218,14 @@ const routerOptions = [
 		meta: 'public',
 		component: 'account/ChangePasswordGuest'
 	},
+	{
+		path: '/:company/admin/shipment/:idTour/:idTrack',
+		component: 'admin/shipment/NewShipment'
+	},
+	{
+		path: '/:company/admin/shipments',
+		component: 'admin/shipment/ListShipment'
+	},			
 	{
   	path: '*',
   	meta: 'both',

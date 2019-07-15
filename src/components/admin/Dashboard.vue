@@ -12,15 +12,29 @@
                 <v-flex xs12 mb-3>
                   <v-layout row wrap>
                     <v-flex xs12 text-xs-left>
-                      <span class="subheading font-weight-bold" >Boletería</span>
+                      <span class="subheading font-weight-bold">Boletería</span>
                     </v-flex>
                     <v-flex xs12 text-xs-left>
-                      <v-btn    class="button-primary" dark to="admin/schedule/search">
-                       Recorridos <v-icon class="ml-2">search</v-icon>
-                      </v-btn>
-                      <v-btn    class="button-secondary" dark to="admin/tickets">
-                        Boletos<v-icon class="ml-2">fas fa-ticket-alt</v-icon>
-                      </v-btn>
+                      <v-layout row wrap>
+                        <v-flex xs6 px-2>
+                          <v-btn block class="button-primary" dark to="admin/schedule/search">
+                            Recorridos <v-icon class="ml-2">search</v-icon>
+                          </v-btn>
+                        </v-flex>
+                        <v-flex xs6 px-2>
+                          
+                        </v-flex>
+                        <v-flex xs6 px-2>
+                          <v-btn block class="button-secondary" dark to="admin/tickets">
+                            Boletos<v-icon class="ml-2">fas fa-ticket-alt</v-icon>
+                          </v-btn>
+                        </v-flex>
+                        <v-flex xs6 px-2>
+                          <v-btn block class="button-secondary" dark to="admin/shipments">
+                            Encomiendas <v-icon small class="ml-2">fas fa-box</v-icon>
+                          </v-btn>
+                        </v-flex>
+                      </v-layout>
                     </v-flex>
                   </v-layout>
                 </v-flex>
@@ -33,7 +47,7 @@
                 <v-flex xs12 my-1>
                   <v-divider></v-divider>
                 </v-flex>
-                <v-flex xs12 my-1  v-if="$can('read', 'routes')">
+                <v-flex xs12 my-1 v-if="$can('read', 'routes')">
                   <PanelRoutes></PanelRoutes>
                 </v-flex>
               </v-flex>
@@ -45,7 +59,7 @@
         </v-flex>
         <v-flex md3 class="" pr-3 mt-4 v-if="data.status!='initial'" order-xs1 order-md2>
           <v-layout row wrap>
-<!-- 
+            <!-- 
                 <v-menu
                   lazy
                   :close-on-content-click="true"
@@ -72,15 +86,14 @@
                     actions
                   >
                   </v-date-picker>
-                </v-menu>  -->        
+                </v-menu>  -->
             <v-flex xs12 mb-3 text-xs-center px-2>
-                <v-date-picker  @change="changeDate" color="colorlogo" header-color="primary" class="card-st" full-width v-model="date" locale="es"></v-date-picker>
+              <v-date-picker @change="changeDate" color="colorlogo" header-color="primary" class="card-st" full-width v-model="date" locale="es"></v-date-picker>
             </v-flex>
             <v-flex xs12 text-xs-center>
               <PanelStatistics :date="date"></PanelStatistics>
             </v-flex>
-
-  <!--           <v-card class="mx-auto card-resultado my-3" max-width="400" flat>
+            <!--           <v-card class="mx-auto card-resultado my-3" max-width="400" flat>
               <v-card-title>
                 <span class="subheading font-weight-bold">Actividad reciente</span>
               </v-card-title>
@@ -89,7 +102,7 @@
               <small class="gris--text">Alguna información extra -</small> <small class="gris--text"> Otra mierda</small>
               </v-card-text>
             </v-card> -->
-        </v-layout>
+          </v-layout>
         </v-flex>
         <v-flex md9 v-else class="text-xs-left" px-2>
           <PanelSteps></PanelSteps>
@@ -105,21 +118,25 @@ require('../../../static/css/style.css')
 import PanelTours from './panelDashboard/PanelTours';
 // import PanelStatistics from './panelDashboard/PanelStatistics';
 // import PanelSteps from './panelDashboard/PanelSteps';
-  const PanelRoutes = () => import(
-    /* webpackChunkName: "PanelRoutes" */ './panelDashboard/PanelRoutes'
-  );
+const PanelRoutes = () => import(
+  /* webpackChunkName: "PanelRoutes" */
+  './panelDashboard/PanelRoutes'
+);
 
-  const PanelTimeTables = () => import(
-    /* webpackChunkName: "PanelTimeTables" */ './panelDashboard/PanelTimeTables'
-  );
+const PanelTimeTables = () => import(
+  /* webpackChunkName: "PanelTimeTables" */
+  './panelDashboard/PanelTimeTables'
+);
 
-  const PanelStatistics = () => import(
-    /* webpackChunkName: "PanelTimeTables" */ './panelDashboard/PanelStatistics'
-  );
+const PanelStatistics = () => import(
+  /* webpackChunkName: "PanelTimeTables" */
+  './panelDashboard/PanelStatistics'
+);
 
-  const PanelSteps = () => import(
-    /* webpackChunkName: "PanelTimeTables" */ './panelDashboard/PanelSteps'
-  );
+const PanelSteps = () => import(
+  /* webpackChunkName: "PanelTimeTables" */
+  './panelDashboard/PanelSteps'
+);
 
 
 import store from '../../store'
@@ -149,25 +166,25 @@ export default {
       showUpload: false,
       imageUrl: '',
       isCompleteLoad: false,
-      date:  null,
+      date: null,
     }
   },
   watch: {
     '$route'(to, from) {
       let date = to.query.date;
-      if(date)
-          this.date = date;
-      else 
-          this.date = moment().format("YYYY-MM-DD");
-    }    
+      if (date)
+        this.date = date;
+      else
+        this.date = moment().format("YYYY-MM-DD");
+    }
   },
   methods: {
-    changeDate(){
-        //console.log(this.date)
-        this.$router.push("?date="+this.date)
+    changeDate() {
+      //console.log(this.date)
+      this.$router.push("?date=" + this.date)
     },
-    getClass(){
-      return this.data.status == "initial" ? "white" : "greygit";   
+    getClass() {
+      return this.data.status == "initial" ? "white" : "greygit";
     },
     goToSettigns() {
       this.$router.push('/admin/settings/profile')
@@ -184,7 +201,7 @@ export default {
     this.companyId = localStorage.getItem('companyId')
 
     let dateQuery = this.$route.query.date;
-    if(dateQuery)
+    if (dateQuery)
       this.date = dateQuery
     else
       this.date = moment().format("YYYY-MM-DD");
@@ -212,15 +229,18 @@ export default {
   top: -24px;
   position: relative;
 }
-.panel-tours{
+
+.panel-tours {
   min-height: 800px;
 }
 
-.bg-st{
-  background-image: linear-gradient(180deg,#fff,#f5f5fa);
+.bg-st {
+  background-image: linear-gradient(180deg, #fff, #f5f5fa);
 }
-.card-st{
+
+.card-st {
   border-radius: 4px;
-  box-shadow: 0 4px 11px 0 rgba(37,44,97,.15), 0 1px 3px 0 rgba(93,100,148,.2) ! important;
+  box-shadow: 0 4px 11px 0 rgba(37, 44, 97, .15), 0 1px 3px 0 rgba(93, 100, 148, .2) ! important;
 }
+
 </style>

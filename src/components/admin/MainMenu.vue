@@ -15,7 +15,7 @@
           <el-option v-for="item in placesDeparture" :key="item" :label="item" :value="item">
           </el-option>
         </el-select> -->
-      <span class="font-weight-bold subheading">Oficina: {{office == '' ? 'sin oficina' : office}}</span>
+      <span class="font-weight-bold subheading">{{office == '' ? 'sin oficina' : office}}</span>
 
       <v-tooltip bottom max-width="200" color="primary">
         <v-icon @click="gotoPublicPage()" slot="activator" class="px-3" :color="getColor()">{{getIcon()}}</v-icon>
@@ -160,6 +160,8 @@ export default {
   created() {
     this.logo = localStorage.getItem('logo') ? localStorage.getItem('logo') : 'company_default.svg';
     this.office = localStorage.getItem('office') == 'undefined' ? '' : localStorage.getItem('office');
+    this.office = JSON.parse(this.office);
+    this.office = this.office.office;
   }
 };
 

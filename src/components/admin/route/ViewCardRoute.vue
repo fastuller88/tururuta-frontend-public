@@ -49,7 +49,7 @@
 				<span v-if="trayecto[0].tracks[0].prices" class="counter-horarios">{{
 					trayecto[0].tracks[0].prices.length
 				}}</span>
-				<router-link :to="'/admin/route/' + trayecto[0]._id + '/prices'" class="link">
+				<router-link :to="COMPANY_DOMAIN+'/admin/route/' + trayecto[0]._id + '/prices'" class="link">
 					<span v-if="trayecto[0].tracks[0].prices" class="mr-3">{{
 						trayecto[0].tracks.length === 1
 							? "Modelos de precios"

@@ -24,7 +24,8 @@ export default new Vuex.Store({
 			state.domain = userData.domain,
 			state.role = userData.role,
 			state.private = userData.private,
-			state.office = userData.office
+			state.office = userData.office,
+			state.accounting = userData.accounting
 
 		},
 		storeUser (state, user) {
@@ -40,6 +41,8 @@ export default new Vuex.Store({
 			state.role = null
 			state.private = null
 			state.office = null
+			state.accounting = null
+
 		}
 	},
 	actions: {
@@ -75,7 +78,8 @@ export default new Vuex.Store({
 					localStorage.setItem('userEmail', res.data.userEmail)
 					localStorage.setItem('domain', authData.domain)
 					localStorage.setItem('private', authData.private)
-					localStorage.setItem('office', authData.office)
+					localStorage.setItem('office', JSON.stringify(authData.office))
+					localStorage.setItem('accounting', JSON.stringify(authData.accounting))
 					localStorage.setItem('seleccionado_lugar_desde', '')
 					localStorage.setItem('seleccionado_lugar_hasta', '')
 
@@ -105,7 +109,8 @@ export default new Vuex.Store({
 						localStorage.setItem('userEmail', res.data.userEmail)
 						localStorage.setItem('domain', res.data.domain)
 						localStorage.setItem('private', authData.private)
-						localStorage.setItem('office', authData.office)
+						localStorage.setItem('office', JSON.stringify(authData.office))
+						localStorage.setItem('accounting', JSON.stringify(authData.accounting))
 						localStorage.setItem('seleccionado_lugar_desde', '')
 						localStorage.setItem('seleccionado_lugar_hasta', '')
 						Vue.prototype.$http.defaults.headers.common['Authorization'] = 'Bearer ' + res.data.idToken
@@ -161,7 +166,8 @@ export default new Vuex.Store({
 						localStorage.setItem('userEmail', res.userEmail)
 						localStorage.setItem('domain', res.domain)
 						localStorage.setItem('private', res.private)
-						localStorage.setItem('office', res.office)
+						localStorage.setItem('office', JSON.stringify(res.office))
+						localStorage.setItem('accounting', JSON.stringify(res.accounting))
 						commit('authUser', {
 							token: res.idToken,
 							userId: res.localId,
@@ -186,6 +192,7 @@ export default new Vuex.Store({
 						localStorage.removeItem('domain')
 						localStorage.removeItem('private')
 						localStorage.removeItem('office')
+						localStorage.removeItem('accounting')
 						localStorage.removeItem('seleccionado_lugar_desde', '')
 						localStorage.removeItem('seleccionado_lugar_hasta', '')
 						delete Vue.prototype.$http.defaults.headers.common['Authorization']
@@ -204,6 +211,7 @@ export default new Vuex.Store({
 					localStorage.removeItem('domain')
 					localStorage.removeItem('private')
 					localStorage.removeItem('office')
+					localStorage.removeItem('accounting')
 					localStorage.removeItem('seleccionado_lugar_desde', '')
 					localStorage.removeItem('seleccionado_lugar_hasta', '')
 					delete Vue.prototype.$http.defaults.headers.common['Authorization']
@@ -243,7 +251,8 @@ export default new Vuex.Store({
 						localStorage.setItem('userEmail', res.userEmail)
 						localStorage.setItem('domain', res.domain)
 						localStorage.setItem('private', res.private)
-						localStorage.setItem('office', res.office)
+						localStorage.setItem('office', JSON.stringify(res.office))
+						localStorage.setItem('accounting', JSON.stringify(res.accounting))
 						commit('authUser', {
 							token: res.idToken,
 							userId: res.localId,
@@ -265,6 +274,7 @@ export default new Vuex.Store({
 						localStorage.removeItem('domain')
 						localStorage.removeItem('private')
 						localStorage.removeItem('office')
+						localStorage.removeItem('accounting')
 						localStorage.removeItem('seleccionado_lugar_desde', '')
 						localStorage.removeItem('seleccionado_lugar_hasta', '')
 						delete Vue.prototype.$http.defaults.headers.common['Authorization']
@@ -283,6 +293,7 @@ export default new Vuex.Store({
 					localStorage.removeItem('domain')
 					localStorage.removeItem('private')
 					localStorage.removeItem('office')
+					localStorage.removeItem('accounting')
 					localStorage.removeItem('seleccionado_lugar_desde', '')
 					localStorage.removeItem('seleccionado_lugar_hasta', '')
 					delete Vue.prototype.$http.defaults.headers.common['Authorization']
@@ -304,6 +315,7 @@ export default new Vuex.Store({
 			localStorage.removeItem('domain')
 			localStorage.removeItem('private')
 			localStorage.removeItem('office')
+			localStorage.removeItem('accounting')
 			localStorage.removeItem('seleccionado_lugar_desde', '')
 			localStorage.removeItem('seleccionado_lugar_hasta', '')
 			delete Vue.prototype.$http.defaults.headers.common['Authorization']
