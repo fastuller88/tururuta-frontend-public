@@ -133,7 +133,7 @@
                                 <v-flex md2>
                                   <small class="error--text" v-if="type.active && useAccounting && !type.types.adult.accounting.description">No asociado</small>
                                   <small v-if="type.active && useAccounting && type.types.adult.accounting.description" class="greengit--text">Asociado</small>
-                                  <v-text-field v-if="type.active" :readonly="useAccounting" @click="openDialogArticles(index, indexm, 'adult')" :ref="'txt' + index + indexm" :id="'txt' + index + indexm" single-line label="Precio" v-money="money" v-model="type.types.adult.value" :disabled="!type.active" :rules="[
+                                  <v-text-field v-if="type.active" :readonly="useAccounting" @click="openDialogArticles(index, indexm, 'adult')" :ref="'txt' + index + indexm" :id="'txt' + index + indexm" single-line label="Precio" v-money="money" v-model.lazy="type.types.adult.value" :disabled="!type.active" :rules="[
                                     rules.required,
                                     rules.cantidad(
                                       type.types.adult.value,
@@ -141,6 +141,7 @@
                                     )
                                   ]" outline></v-text-field>
                                 </v-flex>
+
                                 <v-flex md2>
 
                                   <small class="error--text" v-if="type.active && useAccounting && !type.types.child.accounting.description">Sin referencia</small>
@@ -295,7 +296,7 @@
 import { VMoney } from 'v-money'
 require("../../../../../static/css/style.css");
 import { _ } from "underscore";
-// import { l } from "lodash";
+import { l } from "lodash";
 var unirest = require('unirest');
 import Menu from "../../Menu";
 import MenuTabs from "./MenuTabs";
@@ -513,7 +514,7 @@ export default {
 
     },
     openDialogArticles(index, indexm, type, track) {
-      if (this.useAccounting) {
+      if(this.useAccounting){
         this.indexS = index;
         this.indexmS = indexm;
         this.typeS = type;
@@ -774,51 +775,25 @@ export default {
           if (price._id === this.idPrice) litP.push(price)
         });
       });
-      //onsole.log(this.idPrice)
       this.listTrackPrices = litP;
-
-      let listTrackPricesCopy = JSON.parse(JSON.stringify(this.listTrackPrices));
-      _.each(listTrackPricesCopy, (prices, idxpri) => {
-        prices.types = this.types;
-        _.each(prices.types, (tp, idxp) => {
-          listTrackPricesCopy[idxpri].types[idxp].active = this.listTrackPrices[idxpri].types[idxp].active;
-          _.each(tp.types, (tpy, idxpy) => {
-            let val = this.listTrackPrices[idxpri].types[idxp].types[idxpy];
-            val = val == undefined ? '0.00' : val;
-            // if (this.useAccounting && this.listTrackPrices[idxpri].types[idxp].types[idxpy].accounting.description) {
-            //   const accountingCode = this.listTrackPrices[idxpri].types[idxp].types[idxpy].accounting.code;
-            //   let resultCompare = this.comparePrices(accountingCode, val.value);
-            //   console.log(val)
-            //   console.log(resultCompare)
-            //   if (!resultCompare) {
-            //     val.accounting = { code: "" }
-            //   }
-            // }
-            listTrackPricesCopy[idxpri].types[idxp].types[idxpy] = val;
-          })
-        })
-      });
-
-
-      this.listTrackPrices = listTrackPricesCopy;
-
       this.priceName = this.listTrackPrices[0].name;
-      //console.log(litP);
 
     },
     putNewTypesPrice() {
+      this.listTrackPrices = [];
       _.each(this.routeSelected.tracks, (track, idx) => {
+        let types = JSON.parse(JSON.stringify(this.types));
         let pri = {
           _id: idx,
           name: this.priceName,
           isbooking: false,
           currency: this.currencyCompany,
-          types: this.types
+          types: types
         }
         this.listTrackPrices.push(pri);
       });
 
-      //console.log(this.listTrackPrices)
+      console.log(this.listTrackPrices)
     },
     deleteRoute(trayecto) {
       this.toDelete = trayecto;
@@ -899,7 +874,7 @@ export default {
               this.handleChangeRoute();
             });
           }
-          console.log(this.data)
+          // console.log(this.data)
           this.currencyCompany = this.data.currency;
           this.prices = this.currencyCompany;
           this.money.prefix = this.currencyCompany.symbol + " ";
