@@ -70,10 +70,19 @@
                       </v-flex>
                       <v-flex xs12>
                 <!--         <el-form-item  label-width="0" prop="web"> -->
-                          <el-input  v-model="data.web"></el-input>
+                          <el-input  v-model="data.web_shop"></el-input>
                      <!--    </el-form-item> -->
                         <small class="gris--text">Tus clientes podrán ver tu página web</small>
                       </v-flex>
+                      <v-flex xs12 mt-3>
+                        <span class="body-2">Página web de la tienda de boletos</span>
+                      </v-flex>
+                      <v-flex xs12>
+                <!--         <el-form-item  label-width="0" prop="web"> -->
+                          <el-input  v-model="data.web"></el-input>
+                     <!--    </el-form-item> -->
+                        <small class="gris--text">Tus clientes podrán comprar los boletos en este sitio</small>
+                      </v-flex>                      
                       <v-flex xs12 mt-3>
                         <span class="body-2">Correo para notificaciones</span>
                       </v-flex>
@@ -191,7 +200,8 @@ export default {
               phone: this.data.phone,
               email_notifications: this.data.email_notifications,
               email_support: this.data.email_support,
-              web: this.data.web
+              web: this.data.web,
+              web_shop: this.web_shop
 
             }
           }
