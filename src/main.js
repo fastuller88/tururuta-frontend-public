@@ -170,7 +170,8 @@ import {
   Radio,
   RadioGroup,
   RadioButton,
-  Progress
+  Progress,
+  Upload
 } from 'element-ui';
 
 // Vue.prototype.$ELEMENT = { size: 'small', zIndex: 3000 };
@@ -200,6 +201,7 @@ Vue.use(Radio);
 Vue.use(RadioGroup);
 Vue.use(RadioButton);
 Vue.use(Progress);
+Vue.use(Upload);
 // Vue.use(MessageBox);
 // Vue.use(Message);
 // Vue.use(Notification);
