@@ -391,6 +391,7 @@ export default {
         let typeRename = this.place.type == 'Estacion' ? 'Estación' : this.place.type == 'shop' ? '' : this.place.type;
         this.place.nameStation = name.trim();
         this.place.name = typeRename + " " + name.trim();
+        this.place.city = this.place.county; 
         //console.log(this.place.name)
         this.place.label =
           this.place.name +
