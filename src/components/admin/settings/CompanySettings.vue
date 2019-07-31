@@ -70,7 +70,7 @@
                       </v-flex>
                       <v-flex xs12>
                 <!--         <el-form-item  label-width="0" prop="web"> -->
-                          <el-input  v-model="data.web_shop"></el-input>
+                          <el-input  v-model="data.web"></el-input>
                      <!--    </el-form-item> -->
                         <small class="gris--text">Tus clientes podrán ver tu página web</small>
                       </v-flex>
@@ -79,7 +79,7 @@
                       </v-flex>
                       <v-flex xs12>
                 <!--         <el-form-item  label-width="0" prop="web"> -->
-                          <el-input  v-model="data.web"></el-input>
+                          <el-input  v-model="data.web_shop"></el-input>
                      <!--    </el-form-item> -->
                         <small class="gris--text">Tus clientes podrán comprar los boletos en este sitio</small>
                       </v-flex>                      
@@ -201,10 +201,11 @@ export default {
               email_notifications: this.data.email_notifications,
               email_support: this.data.email_support,
               web: this.data.web,
-              web_shop: this.web_shop
+              web_shop: this.data.web_shop
 
             }
           }
+          // console.log(data)
           HTTP.post('admin/company', data)
             .then(response => {
               console.log(response)
