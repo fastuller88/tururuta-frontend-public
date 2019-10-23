@@ -39,6 +39,7 @@
           <span class="subheading highlighted textpres2--text ">Transportistas</span>
           <ul class="mt-4">
               <li><router-link to="/faq">Preguntas frecuentes</router-link></li>
+              <li><a href="https://www.buscarfly.com">Venta de boletos con Buscarfly</a></li>
               <!-- <li><router-link to="/infocom">Preguntas frecuentes</router-link></li>     -->
           </ul>
         </v-flex>

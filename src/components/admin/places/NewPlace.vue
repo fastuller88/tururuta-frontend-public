@@ -482,7 +482,9 @@ export default {
       if (val.latlng) {
         this.form.data = val;
         //this.place = {};
-        this.updateLocationToMap(false, val);
+        this.updateLocationToMap(true, val);
+        this.obtenerDireccion(val.latlng);
+        this.isVisible = true;
       }
     },
     updateLocationToMap(addPoint = true, stop, zoom = true) {
