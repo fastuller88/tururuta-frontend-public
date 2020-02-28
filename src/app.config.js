@@ -21,6 +21,8 @@ if (process.env.NODE_ENV === 'production') {
 
 export const URLWEB = url
 
+export const OPEN_CALENDAR = true
+
 export const SERVER = server
 
 export const APIENDPOINT = endpoint

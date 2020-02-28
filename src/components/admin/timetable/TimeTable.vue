@@ -241,7 +241,7 @@ import "tui-calendar/dist/tui-calendar.css";
 import { Calendar } from "@toast-ui/vue-calendar";
 import Menu from "../Menu";
 import axios from "axios";
-import { HTTP, MBOX_ACC_TOKEN } from "../../../app.config";
+import { HTTP, MBOX_ACC_TOKEN, OPEN_CALENDAR} from "../../../app.config";
 import store from "../../../store";
 import MenuTabs from "./MenuTimeTableTabs";
 const moment = require("moment");
@@ -540,7 +540,8 @@ export default {
 						route: tour.route,
 						_id: tour._id
 					};
-					if(newTour.shortdate >= moment().format("YYYY-MM-DD"))
+					if(OPEN_CALENDAR) console.log("permitido aplciar en el pasado")
+					if(newTour.shortdate >= moment().format("YYYY-MM-DD") || OPEN_CALENDAR)
 							listaS.push(newTour);
 				});
 			}

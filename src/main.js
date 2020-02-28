@@ -80,8 +80,8 @@ import Vuetify, {
   VTabs,
   VDataTable,
   VProgressLinear,
-  VContent
-
+  VContent,
+  VToolbarSideIcon
 
 } from 'vuetify/lib'
 
@@ -321,7 +321,8 @@ Vue.use(Vuetify, {
     VTabs,
     VDataTable,
     VProgressLinear,
-    VContent
+    VContent,
+    VToolbarSideIcon
 
   },
   directives: {
