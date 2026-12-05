@@ -1,18 +1,18 @@
-# Frontend verification plan
+# Functional walkthrough guide
 
-These scenarios are planned checks, not results of an executed suite.
+[README](../README.md)
 
-| Area | Scenario | Expected contract to agree |
-| --- | --- | --- |
-| Planning | Apply a template over a date range and a day boundary | Preview and persisted departure times agree with the selected timezone |
-| Planning | Retry a save or submit overlapping date ranges | UI reflects the backend duplicate policy without misleading success |
-| Deletion | Another client sells a ticket after the day view loads | Server rejects protected deletion and UI refreshes instead of assuming its local copy is current |
-| Selection | Two clients select the same seat on overlapping segments | One valid outcome per inventory unit; losing client recovers cleanly |
-| Segment display | Two clients view adjacent and overlapping segments | Display matches the shared domain definition |
-| Expiry | Hold expires while passenger details are being entered | UI reconciles with server and does not confirm an expired hold |
-| Realtime | Disconnect, reconnect, miss or receive an event twice | View converges without duplicating seat entries or losing valid own selections |
-| Session | Refresh browser and issue calls through each HTTP client | Protected requests use the expected session and handle access errors consistently |
-| Ticket | Cancel or rebook with an API error | UI keeps a truthful ticket state and does not imply an unconfirmed refund |
-| Navigation | Open each declared route | Missing components and inaccessible routes are classified explicitly |
+These are reading and demonstration scenarios, not executed tests or a specification of future behavior. Follow the source references and observe the response branches in an isolated environment with example data.
 
-Begin with component-level tests and controlled API doubles. Add isolated integration tests for the critical planning/reservation flows using two browser clients. Use synthetic data and keep real services out of the fixtures.
+| Journey | What to follow |
+| --- | --- |
+| Configuration | Company, places, routes, fares, vehicle layouts and users |
+| Planning | Browser date expansion, submitted departures and the resulting calendar |
+| Seat selection | Selected segment, hold request, passenger row and room notification |
+| Release and expiry | Cleanup requests, stored booking tracks and refreshed seat display |
+| Sale | Passenger context, confirmation response and recorded ticket/payment information |
+| Ticket management | Lookup, cancellation and rebooking paths |
+| Shipments | Sender, recipient, departure and payment context |
+| Shared views | Two views of one departure and their segment-specific display updates |
+
+Use the operator manual for the intended experience and the API/model documents for implementation details. Record actual outcomes separately from the source-defined sequence. No runtime validation results are asserted by this documentation.

@@ -28,7 +28,7 @@ Choose origin, destination and travel date, then compare departures and availabl
 
 ![Seat selection and passenger form for a scheduled departure](static/img/doc/ticketshop/tururuta_ticketshop2.png)
 
-The operator selects seats for the journey segment and records passenger details. Other clients viewing the same departure receive seat-selection notifications through Socket.IO. The screenshot shows the interface; the [event contract](https://github.com/fastuller88/tururuta-backend/blob/docs/domain-documentation/docs/realtime.md) explains the real-time behavior.
+The operator selects seats for the journey segment and records passenger details. Other clients viewing the same departure receive seat-selection notifications through Socket.IO. The screenshot shows the interface; the [event contract](https://github.com/fastuller88/tururuta-backend/blob/master/docs/realtime.md) explains the real-time behavior.
 
 ### Build the transport operation
 
@@ -75,8 +75,8 @@ flowchart TB
 - [Frontend architecture and screen inventory](docs/architecture.md)
 - [Operator workflows and responsibilities](docs/operator-workflows.md)
 - [HTTP calls and backend mapping](docs/api-consumption.md)
-- [Frontend verification scenarios](docs/verification-plan.md)
-- [Authoritative domain-rule register](https://github.com/fastuller88/tururuta-backend/blob/docs/domain-documentation/docs/business-rules.md)
+- [Frontend walkthrough guide](docs/verification-plan.md)
+- [Authoritative domain-rule register](https://github.com/fastuller88/tururuta-backend/blob/master/docs/business-rules.md)
 
 ## Technology
 
@@ -89,3 +89,7 @@ The repository declares `npm run dev`, `npm run build` and `npm run lint`. These
 ## Documentation baseline
 
 Source revision: `635bca73a6f15b7252f439b9792ba2b1bb654dec`. Routes and imports establish static reachability, not proof that every screen or method runs. The documents identify both operator behavior and rules that require authoritative backend validation.
+
+## License
+
+Project-authored code and documentation are available under the [ISC License](LICENSE). Third-party dependencies and assets retain their respective licenses and notices; the project license does not relicense them.

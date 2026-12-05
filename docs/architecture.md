@@ -17,7 +17,7 @@ Vue Router selects operator screens. Vuex and local storage retain session-relat
 
 ## Responsibility boundary
 
-The frontend owns immediate feedback, form assistance, selection display and planning previews. The backend must own the final decision on inventory, allowed mutations, identity and amounts. Displaying or hiding a button does not enforce a business rule against other callers.
+The frontend handles immediate feedback, form assistance, selection display, planning previews and request assembly. The backend controllers process those requests and operate on the stored documents. The workflow guide identifies which checks occur in the browser.
 
 Two HTTP clients coexist: the exported HTTP Axios instance and this.$http on Vue. The store updates the latter's Authorization defaults. Their session behavior needs runtime verification rather than assuming all requests inherit the same configuration.
 

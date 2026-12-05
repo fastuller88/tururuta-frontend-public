@@ -76,6 +76,6 @@ The key distinction is between a physical vehicle, a dated departure and the seg
 | Which screens implement the journey? | [Architecture and screen inventory](architecture.md) |
 | What happens across screens and requests? | [Operator workflows](operator-workflows.md) |
 | Which backend endpoints are called? | [API consumption](api-consumption.md) |
-| Which behaviors need preservation or a decision? | [Business-rule register](https://github.com/fastuller88/tururuta-backend/blob/docs/domain-documentation/docs/business-rules.md) |
+| Where are the shared business concepts described? | [Business-rule register](https://github.com/fastuller88/tururuta-backend/blob/master/docs/business-rules.md) |
 
 Manual descriptions are evidence of product intent, not proof that permissions, financial actions or concurrent reservations are enforced correctly. Keep the original description and implementation findings distinct when planning tests and modernization.

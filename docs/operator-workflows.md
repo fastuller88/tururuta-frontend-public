@@ -2,7 +2,7 @@
 
 ## Configure the operation
 
-Company, place, route, fare, vehicle and driver forms prepare the reusable configuration used by planning. Route configuration contains commercial segments and fares; a vehicle supplies its seat layout. Offices and places have overlapping historical representations and must not be merged by name alone during modernization.
+Company, place, route, fare, vehicle and driver forms prepare the reusable configuration used by planning. Route configuration contains commercial segments and fares; a vehicle supplies its seat layout. Offices and places have distinct historical representations in the source.
 
 ## Plan a timetable
 
@@ -17,7 +17,7 @@ flowchart LR
 
 [src/components/admin/timetable/TimeTable.vue:523](https://github.com/fastuller88/tururuta-frontend/blob/7031b933308096a41cd9f9a25cd6730347cbbd27/src/components/admin/timetable/TimeTable.vue#L523) expands each template departure across days and filters past dates unless OPEN_CALENDAR permits them. The day view inserts or edits single departures. A separate old bulk-replacement method is marked unused; do not equate its presence with an active workflow.
 
-The range deletion action filters dates in the browser and sends them to the backend. The single-departure action hides deletion when getTicketsBooked finds paid entries. These UI checks express intent; backend rules must use current persisted state.
+The range deletion action filters dates in the browser and sends them to the backend. The single-departure action hides deletion when getTicketsBooked finds paid entries. These are browser checks; the backend deletion handlers are described separately in the shared rule register.
 
 ## Select seats and prepare tickets
 
@@ -33,10 +33,10 @@ The UI assembles passengers, payment data and the selected trip. Backend confirm
 
 ## Record a shipment
 
-The shipment form selects journey context and collects sender, recipient and shipment details. The backend attaches a shipment record and associated payment information. Shipment pricing, retention and deletion policy should be specified separately from passenger-seat behavior.
+The shipment form selects journey context and collects sender, recipient and shipment details. The backend attaches a shipment record and associated payment information. Shipment records have their own sender, recipient and payment context, separate from passenger-seat records.
 
 ## Shared rules
 
-Use [the backend rule register](https://github.com/fastuller88/tururuta-backend/blob/docs/domain-documentation/docs/business-rules.md) as the common vocabulary. Relevant entries: BR02 planning; BR03–BR07 seat holds and confirmation; BR08–BR11 cancellation, rebooking and deletion; BR14 shipments; BR15 realtime; BR16 company boundaries.
+Use [the backend rule register](https://github.com/fastuller88/tururuta-backend/blob/master/docs/business-rules.md) as the common vocabulary. Relevant entries: BR02 planning; BR03–BR07 seat holds and confirmation; BR08–BR11 cancellation, rebooking and deletion; BR14 shipments; BR15 realtime; BR16 company boundaries.
 
-The frontend may duplicate calculations for preview, but that preview should be reconciled with an authoritative response rather than defining a second independent business rule.
+Read browser calculations and server operations together to follow each workflow across the component boundary.
