@@ -13,3 +13,15 @@ yarn-error.log*
 *.ntvs*
 *.njsproj
 *.sln
+
+# Local credentials and private exports
+.env
+.env.*
+!.env.example
+*.local.*
+backup/
+*.bson
+*.dump
+*.archive
+*.pem
+*.key
