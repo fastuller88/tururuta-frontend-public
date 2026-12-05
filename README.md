@@ -88,7 +88,7 @@ The repository declares `npm run dev`, `npm run build` and `npm run lint`. These
 
 ## Documentation baseline
 
-Source revision: `635bca73a6f15b7252f439b9792ba2b1bb654dec`. Routes and imports establish static reachability, not proof that every screen or method runs. The documents identify both operator behavior and rules that require authoritative backend validation.
+Source revision: `7031b933308096a41cd9f9a25cd6730347cbbd27`. Routes and imports establish static reachability, not proof that every screen or method runs. The documents identify both operator behavior and rules that require authoritative backend validation.
 
 ## Configuration
 
