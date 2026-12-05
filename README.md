@@ -1,10 +1,43 @@
+<p align="center">
+  <img src="docs/assets/tururuta-logo.svg" width="300" alt="Tururuta" />
+</p>
+
 # Tururuta Frontend
 
 Tururuta Frontend is the workspace for transport company staff: configure the operation, plan dated departures, select seats, prepare tickets and manage shipments.
 
 It combines reusable company configuration with day-to-day planning and sales. The reservation view shows the selected segment of a departure and coordinates seat changes with other users through Socket.IO.
 
-[Ecosystem overview](https://github.com/fastuller88/transport-platform) · [Transport API](https://github.com/fastuller88/tururuta-backend) · [Passenger interface](https://github.com/fastuller88/buscarfly-frontend)
+[User manual](docs/user-manual.md) · [Screen gallery](docs/screen-gallery.md) · [Ecosystem overview](https://github.com/fastuller88/transport-platform) · [Transport API](https://github.com/fastuller88/tururuta-backend) · [Passenger interface](https://github.com/fastuller88/buscarfly-frontend)
+
+## Start with the user manual
+
+The application includes an extensive Spanish user manual with original interface screenshots. The [English reading guide](docs/user-manual.md) introduces all 15 chapters and links to the original documentation. It explains the operator's workflow before the technical documents trace that workflow through the code.
+
+## Inside the operations workspace
+
+Original screenshots from the embedded manual; interface labels remain in Spanish.
+
+### Find a departure
+
+![Ticket office: departure search, terminals, time filters and availability](static/img/doc/ticketshop/tururuta_ticketshop1.png)
+
+Choose origin, destination and travel date, then compare departures and available seats. [Manual: ticket office](docs/user-manual.md#ticket-office-and-tickets).
+
+### Select seats and enter passenger details
+
+![Seat selection and passenger form for a scheduled departure](static/img/doc/ticketshop/tururuta_ticketshop2.png)
+
+The operator selects seats for the journey segment and records passenger details. Other clients viewing the same departure receive seat-selection notifications through Socket.IO. The screenshot shows the interface; the [event contract](https://github.com/fastuller88/tururuta-backend/blob/docs/domain-documentation/docs/realtime.md) explains the real-time behavior.
+
+### Build the transport operation
+
+| Routes and segments | Calendar planning |
+| --- | --- |
+| ![Route list with stops and segments](static/img/doc/rutas/tururuta_ruta.png) | ![Apply a departure template to selected calendar dates](static/img/doc/recorridos/tururuta_recorridos_nuevo3.png) |
+| Define the itinerary that fares and bookings refer to. | Apply reusable departure templates to selected dates. |
+
+[Explore the annotated screen gallery →](docs/screen-gallery.md)
 
 ## Main workflows
 
@@ -37,6 +70,8 @@ flowchart TB
 
 ## Documentation
 
+- [User manual: start here](docs/user-manual.md)
+- [Original interface gallery](docs/screen-gallery.md)
 - [Frontend architecture and screen inventory](docs/architecture.md)
 - [Operator workflows and responsibilities](docs/operator-workflows.md)
 - [HTTP calls and backend mapping](docs/api-consumption.md)
@@ -49,7 +84,7 @@ Vue 2, Vue Router, Vuex, Axios, Vuetify and Element UI; Socket.IO Client for not
 
 ## Existing build commands
 
-The repository declares `npm run dev`, `npm run build` and `npm run lint`. These commands are preserved as source information, not as a verified setup procedure. A compatible dependency environment and isolated API configuration must be established before a demo. Screenshots will use synthetic data.
+The repository declares `npm run dev`, `npm run build` and `npm run lint`. These commands are preserved as source information, not as a verified setup procedure. A compatible dependency environment and isolated API configuration must be established before a demo. The README reuses existing screenshots from the user manual; no application execution was needed to produce this gallery.
 
 ## Documentation baseline
 
