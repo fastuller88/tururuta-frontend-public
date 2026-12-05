@@ -8,7 +8,7 @@ Tururuta Frontend is the workspace for transport company staff: configure the op
 
 It combines reusable company configuration with day-to-day planning and sales. The reservation view shows the selected segment of a departure and coordinates seat changes with other users through Socket.IO.
 
-[User manual](docs/user-manual.md) · [Screen gallery](docs/screen-gallery.md) · [Ecosystem overview](https://github.com/fastuller88/transport-platform) · [Transport API](https://github.com/fastuller88/tururuta-backend) · [Passenger interface](https://github.com/fastuller88/buscarfly-frontend)
+[User manual](docs/user-manual.md) · [Screen gallery](docs/screen-gallery.md) · [Ecosystem overview](https://github.com/fastuller88/transport-platform) · [Transport API](https://github.com/fastuller88/tururuta-backend-public) · [Passenger interface](https://github.com/fastuller88/buscarfly-frontend-public)
 
 ## Start with the user manual
 
@@ -28,7 +28,7 @@ Choose origin, destination and travel date, then compare departures and availabl
 
 ![Seat selection and passenger form for a scheduled departure](static/img/doc/ticketshop/tururuta_ticketshop2.png)
 
-The operator selects seats for the journey segment and records passenger details. Other clients viewing the same departure receive seat-selection notifications through Socket.IO. The screenshot shows the interface; the [event contract](https://github.com/fastuller88/tururuta-backend/blob/master/docs/realtime.md) explains the real-time behavior.
+The operator selects seats for the journey segment and records passenger details. Other clients viewing the same departure receive seat-selection notifications through Socket.IO. The screenshot shows the interface; the [event contract](https://github.com/fastuller88/tururuta-backend-public/blob/master/docs/realtime.md) explains the real-time behavior.
 
 ### Build the transport operation
 
@@ -76,7 +76,7 @@ flowchart TB
 - [Operator workflows and responsibilities](docs/operator-workflows.md)
 - [HTTP calls and backend mapping](docs/api-consumption.md)
 - [Frontend walkthrough guide](docs/verification-plan.md)
-- [Authoritative domain-rule register](https://github.com/fastuller88/tururuta-backend/blob/master/docs/business-rules.md)
+- [Authoritative domain-rule register](https://github.com/fastuller88/tururuta-backend-public/blob/master/docs/business-rules.md)
 
 ## Technology
 

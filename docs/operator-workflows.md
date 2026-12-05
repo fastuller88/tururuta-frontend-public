@@ -15,7 +15,7 @@ flowchart LR
     Backend --> Calendar["Refresh calendar and daily view"]
 ```
 
-[src/components/admin/timetable/TimeTable.vue:523](https://github.com/fastuller88/tururuta-frontend/blob/7031b933308096a41cd9f9a25cd6730347cbbd27/src/components/admin/timetable/TimeTable.vue#L523) expands each template departure across days and filters past dates unless OPEN_CALENDAR permits them. The day view inserts or edits single departures. A separate old bulk-replacement method is marked unused; do not equate its presence with an active workflow.
+[src/components/admin/timetable/TimeTable.vue:523](https://github.com/fastuller88/tururuta-frontend-public/blob/7031b933308096a41cd9f9a25cd6730347cbbd27/src/components/admin/timetable/TimeTable.vue#L523) expands each template departure across days and filters past dates unless OPEN_CALENDAR permits them. The day view inserts or edits single departures. A separate old bulk-replacement method is marked unused; do not equate its presence with an active workflow.
 
 The range deletion action filters dates in the browser and sends them to the backend. The single-departure action hides deletion when getTicketsBooked finds paid entries. These are browser checks; the backend deletion handlers are described separately in the shared rule register.
 
@@ -25,7 +25,7 @@ Seat.vue distinguishes selected, occupied/unpaid, occupied/paid and available di
 
 A `MESSAGE` with a seat is filtered using isTrackPartOfPath and added to the visible seats. An empty message triggers an HTTP reload. The logic is segment-specific within a shared departure room.
 
-Evidence: [src/components/bus_types/Seat.vue:68](https://github.com/fastuller88/tururuta-frontend/blob/7031b933308096a41cd9f9a25cd6730347cbbd27/src/components/bus_types/Seat.vue#L68); [src/components/admin/booking/Booking.vue:556](https://github.com/fastuller88/tururuta-frontend/blob/7031b933308096a41cd9f9a25cd6730347cbbd27/src/components/admin/booking/Booking.vue#L556); [src/components/admin/booking/Booking.vue:770](https://github.com/fastuller88/tururuta-frontend/blob/7031b933308096a41cd9f9a25cd6730347cbbd27/src/components/admin/booking/Booking.vue#L770).
+Evidence: [src/components/bus_types/Seat.vue:68](https://github.com/fastuller88/tururuta-frontend-public/blob/7031b933308096a41cd9f9a25cd6730347cbbd27/src/components/bus_types/Seat.vue#L68); [src/components/admin/booking/Booking.vue:556](https://github.com/fastuller88/tururuta-frontend-public/blob/7031b933308096a41cd9f9a25cd6730347cbbd27/src/components/admin/booking/Booking.vue#L556); [src/components/admin/booking/Booking.vue:770](https://github.com/fastuller88/tururuta-frontend-public/blob/7031b933308096a41cd9f9a25cd6730347cbbd27/src/components/admin/booking/Booking.vue#L770).
 
 ## Confirm, find, cancel or change a ticket
 
@@ -37,6 +37,6 @@ The shipment form selects journey context and collects sender, recipient and shi
 
 ## Shared rules
 
-Use [the backend rule register](https://github.com/fastuller88/tururuta-backend/blob/master/docs/business-rules.md) as the common vocabulary. Relevant entries: BR02 planning; BR03–BR07 seat holds and confirmation; BR08–BR11 cancellation, rebooking and deletion; BR14 shipments; BR15 realtime; BR16 company boundaries.
+Use [the backend rule register](https://github.com/fastuller88/tururuta-backend-public/blob/master/docs/business-rules.md) as the common vocabulary. Relevant entries: BR02 planning; BR03–BR07 seat holds and confirmation; BR08–BR11 cancellation, rebooking and deletion; BR14 shipments; BR15 realtime; BR16 company boundaries.
 
 Read browser calculations and server operations together to follow each workflow across the component boundary.
